@@ -1,14 +1,7 @@
+import {requestApi} from '../backendClient.js';
 import React, {useEffect, useState} from 'react';
 
-async function request(url, data) {
-  const response = await fetch(url, {
-    method: data ? 'POST' : 'GET', headers: {'Content-Type': 'application/json'},
-    ...(data ? {body: JSON.stringify(data)} : {})
-  });
-  const body = await response.json();
-  if (!response.ok) throw Error(body.error || 'Request failed');
-  return body;
-}
+const request=(url,data)=>requestApi(url,data,data===undefined?'GET':'POST');
 
 function ReplayPlot({samples}) {
   const coords = samples.flatMap(s => [[s.estimated_lon, s.estimated_lat], [s.reference_lon, s.reference_lat]]);

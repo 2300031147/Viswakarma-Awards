@@ -5,6 +5,7 @@ export default function ConfirmationSlider({prompt,busy=false,onConfirm,onCancel
  const [value,setValue]=useState(0);
  const holdRef=useRef(null);
  const firedRef=useRef(false);
+ const progressRef=useRef(0);
 
  useEffect(()=>{
   setValue(0);
@@ -21,15 +22,14 @@ export default function ConfirmationSlider({prompt,busy=false,onConfirm,onCancel
  useEffect(()=>{
   function onKeyDown(e){
    if(e.key==='Escape'){e.preventDefault();onCancel();return}
-   if(e.code==='Space'&&!e.repeat&&document.activeElement?.tagName!=='INPUT'&&document.activeElement?.tagName!=='TEXTAREA'){
+   if(e.code==='Space'&&!busy&&!e.repeat&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)&&!document.activeElement?.isContentEditable){
     e.preventDefault();
     clearInterval(holdRef.current);
+    progressRef.current=0;
     holdRef.current=setInterval(()=>{
-     setValue(v=>{
-      const next=Math.min(100,v+10);
-      if(next>=100){clearInterval(holdRef.current);trigger()}
-      return next;
-     });
+     progressRef.current=Math.min(100,progressRef.current+10);
+     setValue(progressRef.current);
+     if(progressRef.current>=100){clearInterval(holdRef.current);trigger()}
     },45);
    }
   }
@@ -39,10 +39,13 @@ export default function ConfirmationSlider({prompt,busy=false,onConfirm,onCancel
     if(!firedRef.current)setValue(0);
    }
   }
+  const cancelHold=()=>{clearInterval(holdRef.current);if(!firedRef.current)setValue(0)};
+  window.addEventListener('blur',cancelHold);
   window.addEventListener('keydown',onKeyDown);
   window.addEventListener('keyup',onKeyUp);
   return()=>{
    clearInterval(holdRef.current);
+   window.removeEventListener('blur',cancelHold);
    window.removeEventListener('keydown',onKeyDown);
    window.removeEventListener('keyup',onKeyUp);
   };

@@ -1,3 +1,4 @@
+import {requestApi} from '../backendClient.js';
 import React,{useEffect,useState} from 'react';
 
 export default function FlightDeck({state,target,onSend,connected,context,follow,onFollow}){
@@ -17,7 +18,7 @@ export default function FlightDeck({state,target,onSend,connected,context,follow
  const reason=action=>!enabled?'GCS command channel unavailable':physical&&!supports(action)?'Awaiting a connected flight agent supporting this control':'';
  async function send(command,extra={}){
   setBusy(true);setResult('');setPendingId(null);try{
-   if(physical){const r=await fetch(['indoor-mode','outdoor-mode'].includes(command)?'/api/hardware/indoor':'/api/hardware/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:command,target,...(['indoor-mode','outdoor-mode'].includes(command)?{enabled:command==='indoor-mode'}:{}),...extra})});const d=await r.json();if(!r.ok)throw Error(d.error);setPendingId(d.request_id||null);setResult(`${command.toUpperCase()} queued for ${d.targets.join(', ')}. Watch FC acknowledgement below.`)}
+   if(physical){const d=await requestApi(['indoor-mode','outdoor-mode'].includes(command)?'/api/hardware/indoor':'/api/hardware/action',{action:command,target,...(['indoor-mode','outdoor-mode'].includes(command)?{enabled:command==='indoor-mode'}:{}),...extra});setPendingId(d.request_id||null);setResult(`${command.toUpperCase()} queued for ${d.targets.join(', ')}. Watch FC acknowledgement below.`)}
    else{const d=await onSend({command:command==='rc-test'?'rc-preview':command,target,...extra});setResult(`${d.command} acknowledged by ${d.targets.join(', ')}`)}
    setLand(false)
   }catch(e){setResult(e.message)}finally{setBusy(false)}

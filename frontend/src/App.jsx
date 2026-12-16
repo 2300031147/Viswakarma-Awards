@@ -1,5 +1,6 @@
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {io} from 'socket.io-client';
+import {requestApi as api, subscribeState} from './backendClient.js';
 import {MapContainer, TileLayer, Polygon, Polyline, Circle, CircleMarker, Marker, Popup, useMap, useMapEvents} from 'react-leaflet';
 import L from 'leaflet';
 import FlightDeck from './components/FlightDeck.jsx';
@@ -20,10 +21,6 @@ const prettyKind=d=>['person','survivor'].includes(d.kind)?'Person candidate':({
 const at=t=>new Date(typeof t==='number'?t*1000:t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});
 const point=g=>g.coordinates[0].map(([lon,lat])=>[lat,lon]);
 const pct=n=>`${Math.round(n||0)}%`;
-async function api(path, data, method='POST'){
- const response=await fetch(path,{method,headers:{'Content-Type':'application/json'},...(data!==undefined?{body:JSON.stringify(data)}:{})});
- const result=await response.json();if(!response.ok)throw new Error(result.error||'The request could not be completed');return result;
-}
 function IconButton({label,children,...props}){return <button className="icon-button" aria-label={label} title={label} {...props}>{children}</button>}
 function Badge({children,tone='neutral'}){return <span className={`badge ${tone}`}>{children}</span>}
 function Empty({icon:Icon=ScanEye,title,children}){return <div className="empty"><Icon size={32}/><strong>{title}</strong><p>{children}</p></div>}
@@ -171,6 +168,7 @@ function OriginalWorkspace({state,selected,onSelect,onPage,onPlanner,onSensors,o
  const [drawer,setDrawer]=useState(null);
  const [confirmPrompt,setConfirmPrompt]=useState(null);
  const [confirmBusy,setConfirmBusy]=useState(false);
+ useEffect(()=>{setConfirmPrompt(null)},[connected,target,page]);
  const mission=state.mission,recovery=mission?.recovery||{};
  const controlFleet=[...state.drones,...Object.entries(state.hardware?.agents||{}).filter(([id])=>!state.drones.some(d=>d.id===id)).map(([id,a])=>({id,name:a.name||id,join_order:a.join_order,joined_at:a.joined_at,fleet_number:a.fleet_number,agent_update_status:a.agent_update_status,color:'#aaa',online:!!a.online,health:a.online?'FC connected · waiting for position':'offline',telemetry:{mode:a.mode||'UNKNOWN',armed:!!a.armed,altitude_m:a.altitude_m??null,speed_mps:a.speed_mps??null,battery_pct:a.battery_pct??null,gps_sats:a.gps_sats??null,gps_fix:a.gps_fix??0,voltage_v:a.voltage_v??null,current_a:a.current_a??null,heading_deg:a.heading_deg??null,roll_deg:a.roll_deg??null,pitch_deg:a.pitch_deg??null,rc:a.rc,telemetry_fresh:a.telemetry_fresh},links:{mqtt:{healthy:!!a.online},radio:{healthy:false}}}))].map(d=>{const a=state.hardware?.agents?.[d.id];if(!a?.online)return d;const fields=['altitude_m','speed_mps','battery_pct','voltage_v','current_a','heading_deg','gps_sats','gps_fix','roll_deg','pitch_deg','rc'];return {...d,name:a.name||d.name,fleet_number:a.fleet_number,agent_update_status:a.agent_update_status,online:!!a.fc_connected,health:a.navigation?.valid?'FC connected':'FC connected · waiting for position',telemetry:{...d.telemetry,...Object.fromEntries(fields.map(k=>[k,a[k]??null]))},links:{...d.links,mqtt:{...d.links.mqtt,healthy:true}}}}).sort((a,b)=>(a.fleet_number??Infinity)-(b.fleet_number??Infinity)||(a.join_order??Infinity)-(b.join_order??Infinity));
  useEffect(()=>{if(target!=='ALL'&&!controlFleet.some(d=>d.id===target))setTarget('ALL')},[target,controlFleet.map(d=>d.id).join('|')]);
@@ -193,6 +191,8 @@ function OriginalWorkspace({state,selected,onSelect,onPage,onPlanner,onSensors,o
  async function runQuickAction(kind){
   setConfirmBusy(true);
   try{
+   if(!connected)throw Error('Reconnect to mission control before sending commands');
+   if(physical&&!state.hardware_commands_enabled)throw Error('Hardware command channel is unavailable');
    if(physical){
     const extra=kind==='land'?{landing_area_clear:true}:kind==='takeoff'?{altitude_m:Number(altitude)}:{};
     const r=await api('/api/hardware/action',{action:kind,target,...extra});
@@ -367,9 +367,11 @@ function OriginalWorkspace({state,selected,onSelect,onPage,onPlanner,onSensors,o
 
 export default function App(){
  const [state,setState]=useState(null),[connected,setConnected]=useState(false),[page,setPage]=useState(()=>navItems.some(n=>n[0]===window.location.hash.slice(1))?window.location.hash.slice(1):'home'),[selected,setSelected]=useState(null),[finding,setFinding]=useState(null),[planner,setPlanner]=useState(false),[sensors,setSensors]=useState(false),[query,setQuery]=useState(''),[filter,setFilter]=useState('all'),[toast,setToast]=useState(null),[error,setError]=useState(null),[busy,setBusy]=useState(false);
+ const latestSnapshot=useRef(-Infinity);
  const notify=message=>setToast(message);
- async function refresh(){const s=await api('/api/state',undefined,'GET');setState({...s,drones:s.drones.map((d,i)=>({...d,color:COLORS[i%COLORS.length]}))});return s}
- useEffect(()=>{refresh().catch(e=>setError(e.message));const socket=io({transports:['websocket','polling']});socket.on('connect',()=>setConnected(true));socket.on('disconnect',()=>setConnected(false));socket.on('state',s=>{setState({...s,drones:s.drones.map((d,i)=>({...d,color:COLORS[i%COLORS.length]}))});setError(null)});return()=>socket.disconnect()},[]);
+ function acceptSnapshot(s){if(!Number.isFinite(s?.server_time)||!Array.isArray(s.drones))throw Error('Invalid mission control state');if(s.server_time<latestSnapshot.current)return;latestSnapshot.current=s.server_time;setState({...s,drones:s.drones.map((d,i)=>({...d,color:COLORS[i%COLORS.length]}))});setError(null)}
+ async function refresh(){const s=await api('/api/state',undefined,'GET');acceptSnapshot(s);return s}
+ useEffect(()=>subscribeState(io({transports:['websocket','polling']}),{onConnected:setConnected,onError:e=>setError(e.message),onState:acceptSnapshot}),[]);
  useEffect(()=>{if(!toast)return;const id=setTimeout(()=>setToast(null),4500);return()=>clearTimeout(id)},[toast]);
  async function execute(fn,success){setBusy(true);try{await fn();await refresh();if(success)notify(success)}catch(e){notify(e.message)}finally{setBusy(false)}}
  const findings=useMemo(()=>state?.detections.filter(d=>(filter==='all'||(filter==='people'?['person','survivor'].includes(d.kind):filter==='hazards'?!['person','survivor'].includes(d.kind):d.status==='new'))&&(`${prettyKind(d)} ${d.drone_id} ${d.status}`).toLowerCase().includes(query.toLowerCase()))||[],[state,query,filter]);

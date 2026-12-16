@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "physical_commands": 0,
+  "pages": 9,
+  "fleet": 3,
+  "offline_controls_disabled": true,
+  "layout_preserved_on_reconnect": true,
+  "page_errors": [],
+  "backend_tests_passed": 301,
+  "client_tests_passed": 5,
+  "production_build": "passed",
+  "ui_markup_and_styles": "unchanged",
+  "active_entrypoint": "frontend/src/index.jsx \u2192 App.jsx",
+  "physical_flight_tested": false
+}

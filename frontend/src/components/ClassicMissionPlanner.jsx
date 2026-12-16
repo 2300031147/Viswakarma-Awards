@@ -1,3 +1,4 @@
+import {requestApi as api} from '../backendClient.js';
 import React,{useEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 
@@ -23,8 +24,6 @@ export function parseMissionFile(text,name){
  if(points.length<(type==='area'?3:1)||points.length>(type==='area'?64:600))throw Error('Use 1–600 waypoints or 3–64 polygon corners');
  return {planType:type==='area'?'polygon':type,boundary:points,drawing:false};
 }
-
-async function api(path,data){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const d=await r.json();if(!r.ok)throw Error(d.error||'Mission request failed');return d}
 
 export default function ClassicMissionPlanner({state,target,draft:d,onDraft,onChange,notify,connected,onPreview,startTarget}){
  const [lat,setLat]=useState(''),[lon,setLon]=useState(''),[saved,setSaved]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[review,setReview]=useState(false),[confirm,setConfirm]=useState('');const file=useRef();

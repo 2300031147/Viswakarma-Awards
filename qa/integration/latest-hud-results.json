@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "physical_commands": 0,
+  "pages": 9,
+  "checks": [
+    "Scoped Hold confirmation dispatched once",
+    "Offline confirmation canceled",
+    "Mission upload allocated fleet without arming",
+    "Start Mission enabled",
+    "Docker log endpoint and filters",
+    "All updated navigation pages",
+    "No React command-trigger warnings"
+  ],
+  "page_errors": [],
+  "backend_tests_passed": 304,
+  "client_tests_passed": 5,
+  "production_build": "passed",
+  "css_unchanged": true,
+  "physical_flight_tested": false
+}

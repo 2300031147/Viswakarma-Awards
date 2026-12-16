@@ -1,3 +1,4 @@
+import {requestApi} from '../backendClient.js';
 import React,{useEffect,useRef,useState} from 'react';
 import {Download,Pause,Play,RefreshCw,Search,Terminal} from 'lucide-react';
 
@@ -19,9 +20,7 @@ export default function DockerLogs(){
    try{
     if(document.visibilityState!=='hidden'||refreshTick>0){
      const params=new URLSearchParams({service,search,limit:String(limit)});
-     const r=await fetch(`/api/docker/logs?${params.toString()}`,{signal:controller.signal,cache:'no-store'});
-     const body=await r.json();
-     if(!r.ok)throw new Error(body.error||'Unable to load Docker logs');
+     const body=await requestApi(`/api/docker/logs?${params.toString()}`,undefined,'GET',{signal:controller.signal});
      if(!stopped){setData(body);setError('')}
     }
    }catch(e){

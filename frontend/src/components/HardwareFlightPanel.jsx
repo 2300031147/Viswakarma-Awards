@@ -1,5 +1,5 @@
+import {requestApi as post} from '../backendClient.js';
 import React,{useEffect,useState} from 'react';
-async function post(path,data){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const d=await r.json();if(!r.ok)throw Error(d.error||'Flight request failed');return d}
 export default function HardwareFlightPanel({state,target,onPlanner,connected}){
  const h=state.hardware||{},[mission,setMission]=useState(''),[checks,setChecks]=useState([]),[confirm,setConfirm]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[land,setLand]=useState(false);
  useEffect(()=>{if(!mission&&state.missions.length)setMission(state.missions[0].id)},[state.missions,mission]);
