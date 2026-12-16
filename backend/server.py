@@ -14,12 +14,15 @@ from flask import Flask, request, jsonify, Response, send_from_directory
 from flask_socketio import SocketIO, emit
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
+from docker_logs import install_process_capture, query_docker_logs
+install_process_capture()
 from mission_control import MissionControl
 from storage import Store
 from planner import number
 
 
 def create_app(database=None, mode=None, start_background=False):
+    install_process_capture()
     mode=mode or os.getenv('APEX_MODE','simulation')
     if mode not in ['simulation','monitor','sitl']:raise ValueError('APEX_MODE must be simulation, monitor or sitl')
     app=Flask(__name__,static_folder=str(ROOT/'frontend/dist'),static_url_path='/assets-build')
@@ -65,6 +68,12 @@ def create_app(database=None, mode=None, start_background=False):
         return jsonify(report=json.loads(report.read_text()),tracks=[json.loads(p.read_text()) for p in tracks])
     @app.get('/api/health')
     def health():return jsonify(status='ok',mode=mode,version='2.4.0-prototype',hardware_commands_enabled=hardware.enabled)
+    @app.get('/api/docker/logs')
+    def docker_logs_route():
+        service=request.args.get('service','all')
+        search=request.args.get('search','')
+        limit=request.args.get('limit','500')
+        return jsonify(query_docker_logs(service=service,search=search,limit=limit)),200,{'Cache-Control':'no-store'}
     def flight_body():
         origin=request.headers.get('Origin')
         if origin and origin not in allowed:raise ValueError('Flight controls require the local GCS origin')

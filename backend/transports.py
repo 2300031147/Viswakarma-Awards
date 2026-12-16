@@ -3,6 +3,9 @@ import json
 import logging
 import os
 import paho.mqtt.client as mqtt
+from docker_logs import record_docker_log
+
+_MQTT_LOG_LEVELS={'E':'error','W':'warning','N':'notice','I':'info','D':'debug','M':'info'}
 
 class MQTTBridge:
     def __init__(self,control,ingest):
@@ -19,10 +22,15 @@ class MQTTBridge:
     def connected(self,client,userdata,flags,reason,properties):
         self.control.connection['mqtt']='connected' if reason==0 else 'rejected'
         if reason==0:
-            client.subscribe([('skylink/drone/+/telemetry',1),('skylink/drone/+/detections',1),('skylink/drone/+/video',0),('apex/radio/+/telemetry',1)])
+            client.subscribe([('skylink/drone/+/telemetry',1),('skylink/drone/+/detections',1),('skylink/drone/+/video',0),('apex/radio/+/telemetry',1),('$SYS/broker/log/#',0)])
     def disconnected(self,client,userdata,flags,reason,properties):self.control.connection['mqtt']='disconnected'
     def message(self,client,userdata,msg):
         try:
+            if msg.topic.startswith('$SYS/broker/log/'):
+                if len(msg.payload)<=16384:
+                    level=_MQTT_LOG_LEVELS.get(msg.topic.rsplit('/',1)[-1].upper(),'info')
+                    record_docker_log('mqtt',msg.payload.decode('utf-8','replace'),stream='stdout',level=level)
+                return
             if msg.retain:raise ValueError('Retained telemetry and camera packets are not accepted')
             if len(msg.payload)>1_500_000:raise ValueError('Oversized MQTT packet')
             data=json.loads(msg.payload);parts=msg.topic.split('/')

@@ -7,11 +7,15 @@ import ClassicMissionPlanner,{appendDraftPoint} from './components/ClassicMissio
 import RecoveryPanel from './components/RecoveryPanel.jsx';
 import NavigationLab from './components/NavigationLab.jsx';
 import CameraWall from './components/CameraWall.jsx';
-import {Activity, Radio, Wifi, WifiOff, MapPinned, ClipboardList, ScanEye, ShieldCheck, ChevronRight, Plus, Search, Pause, Play, Download, X, Crosshair, Flame, UserRound, Check, AlertTriangle, Settings2, Battery, Satellite, Navigation, Maximize2, Camera, ArrowUpRight, RotateCcw, CircleDot, FileJson, Menu, Route, Clock3, ArrowLeft} from 'lucide-react';
+import DockerLogs from './components/DockerLogs.jsx';
+import AttitudeCompass from './components/AttitudeCompass.jsx';
+import ConfirmationSlider from './components/ConfirmationSlider.jsx';
+import VideoSwitcher from './components/VideoSwitcher.jsx';
+import {Activity, Radio, Wifi, WifiOff, MapPinned, ScanEye, ShieldCheck, ChevronRight, Plus, Search, Pause, Play, Download, X, Crosshair, Flame, UserRound, Check, AlertTriangle, Settings2, Battery, Satellite, Navigation, Maximize2, Camera, ArrowUpRight, RotateCcw, CircleDot, FileJson, Menu, Route, Clock3, ArrowLeft, Terminal, LayoutDashboard, Sliders, Compass, ArrowDown, PlaneTakeoff} from 'lucide-react';
 
 const COLORS=['#ffffff','#c4c4c4','#919191'];
 const initialBoundary=[[80.6448,16.5082],[80.6506,16.5082],[80.6510,16.5047],[80.6450,16.5047]];
-const navItems=[['control',MapPinned,'Mission control'],['cameras',Camera,'Cameras'],['detections',ScanEye,'Detections'],['tasks',ClipboardList,'Response tasks'],['log',Activity,'Mission log'],['connections',Radio,'Connections'],['replay',Route,'Flight replay'],['recovery',ShieldCheck,'Fleet recovery'],['navigation',Navigation,'Navigation lab']];
+const navItems=[['home',Compass,'Fly'],['cameras',Camera,'Cameras'],['detections',ScanEye,'Detections'],['docker-logs',Terminal,'Docker logs'],['log',Activity,'Mission log'],['connections',Radio,'Connections'],['replay',Route,'Flight replay'],['recovery',ShieldCheck,'Recovery'],['navigation',Navigation,'Nav lab']];
 const prettyKind=d=>['person','survivor'].includes(d.kind)?'Person candidate':({fire:'Thermal hotspot',hazard:'Hazard',obstacle:'Obstacle'}[d.kind]||d.kind);
 const at=t=>new Date(typeof t==='number'?t*1000:t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});
 const point=g=>g.coordinates[0].map(([lon,lat])=>[lat,lon]);
@@ -106,17 +110,15 @@ function Fleet({state,selected,onSelect,onSensors}){
  </section>
 }
 function DetectionCard({d,selected,onClick}){return <button className={`finding ${selected?'selected':''}`} onClick={onClick}><span className={`finding-icon ${d.kind==='fire'?'fire':''}`}>{['person','survivor'].includes(d.kind)?<UserRound size={18}/>:<Flame size={18}/>}</span><span className="finding-main"><strong>{prettyKind(d)}</strong><small>{d.drone_id.toUpperCase()} <span>·</span> {d.sensor.toUpperCase()}</small><span className="finding-status">{d.status==='new'?'Needs operator review':d.status}</span></span><span className="finding-score"><b>{pct(d.confidence*100)}</b><small>{at(d.timestamp).slice(0,5)}</small></span></button>}
-function Review({d,onClose,onChange,state,notify}){
- const [note,setNote]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[team,setTeam]=useState('Rescue Alpha'),[priority,setPriority]=useState('P1');
- const active=state.tasks.find(t=>t.detection_id===d.id&&t.status!=='resolved');
+function Review({d,onClose,onChange}){
+ const [note,setNote]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('');
  async function run(fn){setBusy(true);setError('');try{await fn();await onChange()}catch(e){setError(e.message)}finally{setBusy(false)}}
  return <Modal title={prettyKind(d)} subtitle={`${d.drone_id.toUpperCase()} / ${d.sensor.toUpperCase()} / ${at(d.timestamp)}`} onClose={onClose}>
   <div className="modal-body"><div className="review-summary"><div className={`finding-icon big ${d.kind==='fire'?'fire':''}`}>{['person','survivor'].includes(d.kind)?<UserRound size={30}/>:<Flame size={30}/>}</div><div><Badge tone={d.status==='confirmed'?'green':'amber'}>{d.status==='new'?'Candidate · unreviewed':d.status}</Badge><h3>{pct(d.confidence*100)} model confidence</h3><p>{d.source==='simulation'?'Scenario-generated finding.':'AI candidate. Independent field confirmation required.'}</p></div></div>
   <dl className="detail-grid"><div><dt>Coordinates</dt><dd>{d.lat!==null?`${d.lat.toFixed(6)}, ${d.lon.toFixed(6)}`:'Unlocated'}</dd></div><div><dt>Position uncertainty</dt><dd>{d.uncertainty_m!==null?`± ${d.uncertainty_m} m`:'Not available'}</dd></div><div><dt>Location basis</dt><dd>{d.location_basis}</dd></div><div><dt>Environment</dt><dd>{d.environment}</dd></div></dl>
   <div className="notice"><Camera size={18}/><span>Detection images are not attached to this event. Confidence alone does not confirm a survivor.</span></div>
   <label className="field">Operator review note<textarea value={note} onChange={e=>setNote(e.target.value)} placeholder="Record what was checked and the next action…" rows={3}/></label>{d.review_note&&<p className="previous-note">Previous review: {d.review_note}</p>}
-  <div className="review-actions"><button className="button" disabled={busy||!note.trim()} onClick={()=>run(()=>api(`/api/detections/${encodeURIComponent(d.id)}/review`,{status:'dismissed',note}))}>Dismiss candidate</button><button className="button primary" disabled={busy||!note.trim()} onClick={()=>run(()=>api(`/api/detections/${encodeURIComponent(d.id)}/review`,{status:'confirmed',note}))}><Check size={16}/>Confirm for response</button></div>
-  {d.status==='confirmed'&&<div className="task-form"><h3>Response task</h3>{active?<p>Already assigned to {active.team} · {active.status}</p>:<><div className="form-row"><label className="field">Team<select value={team} onChange={e=>setTeam(e.target.value)}>{['Rescue Alpha','Rescue Bravo','Fire & Hazard'].map(v=><option key={v}>{v}</option>)}</select></label><label className="field">Priority<select value={priority} onChange={e=>setPriority(e.target.value)}>{['P1','P2','P3'].map(v=><option key={v}>{v}</option>)}</select></label></div><button className="button primary" disabled={busy} onClick={()=>run(async()=>{await api('/api/tasks',{detection_id:d.id,team,priority,note});notify('Response task recorded.');})}><ClipboardList size={16}/>Assign response task</button></>}</div>}
+  <div className="review-actions"><button className="button" disabled={busy||!note.trim()} onClick={()=>run(()=>api(`/api/detections/${encodeURIComponent(d.id)}/review`,{status:'dismissed',note}))}>Dismiss candidate</button><button className="button primary" disabled={busy||!note.trim()} onClick={()=>run(()=>api(`/api/detections/${encodeURIComponent(d.id)}/review`,{status:'confirmed',note}))}><Check size={16}/>Confirm detection</button></div>
   {error&&<p role="alert" className="error-message">{error}</p>}</div>
  </Modal>
 }
@@ -161,11 +163,14 @@ function FlightReplay(){
  <div className="replay-chart"><div className="section-heading"><h3>Relative altitude / metres</h3><small>Recorded wall time · simulator ran at 4×</small></div><svg viewBox="0 0 1000 200" role="img" aria-label="Recorded altitude traces for three SITL aircraft"><text x="0" y="12" fill="#aeaeae" fontSize="11">40</text><text x="0" y="92" fill="#aeaeae" fontSize="11">20</text><text x="0" y="172" fill="#aeaeae" fontSize="11">0</text><path d="M0 15H1000M0 95H1000M0 175H1000" stroke="#454545" fill="none"/>{chart.map((line,i)=><polyline key={i} points={line.points} stroke={line.color} strokeWidth="2.5" fill="none"/>)}<path d={`M${cursor/end*1000} 0V190`} stroke="#d3d3d3" strokeWidth="2"/></svg></div><p className="muted">Map cells show the uploaded plan. Tracks and altitude use recorded MAVLink positions; map tracks omit samples before GPS fix. These runs do not validate physical thrust, RF range, thermal detection or navigation without GPS.</p></div>
 }
 function FollowFleet({enabled,fleet,selected}){const map=useMap();const key=fleet.map(d=>`${d.id}:${d.telemetry.lat}:${d.telemetry.lon}`).join('|');useEffect(()=>{if(!enabled||!fleet.length)return;if(selected==='ALL'){map.fitBounds(fleet.map(d=>[d.telemetry.lat,d.telemetry.lon]),{padding:[70,70],maxZoom:19,animate:false})}else{const d=fleet.find(d=>d.id===selected);if(d)map.panTo([d.telemetry.lat,d.telemetry.lon],{animate:false})}},[enabled,selected,key,map]);return null}
-function OriginalWorkspace({state,selected,onSelect,onPage,onPlanner,onSensors,onFinding,onChange,notify,connected,page='control',children}){
- const [target,setTarget]=useState('ALL'),[fleetQuery,setFleetQuery]=useState(''),[drawing,setDrawing]=useState(false),[boundary,setBoundary]=useState([]),[lat,setLat]=useState(''),[lon,setLon]=useState(''),[follow,setFollow]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState('');
- const [planType,setPlanType]=useState('area'),[speed,setSpeed]=useState(5),[altitude,setAltitude]=useState(5*.3048),[spacing,setSpacing]=useState(55),[layer,setLayer]=useState(5*.3048),[stagger,setStagger]=useState(5);const file=useRef();
+function OriginalWorkspace({state,selected,onSelect,onPage,onPlanner,onSensors,onFinding,onChange,notify,connected,page='home',children}){
+ const [target,setTarget]=useState('ALL'),[fleetQuery,setFleetQuery]=useState(''),[drawing,setDrawing]=useState(false),[boundary,setBoundary]=useState([]),[follow,setFollow]=useState(false);
+ const [planType,setPlanType]=useState('area'),[speed,setSpeed]=useState(5),[altitude,setAltitude]=useState(5*.3048),[spacing,setSpacing]=useState(55),[layer,setLayer]=useState(5*.3048),[stagger,setStagger]=useState(5);
  const [previewPlan,setPreviewPlan]=useState(null);
  const [missionStartTarget,setMissionStartTarget]=useState(null);
+ const [drawer,setDrawer]=useState(null);
+ const [confirmPrompt,setConfirmPrompt]=useState(null);
+ const [confirmBusy,setConfirmBusy]=useState(false);
  const mission=state.mission,recovery=mission?.recovery||{};
  const controlFleet=[...state.drones,...Object.entries(state.hardware?.agents||{}).filter(([id])=>!state.drones.some(d=>d.id===id)).map(([id,a])=>({id,name:a.name||id,join_order:a.join_order,joined_at:a.joined_at,fleet_number:a.fleet_number,agent_update_status:a.agent_update_status,color:'#aaa',online:!!a.online,health:a.online?'FC connected · waiting for position':'offline',telemetry:{mode:a.mode||'UNKNOWN',armed:!!a.armed,altitude_m:a.altitude_m??null,speed_mps:a.speed_mps??null,battery_pct:a.battery_pct??null,gps_sats:a.gps_sats??null,gps_fix:a.gps_fix??0,voltage_v:a.voltage_v??null,current_a:a.current_a??null,heading_deg:a.heading_deg??null,roll_deg:a.roll_deg??null,pitch_deg:a.pitch_deg??null,rc:a.rc,telemetry_fresh:a.telemetry_fresh},links:{mqtt:{healthy:!!a.online},radio:{healthy:false}}}))].map(d=>{const a=state.hardware?.agents?.[d.id];if(!a?.online)return d;const fields=['altitude_m','speed_mps','battery_pct','voltage_v','current_a','heading_deg','gps_sats','gps_fix','roll_deg','pitch_deg','rc'];return {...d,name:a.name||d.name,fleet_number:a.fleet_number,agent_update_status:a.agent_update_status,online:!!a.fc_connected,health:a.navigation?.valid?'FC connected':'FC connected · waiting for position',telemetry:{...d.telemetry,...Object.fromEntries(fields.map(k=>[k,a[k]??null]))},links:{...d.links,mqtt:{...d.links.mqtt,healthy:true}}}}).sort((a,b)=>(a.fleet_number??Infinity)-(b.fleet_number??Infinity)||(a.join_order??Infinity)-(b.join_order??Infinity));
  useEffect(()=>{if(target!=='ALL'&&!controlFleet.some(d=>d.id===target))setTarget('ALL')},[target,controlFleet.map(d=>d.id).join('|')]);
@@ -178,20 +183,178 @@ function OriginalWorkspace({state,selected,onSelect,onPage,onPlanner,onSensors,o
  function updateDraft(patch){const setters={boundary:setBoundary,planType:setPlanType,drawing:setDrawing,speed:setSpeed,altitude:setAltitude,spacing:setSpacing,layer:setLayer,stagger:setStagger};for(const [key,value] of Object.entries(patch))setters[key]?.(value)}
  function mapPoint(points){try{setBoundary(appendDraftPoint(boundary,points.at(-1),planType))}catch(e){notify(e.message)}}
  const affected=(recovery.awaiting_confirmation?.length||0)+(recovery.excluded_ids?.length||0);
- return <div className="original-workspace"><aside className="original-sidebar"><header className="original-brand"><div><h1><ShieldCheck size={20}/>ApexSentinel<span>.SWARM</span></h1><p>Autonomous multi-agent ground control</p></div><span className="badge blue">v2.4</span></header><div className="original-start-control" ref={setMissionStartTarget}/><div className="original-scroll">
- <section className="original-panel"><div className="section-heading"><h3>Command scope</h3><small>{target==='ALL'?'Broadcast':'Direct target'}</small></div><div className="scope-buttons">{controlFleet.length>6?<label className="fleet-target-label">Target aircraft<select aria-label="Target aircraft" value={target} onChange={e=>choose(e.target.value)}><option value="ALL">ALL SWARM · {controlFleet.length} registered</option>{controlFleet.map(d=><option key={d.id} value={d.id}>{d.name} · {d.id}</option>)}</select></label>:<><button className={`button ${target==='ALL'?'primary':''}`} onClick={()=>choose('ALL')}>ALL SWARM</button>{controlFleet.map(d=><button className={`button ${target===d.id?'primary':''}`} key={d.id} onClick={()=>choose(d.id)}>{d.name}</button>)}</>}</div></section>
- <section className="original-fleet"><div className="section-heading"><h3>Fleet status</h3><small>{state.connected_drone_count??controlFleet.filter(d=>d.online).length} connected</small></div>{controlFleet.length>6&&<input className="fleet-search" aria-label="Find aircraft" placeholder="Find aircraft by name or ID…" value={fleetQuery} onChange={e=>setFleetQuery(e.target.value)}/>} {visibleFleet.map(d=><button className={`original-unit ${target===d.id||target==='ALL'?'selected':''}`} style={{'--unit-color':d.color}} key={d.id} onClick={()=>choose(d.id)}><div><b>{d.name}</b><span className="badge">{d.mission_state==='unavailable'?'UNAVAILABLE':d.telemetry.mode}</span><small>{d.telemetry.armed?'ARMED':'DISARMED'}</small></div><dl><div><dt>ALT REL</dt><dd>{d.telemetry.altitude_m==null?'—':(d.telemetry.altitude_m/.3048).toFixed(1)+' ft'}</dd></div><div><dt>SPEED</dt><dd>{d.telemetry.speed_mps==null?'—':d.telemetry.speed_mps.toFixed(1)+' m/s'}</dd></div><div><dt>BATTERY</dt><dd>{d.telemetry.battery_pct==null?'—':Math.round(d.telemetry.battery_pct)+'%'}</dd></div><div><dt>GPS SATS</dt><dd>{d.telemetry.gps_sats??'—'}</dd></div><div><dt>VOLTAGE</dt><dd>{d.telemetry.voltage_v==null?'—':d.telemetry.voltage_v.toFixed(2)+' V'}</dd></div><div><dt>CURRENT</dt><dd>{d.telemetry.current_a==null?'—':d.telemetry.current_a.toFixed(2)+' A'}</dd></div><div><dt>HEADING</dt><dd>{d.telemetry.heading_deg==null?'—':Math.round(d.telemetry.heading_deg)+'°'}</dd></div><div><dt>GPS FIX</dt><dd>{d.telemetry.gps_fix==null?'—':(['No GPS','No fix','2D','3D','DGPS','RTK float','RTK fixed'][d.telemetry.gps_fix]||d.telemetry.gps_fix)}</dd></div><div><dt>ROLL</dt><dd>{d.telemetry.roll_deg==null?'—':d.telemetry.roll_deg.toFixed(1)+'°'}</dd></div><div><dt>PITCH</dt><dd>{d.telemetry.pitch_deg==null?'—':d.telemetry.pitch_deg.toFixed(1)+'°'}</dd></div></dl><p><span className={d.links.mqtt.healthy?'good':'warn'}>IP {d.links.mqtt.healthy?'online':'stale'}</span><span className={d.links.radio.healthy?'good':'warn'}>RF {d.links.radio.healthy?'online':'stale'}</span><span>{d.telemetry.gps_fix<3?(d.health+' · GPS unavailable'):d.health}</span></p>{d.agent_update_status&&<p className="deck-hint">Pi script: {d.agent_update_status==='current'?'up to date':d.agent_update_status==='update-required'?'update required':'offline · version unverified'}</p>}</button>)}{controlFleet.length>0&&!visibleFleet.length&&<p className="deck-hint">No matching aircraft.</p>}{!controlFleet.length&&<p className="deck-hint">Awaiting registered telemetry. Open Connections for input status.</p>}</section>
- <FlightDeck follow={follow} onFollow={()=>setFollow(!follow)} state={state} target={target} onSend={send} onPlanner={()=>onPlanner(defaults())} connected={connected&&page!=='replay'} context={page} onMissionAction={()=>action(mission?.status==='paused'?'resume':'pause')}/>
- <ClassicMissionPlanner startTarget={missionStartTarget} state={state} target={target} draft={draft} onDraft={updateDraft} onChange={onChange} notify={notify} connected={connected&&page!=='replay'} onPreview={setPreviewPlan}/>
- <section className="original-panel"><h3><ShieldCheck size={15}/>Failsafe coordination</h3><p className="deck-hint">Lost aircraft → release pending cells → remaining ready fleet. Contact loss → hold for clearance.</p><button className="button full" onClick={()=>onPage('recovery')}>Fleet recovery{affected>0?` · ${affected} affected`:''}</button></section>
- </div></aside><main className="original-main"><header className="original-map-nav"><div className="original-mobile-brand">ApexSentinel<span>.SWARM</span></div><nav aria-label="Workspace navigation">{navItems.map(([id,Icon,label])=><button key={id} aria-label={label} className={id===page?'active':''} aria-current={id===page?'page':undefined} onClick={()=>onPage(id)}><Icon size={15}/><span>{label}</span></button>)}</nav><span className="badge" aria-live="polite">Drones connected: {state.connected_drone_count??state.drones.filter(d=>d.online).length}</span><span className="badge amber">{page==='replay'?'SITL · RECORDED':state.mode==='simulation'?'SIMULATION · 4×':state.mode.toUpperCase()}</span></header>{!connected&&<div className="original-recovery-banner" role="status"><WifiOff size={16}/>GCS connection lost. Telemetry may be stale; flight-deck commands are unavailable.</div>}<div className="original-mission-bar"><div><strong>{page==='control'?(mission?.name||'No mission planned'):navItems.find(n=>n[0]===page)?.[2]}</strong><span>{mission?.status||'Awaiting plan'} · {(mission?.coverage_pct||0).toFixed(1)}% cells visited{mission?.estimated_visit_count>0?(' · '+mission.estimated_visit_count+' estimated'):''}{drawing?` · Drawing ${boundary.length} vertices`:''}</span></div><button className="button small" onClick={()=>onPlanner(defaults())}>New mission</button></div>
- {affected>0&&<button className="original-recovery-banner" onClick={()=>onPage('recovery')}><AlertTriangle size={17}/>{recovery.awaiting_confirmation?.length?'Contact lost — search held for clearance':recovery.blocked_reason?'Recovery blocked — review unassigned cells':`${recovery.excluded_ids?.length} aircraft left search · coverage recovery revision ${recovery.revision||0}`}<ChevronRight size={17}/></button>}
- {page==='control'?<> <div className="original-map-area" style={{'--gps-legend-bottom':state.drones.length>3?'260px':'185px'}}><MapView state={state} selected={selected} onSelect={choose} findings={state.detections} onFinding={onFinding} planning={drawing} draftType={planType} plan={previewPlan} draftVisible={boundary.length>0&&!previewPlan} setOutlineBoundary={points=>{if(points.length<3||points.length>64){notify('Trace a closed outline with at least three corners; review the boundary before allocating.');return}setBoundary(points);setDrawing(false)}} setBoxBoundary={setBoundary} showFleetWhilePlanning boundary={boundary} setBoundary={mapPoint} follow={follow} followTarget={target}/>{!drawing&&<section className="original-gps-hud"><header><strong>Fleet position · GPS / estimated</strong><button className="button small" aria-pressed={follow} onClick={()=>setFollow(!follow)}>Auto-follow {follow?'ON':'OFF'}</button></header>{state.connected_drone_count>0&&!state.drones.some(d=>d.map_position_valid!==false)&&<p className="deck-hint">Connected aircraft have no fresh GPS/EKF position. Telemetry remains available in Fleet status.</p>}{state.drones.map(d=><div key={d.id}><b style={{color:d.color}}>{d.name}</b><span>{d.map_position_valid===false?'Position unavailable · waiting for GPS/EKF':`${d.telemetry.lat.toFixed(6)}, ${d.telemetry.lon.toFixed(6)} ${d.telemetry.gps_fix<3?'[EST]':''}`}</span></div>)}</section>}</div>
- <footer className="original-map-footer"><span><ShieldCheck size={14}/>{state.mode==='simulation'?'Simulation commands only':state.hardware_commands_enabled?'Signed hardware controls':'Hardware channel unavailable'}</span><button className="button small" disabled={!['active','paused'].includes(mission?.status)||state.mode!=='simulation'} onClick={()=>action(mission.status==='paused'?'resume':'pause')}>{mission?.status==='paused'?'Resume':'Hold'}</button><button className="button small" disabled={!['active','paused'].includes(mission?.status)||state.mode!=='simulation'} onClick={()=>action('return')}>Return fleet</button><button className="button small" disabled={!state.drones.length} onClick={onSensors}>RGB / thermal</button><a className="button small" href="/api/export/handover.json" download>Handover</a></footer></>:<div className="original-content">{children}</div>}</main></div>
+ const onlineCount=state.connected_drone_count??controlFleet.filter(d=>d.online).length;
+ const pendingDetections=(state.detections||[]).filter(d=>d.status==='new').length;
+ const activeDrone=(target!=='ALL'?controlFleet.find(d=>d.id===target):null)||controlFleet.find(d=>d.id===selected)||controlFleet.find(d=>d.online)||controlFleet[0]||null;
+ const physical=state.mode==='monitor';
+
+ function toggleDrawer(name){setDrawer(prev=>prev===name?null:name)}
+
+ async function runQuickAction(kind){
+  setConfirmBusy(true);
+  try{
+   if(physical){
+    const extra=kind==='land'?{landing_area_clear:true}:kind==='takeoff'?{altitude_m:Number(altitude)}:{};
+    const r=await api('/api/hardware/action',{action:kind,target,...extra});
+    notify(`${kind.toUpperCase()} queued for ${(r.targets||[]).join(', ')||'fleet'}.`);
+   }else{
+    if(kind==='hold'||kind==='resume'){
+     if(mission&&['active','paused'].includes(mission.status)){
+      await api('/api/mission/action',{action:kind==='hold'?'pause':'resume'});
+     }else{
+      await api('/api/simulation/command',{command:'set-mode',target,mode:kind==='hold'?'LOITER':'AUTO'});
+     }
+    }else if(kind==='land'){
+     await api('/api/simulation/command',{command:'land',target,landing_area_clear:true});
+    }else if(kind==='rtl'){
+     if(mission&&['active','paused'].includes(mission.status)){
+      await api('/api/mission/action',{action:'return'});
+     }else{
+      await api('/api/simulation/command',{command:'rtl',target});
+     }
+    }else if(kind==='takeoff'){
+     await api('/api/simulation/command',{command:'takeoff',target,altitude_m:Number(altitude)});
+    }
+    await onChange();
+    notify(`${kind.toUpperCase()} acknowledged.`);
+   }
+   setConfirmPrompt(null);
+  }catch(e){
+   notify(e.message);
+   setConfirmPrompt(null);
+  }finally{
+   setConfirmBusy(false);
+  }
+ }
+
+ function askConfirm(kind){
+  const scopeLabel=target==='ALL'?'all connected aircraft':(activeDrone?.name||target);
+  const meta={
+   takeoff:{title:`Arm and take off (${scopeLabel})`,subtitle:`Climb to ${(Number(altitude)/.3048).toFixed(1)} ft in GUIDED mode.`,action:()=>runQuickAction('takeoff')},
+   land:{title:`Land ${scopeLabel} at current position`,subtitle:'Confirm ground landing area is clear before sliding.',action:()=>runQuickAction('land')},
+   rtl:{title:`Return to launch (${scopeLabel})`,subtitle:'Command RTL and abort active search sweep.',action:()=>runQuickAction('rtl')},
+   hold:{title:`Hold position (${scopeLabel})`,subtitle:'Pause active sweep and switch aircraft to LOITER/HOLD.',action:()=>runQuickAction('hold')},
+   resume:{title:`Resume mission (${scopeLabel})`,subtitle:'Continue autonomous search from the current waypoint.',action:()=>runQuickAction('resume')},
+  }[kind];
+  if(meta)setConfirmPrompt(meta);
+ }
+
+ const t=activeDrone?.telemetry||{};
+ const gpsFixLabel=t.gps_fix==null?'—':(['No GPS','No fix','2D','3D','DGPS','RTK float','RTK fixed'][t.gps_fix]||String(t.gps_fix));
+ const statusLabel=activeDrone?(t.armed?'Flying / Armed':'Ready / Disarmed'):'Awaiting drone';
+ const modeLabel=activeDrone?(t.mode||'UNKNOWN'):'STANDBY';
+ const drawerTitles={fleet:'Fleet Status',plan:'Search Planner',actions:'Flight Deck & Safety'};
+
+ return <div className="app-shell-full">
+  <header className="topbar qgc-topbar">
+   <button className="topbar-brand" onClick={()=>onPage('home')}>
+    <ShieldCheck size={22}/>
+    <div>
+     <h1>ApexSentinel<span>.SWARM</span></h1>
+     <p>{state.mode==='simulation'?'SIMULATION · 4×':physical?'HARDWARE MONITOR':state.mode.toUpperCase()}</p>
+    </div>
+   </button>
+
+   <div className="topbar-telemetry" aria-label="Primary aircraft status">
+    <span className="topbar-pill"><b>{statusLabel}</b></span>
+    <span className="topbar-pill mode">{modeLabel}</span>
+    <label className="topbar-scope">
+     <select aria-label="Target aircraft" value={target} onChange={e=>choose(e.target.value)}>
+      <option value="ALL">ALL ({controlFleet.length})</option>
+      {controlFleet.map(d=><option key={d.id} value={d.id}>{d.name}</option>)}
+     </select>
+    </label>
+    <span className="topbar-metric" title="GPS satellites and fix"><Satellite size={15}/> {t.gps_sats??'—'} <small>{gpsFixLabel}</small></span>
+    <span className="topbar-metric" title="Battery percentage"><Battery size={15}/> {t.battery_pct==null?'—':`${Math.round(t.battery_pct)}%`}</span>
+    <span className="topbar-metric" title="Mission coverage">{mission?`${(mission.coverage_pct||0).toFixed(0)}%`:'No plan'}</span>
+   </div>
+
+   <nav aria-label="Workspace navigation" className="topbar-nav">
+    {navItems.map(([id,Icon,label])=><button key={id} aria-label={label} className={id===page?'active':''} aria-current={id===page?'page':undefined} onClick={()=>onPage(id)}><Icon size={15}/><span>{label}</span>{id==='detections'&&pendingDetections>0&&<em className="nav-count">{pendingDetections}</em>}{id==='recovery'&&affected>0&&<em className="nav-count warn">{affected}</em>}</button>)}
+   </nav>
+  </header>
+  {!connected&&<div className="original-recovery-banner" role="status"><WifiOff size={16}/>GCS connection lost. Telemetry may be stale; commands are unavailable.</div>}
+  {affected>0&&<button className="original-recovery-banner" onClick={()=>onPage('recovery')}><AlertTriangle size={17}/>{recovery.awaiting_confirmation?.length?'Contact lost — search held for clearance':recovery.blocked_reason?'Recovery blocked — review unassigned cells':`${recovery.excluded_ids?.length} aircraft left search · coverage recovery revision ${recovery.revision||0}`}<ChevronRight size={17}/></button>}
+
+  <div className={`fly-stage ${page==='home'?'':'hidden'}`}>
+   <div className="fly-map-canvas">
+    <MapView state={state} selected={selected} onSelect={choose} findings={state.detections} onFinding={onFinding} planning={drawing} draftType={planType} plan={previewPlan} draftVisible={boundary.length>0&&!previewPlan} setOutlineBoundary={points=>{if(points.length<3||points.length>64){notify('Trace a closed outline with at least three corners; review the boundary before allocating.');return}setBoundary(points);setDrawing(false)}} setBoxBoundary={setBoundary} showFleetWhilePlanning boundary={boundary} setBoundary={mapPoint} follow={follow} followTarget={target}/>
+   </div>
+
+   <aside className="hud-left-rail" aria-label="Fly tools">
+    <button className={drawer==='fleet'?'active':''} onClick={()=>toggleDrawer('fleet')} title="Fleet status and drone list"><Radio size={19}/><span>Fleet</span></button>
+    <button className={drawer==='plan'?'active':''} onClick={()=>toggleDrawer('plan')} title="Search boundary and mission planner"><Compass size={19}/><span>Plan</span></button>
+    <button disabled={!connected||!controlFleet.length} onClick={()=>askConfirm('takeoff')} title="Arm and takeoff"><PlaneTakeoff size={19}/><span>Takeoff</span></button>
+    <button disabled={!connected||!controlFleet.length} onClick={()=>askConfirm('land')} title="Land at current position"><ArrowDown size={19}/><span>Land</span></button>
+    <button disabled={!connected||!controlFleet.length} onClick={()=>askConfirm('rtl')} title="Return to launch"><RotateCcw size={19}/><span>Return</span></button>
+    <button disabled={!connected||!controlFleet.length} onClick={()=>askConfirm(mission?.status==='paused'?'resume':'hold')} title={mission?.status==='paused'?'Resume mission':'Hold position'}>{mission?.status==='paused'?<Play size={19}/>:<Pause size={19}/> }<span>{mission?.status==='paused'?'Resume':'Hold'}</span></button>
+    <button className={drawer==='actions'?'active':''} onClick={()=>toggleDrawer('actions')} title="Full flight deck, indoor bench, RC and servo"><Sliders size={19}/><span>Actions</span></button>
+   </aside>
+
+   <aside className={`hud-drawer ${drawer?'':'hidden'}`} aria-label={drawerTitles[drawer]||'Panel'}>
+    <header className="hud-drawer-head">
+     <h3>{drawerTitles[drawer]||'Controls'}</h3>
+     <button className="icon-button" aria-label="Close drawer" onClick={()=>setDrawer(null)}><X size={18}/></button>
+    </header>
+    <div className="hud-drawer-body">
+     <div className={drawer==='fleet'?'':'hidden'}>
+      <section className="original-fleet">
+       <div className="section-heading"><h3>Connected fleet</h3><small>{onlineCount} / {controlFleet.length}</small></div>
+       {controlFleet.length>4&&<input className="fleet-search" aria-label="Find aircraft" placeholder="Find aircraft by name or ID…" value={fleetQuery} onChange={e=>setFleetQuery(e.target.value)}/>}
+       {visibleFleet.map(d=><button className={`original-unit ${target===d.id||target==='ALL'?'selected':''}`} style={{'--unit-color':d.color}} key={d.id} onClick={()=>choose(d.id)}><div><b>{d.name}</b><span className="badge">{d.mission_state==='unavailable'?'UNAVAILABLE':d.telemetry.mode}</span><small>{d.telemetry.armed?'ARMED':'DISARMED'}</small></div><dl><div><dt>ALT REL</dt><dd>{d.telemetry.altitude_m==null?'—':(d.telemetry.altitude_m/.3048).toFixed(1)+' ft'}</dd></div><div><dt>SPEED</dt><dd>{d.telemetry.speed_mps==null?'—':d.telemetry.speed_mps.toFixed(1)+' m/s'}</dd></div><div><dt>BATTERY</dt><dd>{d.telemetry.battery_pct==null?'—':Math.round(d.telemetry.battery_pct)+'%'}</dd></div><div><dt>GPS SATS</dt><dd>{d.telemetry.gps_sats??'—'}</dd></div><div><dt>VOLTAGE</dt><dd>{d.telemetry.voltage_v==null?'—':d.telemetry.voltage_v.toFixed(2)+' V'}</dd></div><div><dt>CURRENT</dt><dd>{d.telemetry.current_a==null?'—':d.telemetry.current_a.toFixed(2)+' A'}</dd></div><div><dt>HEADING</dt><dd>{d.telemetry.heading_deg==null?'—':Math.round(d.telemetry.heading_deg)+'°'}</dd></div><div><dt>GPS FIX</dt><dd>{d.telemetry.gps_fix==null?'—':(['No GPS','No fix','2D','3D','DGPS','RTK float','RTK fixed'][d.telemetry.gps_fix]||d.telemetry.gps_fix)}</dd></div></dl><p><span className={d.links.mqtt.healthy?'good':'warn'}>IP {d.links.mqtt.healthy?'online':'stale'}</span><span className={d.links.radio.healthy?'good':'warn'}>RF {d.links.radio.healthy?'online':'stale'}</span><span>{d.telemetry.gps_fix<3?(d.health+' · GPS unavailable'):d.health}</span></p>{d.agent_update_status&&<p className="deck-hint">Pi script: {d.agent_update_status==='current'?'up to date':d.agent_update_status==='update-required'?'update required':'offline · version unverified'}</p>}</button>)}
+       {controlFleet.length>0&&!visibleFleet.length&&<p className="deck-hint">No matching aircraft.</p>}
+       {!controlFleet.length&&<div className="dash-empty-card"><Radio size={20}/><div><strong>Awaiting registered telemetry</strong><p className="deck-hint">Connect a companion agent or switch to simulation mode.</p><div className="deck-row"><button className="button small" onClick={()=>onPage('connections')}>Connections</button><button className="button small" onClick={()=>onPage('docker-logs')}>Docker logs</button></div></div></div>}
+      </section>
+      <div className="hud-drawer-links">
+       <button className="button small" onClick={()=>onPage('recovery')}>Recovery{affected>0?` (${affected})`:''}</button>
+       <button className="button small" onClick={()=>onPage('navigation')}>Nav lab</button>
+       <button className="button small" onClick={()=>onPlanner(defaults())}>Modal planner</button>
+      </div>
+     </div>
+     <div className={drawer==='plan'?'':'hidden'}>
+      <div className="original-start-control" ref={setMissionStartTarget}/>
+      <ClassicMissionPlanner startTarget={missionStartTarget} state={state} target={target} draft={draft} onDraft={updateDraft} onChange={onChange} notify={notify} connected={connected} onPreview={setPreviewPlan}/>
+     </div>
+     <div className={drawer==='actions'?'':'hidden'}>
+      <FlightDeck follow={follow} onFollow={()=>setFollow(!follow)} state={state} target={target} onSend={send} onPlanner={()=>onPlanner(defaults())} connected={connected} context={page} onMissionAction={()=>action(mission?.status==='paused'?'resume':'pause')}/>
+     </div>
+    </div>
+   </aside>
+
+   {confirmPrompt&&<div className="hud-confirm-anchor"><ConfirmationSlider prompt={confirmPrompt} busy={confirmBusy} onConfirm={confirmPrompt.action} onCancel={()=>setConfirmPrompt(null)}/></div>}
+
+   <div className="hud-right-top">
+    <AttitudeCompass rollDeg={t.roll_deg} pitchDeg={t.pitch_deg} headingDeg={t.heading_deg} valid={Boolean(activeDrone?.online)}/>
+   </div>
+
+   <div className="hud-right-tools" aria-label="Payload and workspace shortcuts">
+    <button onClick={()=>onPage('cameras')} title="All drone cameras"><Camera size={18}/><span>Cameras</span></button>
+    <button onClick={()=>onPage('detections')} title="Review detections"><ScanEye size={18}/><span>Findings{pendingDetections>0?` (${pendingDetections})`:''}</span></button>
+    <button onClick={()=>onPlanner(defaults())} title="Open full mission modal"><Plus size={18}/><span>Mission</span></button>
+    <button onClick={()=>onPage('docker-logs')} title="View live Docker logs"><Terminal size={18}/><span>Logs</span></button>
+    <a href="/api/export/handover.json" download title="Export handover JSON"><Download size={18}/><span>Export</span></a>
+   </div>
+
+   <div className="hud-bottom-left">
+    <VideoSwitcher drone={activeDrone} mode={state.mode} onExpand={onSensors} onCameras={()=>onPage('cameras')}/>
+   </div>
+
+   <section className="hud-instrument-bar" aria-label="Flight instruments">
+    <div className="hud-inst"><span>ALT REL</span><strong>{t.altitude_m==null?'—':`${(t.altitude_m/.3048).toFixed(1)} ft`}</strong></div>
+    <div className="hud-inst"><span>SPEED</span><strong>{t.speed_mps==null?'—':`${t.speed_mps.toFixed(1)} m/s`}</strong></div>
+    <div className="hud-inst"><span>VOLT</span><strong>{t.voltage_v==null?'—':`${t.voltage_v.toFixed(1)} V`}</strong></div>
+    <div className="hud-inst"><span>GPS</span><strong>{activeDrone&&activeDrone.map_position_valid!==false&&Number.isFinite(t.lat)?`${t.lat.toFixed(5)}, ${t.lon.toFixed(5)}`:'Awaiting fix'}</strong></div>
+    <div className="hud-inst"><span>LINKS</span><strong>IP {activeDrone?.links?.mqtt?.healthy?'OK':'—'} · RF {activeDrone?.links?.radio?.healthy?'OK':'—'}</strong></div>
+    <button className={`button small ${follow?'primary':''}`} aria-pressed={follow} onClick={()=>setFollow(!follow)}>{follow?'Follow ON':'Follow OFF'}</button>
+   </section>
+  </div>
+
+  {page!=='home'&&<main className="full-page"><div className="original-content">{children}</div></main>}
+ </div>;
 }
 
 export default function App(){
- const [state,setState]=useState(null),[connected,setConnected]=useState(false),[page,setPage]=useState(()=>navItems.some(n=>n[0]===window.location.hash.slice(1))?window.location.hash.slice(1):'control'),[selected,setSelected]=useState(null),[finding,setFinding]=useState(null),[planner,setPlanner]=useState(false),[sensors,setSensors]=useState(false),[query,setQuery]=useState(''),[filter,setFilter]=useState('all'),[toast,setToast]=useState(null),[error,setError]=useState(null),[busy,setBusy]=useState(false),[mobileNav,setMobileNav]=useState(false);
+ const [state,setState]=useState(null),[connected,setConnected]=useState(false),[page,setPage]=useState(()=>navItems.some(n=>n[0]===window.location.hash.slice(1))?window.location.hash.slice(1):'home'),[selected,setSelected]=useState(null),[finding,setFinding]=useState(null),[planner,setPlanner]=useState(false),[sensors,setSensors]=useState(false),[query,setQuery]=useState(''),[filter,setFilter]=useState('all'),[toast,setToast]=useState(null),[error,setError]=useState(null),[busy,setBusy]=useState(false);
  const notify=message=>setToast(message);
  async function refresh(){const s=await api('/api/state',undefined,'GET');setState({...s,drones:s.drones.map((d,i)=>({...d,color:COLORS[i%COLORS.length]}))});return s}
  useEffect(()=>{refresh().catch(e=>setError(e.message));const socket=io({transports:['websocket','polling']});socket.on('connect',()=>setConnected(true));socket.on('disconnect',()=>setConnected(false));socket.on('state',s=>{setState({...s,drones:s.drones.map((d,i)=>({...d,color:COLORS[i%COLORS.length]}))});setError(null)});return()=>socket.disconnect()},[]);
@@ -200,7 +363,7 @@ export default function App(){
  const findings=useMemo(()=>state?.detections.filter(d=>(filter==='all'||(filter==='people'?['person','survivor'].includes(d.kind):filter==='hazards'?!['person','survivor'].includes(d.kind):d.status==='new'))&&(`${prettyKind(d)} ${d.drone_id} ${d.status}`).toLowerCase().includes(query.toLowerCase()))||[],[state,query,filter]);
  const activeFinding=state?.detections.find(d=>d.id===finding);const drone=state?.drones.find(d=>d.id===selected)||state?.drones[0];const mission=state?.mission;
  if(!state)return <div className="loading-screen"><Crosshair size={42}/><h1>ApexSentinel</h1><p>{error||'Connecting to mission control…'}</p>{error&&<button className="button primary" onClick={()=>refresh().catch(e=>setError(e.message))}>Reconnect</button>}</div>;
- const dialogs=<>{planner&&<MissionPlanner defaults={typeof planner==='object'?planner:{}} state={state} onClose={()=>setPlanner(false)} onChange={refresh} notify={notify}/>}{activeFinding&&<Review d={activeFinding} state={state} onClose={()=>setFinding(null)} onChange={refresh} notify={notify}/>}{sensors&&drone&&<Sensors drone={drone} mode={state.mode} onClose={()=>setSensors(false)}/>} {toast&&<div className="toast" role="status">{toast}<IconButton label="Dismiss notification" onClick={()=>setToast(null)}><X size={15}/></IconButton></div>}</>;
+ const dialogs=<>{planner&&<MissionPlanner defaults={typeof planner==='object'?planner:{}} state={state} onClose={()=>setPlanner(false)} onChange={refresh} notify={notify}/>}{activeFinding&&<Review d={activeFinding} onClose={()=>setFinding(null)} onChange={refresh}/>}{sensors&&drone&&<Sensors drone={drone} mode={state.mode} onClose={()=>setSensors(false)}/>} {toast&&<div className="toast" role="status">{toast}<IconButton label="Dismiss notification" onClick={()=>setToast(null)}><X size={15}/></IconButton></div>}</>;
  const content=(
   <section className="data-workspace">
    {page==='cameras'&&<CameraWall state={state}/>}
@@ -208,7 +371,7 @@ export default function App(){
    {page==='navigation'&&<NavigationLab state={state} onResume={async()=>{await api('/api/mission/action',{action:'resume'});await refresh();notify('GPS-valid scenario resumed.')}} onFault={async data=>{await api('/api/simulation/navigation',data);await refresh();notify(data.enabled?'GPS outage injected. Position is now estimated from motion.':'GPS restored. Review held missions before resuming.')}}/>}
    {page==='recovery'&&<RecoveryPanel state={state} Modal={Modal} onRetry={async()=>{await api('/api/simulation/replan',{});await refresh();notify('Remaining fleet re-evaluated.')}} onEvent={async data=>{await api('/api/simulation/aircraft-event',data);await refresh();notify('Recovery state updated.')}}/>}
    {page==='detections'&&<><div className="data-toolbar"><div className="search-field"><Search size={16}/><input aria-label="Search findings" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search class, aircraft or review state…"/></div><select aria-label="Filter findings" value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">All findings</option><option value="people">People</option><option value="hazards">Hazards</option><option value="new">Unreviewed</option></select><a className="button" href="/api/export/report.csv" download><Download size={15}/>Findings CSV</a><a className="button" href="/api/export/geojson" download><FileJson size={15}/>GeoJSON</a></div><div className="detection-grid">{findings.map(d=><article className="finding-record" key={d.id}><DetectionCard d={d} onClick={()=>setFinding(d.id)}/><dl><div><dt>Location</dt><dd>{d.lat!==null?`${d.lat.toFixed(5)}, ${d.lon.toFixed(5)}`:'Not geolocated'}</dd></div><div><dt>Uncertainty</dt><dd>{d.uncertainty_m!==null?`± ${d.uncertainty_m} m`:'Unknown'}</dd></div></dl><button className="button full" onClick={()=>setFinding(d.id)}>Review finding <ChevronRight size={15}/></button></article>)}</div>{!findings.length&&<Empty title="No matching findings">Change the filter or wait for a new detection.</Empty>}</>}
-   {page==='tasks'&&<><div className="section-heading"><h2>Responder task board</h2><span className="muted">Internal task record / no external messages sent</span></div>{state.tasks.length?<div className="task-board">{['assigned','enroute','resolved'].map(status=><div className="task-column" key={status}><h3>{status==='enroute'?'En route':status}<Badge>{state.tasks.filter(t=>t.status===status).length}</Badge></h3>{state.tasks.filter(t=>t.status===status).map(t=>{const d=state.detections.find(d=>d.id===t.detection_id);return <article className="task-card" key={t.id}><Badge tone={t.priority==='P1'?'amber':'blue'}>{t.priority}</Badge><h3>{t.team}</h3><p>{d?prettyKind(d):'Reviewed finding'}</p><small>{t.id}</small>{d?.lat!==null&&<p className="coordinates">{d?.lat.toFixed(5)}, {d?.lon.toFixed(5)}</p>}{status!=='resolved'&&<button className="button full" disabled={busy} onClick={()=>execute(()=>api(`/api/tasks/${t.id}`,{status:status==='assigned'?'enroute':'resolved'},'PATCH'),'Response task updated.')}>{status==='assigned'?'Mark en route':'Mark resolved'}<ChevronRight size={14}/></button>}</article>})}</div>)}</div>:<Empty icon={ClipboardList} title="No response tasks yet">Confirm a candidate finding, then assign it to a responder team.</Empty>}</>}
+   {page==='docker-logs'&&<DockerLogs/>}
    {page==='log'&&<><div className="section-heading"><h2>Persistent incident record</h2><a className="button" href="/api/export/handover.json" download><Download size={15}/>Export handover</a></div><div className="log-table"><div className="log-row heading"><span>Time</span><span>Event</span><span>Details</span></div>{state.audit.map(e=><div className="log-row" key={e.id}><time>{at(e.timestamp)}</time><Badge tone={e.level==='warning'?'amber':'neutral'}>{e.kind}</Badge><span>{e.message}</span></div>)}</div></>}
    {page==='connections'&&<><div className="section-heading"><h2>Communication resilience</h2><Badge tone={state.mode==='simulation'?'amber':'blue'}>{state.mode==='simulation'?'Virtual fault injection':'Telemetry input status'}</Badge></div><p className="section-description">Each path tracks its own last-received packet. A healthy RF link preserves compact telemetry when the primary network drops. Both paths can still fail.</p><div className="link-grid">{state.drones.map(d=><article className="link-unit" key={d.id}><div className="section-heading"><h3>{d.name}</h3><Badge tone={d.online?'green':'amber'}>{d.health}</Badge></div>{['mqtt','radio'].map(path=><div className="link-row" key={path}><span>{path==='mqtt'?<Wifi size={18}/>:<Radio size={18}/>}<b>{path==='mqtt'?'MQTT / IP':'Dedicated RF'}</b><small>{d.links[path].healthy?'Receiving':'No fresh packets'} / {d.links[path].age_s>999?'—':d.links[path].age_s+' s'}</small></span><button className={`button small ${state.faults[d.id]?.[path]?'primary':''}`} disabled={busy||state.mode!=='simulation'} onClick={()=>execute(()=>api('/api/simulation/fault',{drone_id:d.id,path,enabled:!state.faults[d.id]?.[path]}),'Link scenario updated.')}>{state.faults[d.id]?.[path]?'Restore':'Interrupt'}</button></div>)}</article>)}</div><div className="notice"><ShieldCheck size={20}/><span>{state.hardware_commands_enabled?'Signed physical mission control is enabled. Review each agent’s readiness in the flight deck.':'Physical control is awaiting setup. MQTT, RF and C12 telemetry adapters remain available.'}</span></div></>}
   </section>
