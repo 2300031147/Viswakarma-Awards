@@ -1,0 +1,39 @@
+{
+  "full_tests": 293,
+  "broker_restart_test": {
+    "passed": true,
+    "physical_commands": 0,
+    "environment": "loopback-only broker inside network-disabled container",
+    "clients": 3,
+    "broker_restart_recovered": true,
+    "signed_keepalives_recovered": true,
+    "diagnostics": {
+      "isolated-0": {
+        "connected": true,
+        "connect_count": 2,
+        "disconnect_count": 1,
+        "rejected_messages": 0,
+        "last_error": ""
+      },
+      "isolated-1": {
+        "connected": true,
+        "connect_count": 2,
+        "disconnect_count": 1,
+        "rejected_messages": 0,
+        "last_error": ""
+      },
+      "isolated-2": {
+        "connected": true,
+        "connect_count": 2,
+        "disconnect_count": 1,
+        "rejected_messages": 0,
+        "last_error": ""
+      }
+    }
+  },
+  "physical_commands": 0,
+  "agent_build": "7404feabd2a5",
+  "companion_deployment": "pending; aircraft offline",
+  "network_root_cause": "not fully isolated; saved logs show transport stalls/timeouts",
+  "violent_motion_cause": "not established without onboard FC logs"
+}

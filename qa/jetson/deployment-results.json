@@ -1,0 +1,33 @@
+{
+  "host": "jetsonorinnano-desktop",
+  "service": {
+    "NRestarts": "0",
+    "ActiveState": "active",
+    "SubState": "running",
+    "UnitFileState": "enabled"
+  },
+  "legacy_scout": {
+    "NRestarts": "0",
+    "ActiveState": "inactive",
+    "SubState": "dead",
+    "UnitFileState": "disabled"
+  },
+  "legacy_mavlink_router": {
+    "NRestarts": "5",
+    "ActiveState": "failed",
+    "SubState": "failed",
+    "UnitFileState": "disabled"
+  },
+  "identity_survived_restart": true,
+  "flight_agent_sha256": "6f1bb08cc0f57032d3574a6619ace76659ff51e741c84a1f6355afa50af75dd5",
+  "usb_devices": [],
+  "gcs_enrollment": "waiting: laptop GCS stopped",
+  "checks": {
+    "dependencies": "passed pip check",
+    "imports": "passed agent and discovery imports",
+    "unit": "enabled for multi-user.target",
+    "duplicate_service_lock": "second lock refused",
+    "physical_flight": "not tested",
+    "reboot": "not performed; service restart tested"
+  }
+}

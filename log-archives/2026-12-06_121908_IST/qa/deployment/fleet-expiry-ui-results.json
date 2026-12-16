@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "fixture_only": true,
+  "checks": [
+    "Current/update-required script labels",
+    "Expired cards removed",
+    "Expired command targets removed",
+    "Scope resets to ALL"
+  ],
+  "page_errors": []
+}

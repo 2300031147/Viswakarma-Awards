@@ -1,0 +1,26 @@
+{
+  "original_file_count": 240,
+  "original_bytes": 264153527,
+  "initial_copy_all_sha256_verified": true,
+  "keys_and_certificate_preserved": true,
+  "active_database_integrity": "ok",
+  "changed_after_startup": [
+    "fleet-enrollment/edge-fleet-update.tar.gz",
+    "fleet-enrollment/gcs-enrollment.env"
+  ],
+  "sqlite_transients_removed_after_shutdown": [],
+  "tests_passed": 95,
+  "runtime_volume": "apexsentinel-data",
+  "services_left_stopped": true,
+  "removed_local_folders": [
+    "frontend/node_modules",
+    ".venv",
+    "frontend/dist",
+    ".runtime"
+  ],
+  "project_before_kib": 705352,
+  "project_after_kib": 97972,
+  "reclaimed_from_project_mib": 593.1,
+  "post_cleanup_container_tests_passed": 95,
+  "verified_built_ui_websocket_mqtt_and_pinned_tls": true
+}

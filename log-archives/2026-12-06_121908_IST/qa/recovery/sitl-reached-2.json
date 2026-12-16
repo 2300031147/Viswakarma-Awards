@@ -1,0 +1,56 @@
+[
+  {
+    "seq": 1,
+    "cell_id": null,
+    "phase": "recovery-search",
+    "time": 1792832601.3872688
+  },
+  {
+    "seq": 2,
+    "cell_id": "cell-003",
+    "phase": "recovery-search",
+    "time": 1792832604.1988623
+  },
+  {
+    "seq": 3,
+    "cell_id": "cell-008",
+    "phase": "recovery-search",
+    "time": 1792832605.9024723
+  },
+  {
+    "seq": 4,
+    "cell_id": "cell-006",
+    "phase": "recovery-search",
+    "time": 1792832607.8525975
+  },
+  {
+    "seq": 5,
+    "cell_id": "cell-009",
+    "phase": "recovery-search",
+    "time": 1792832609.565433
+  },
+  {
+    "seq": 6,
+    "cell_id": "cell-010",
+    "phase": "recovery-search",
+    "time": 1792832611.0554712
+  },
+  {
+    "seq": 7,
+    "cell_id": "cell-011",
+    "phase": "recovery-search",
+    "time": 1792832612.41924
+  },
+  {
+    "seq": 8,
+    "cell_id": "cell-012",
+    "phase": "recovery-search",
+    "time": 1792832614.0909162
+  },
+  {
+    "seq": 9,
+    "cell_id": null,
+    "phase": "recovery-rtl",
+    "time": 1792832626.5604796
+  }
+]

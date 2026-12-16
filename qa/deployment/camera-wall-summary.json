@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-11",
+  "tests_passed": 151,
+  "browser": {
+    "passed": true,
+    "fixture_only": true,
+    "checks": [
+      "All six cameras together",
+      "JPEG preview rendered",
+      "Detection on/off status",
+      "Sensor filter",
+      "Drone search",
+      "Pause/resume previews",
+      "Stale imagery removed",
+      "Mobile layout"
+    ],
+    "page_errors": []
+  },
+  "gcs_health": "ok",
+  "live_camera_inventory": {
+    "connected_count": 0,
+    "drone_count": 0,
+    "feeds": [],
+    "preview_interval_s": 2,
+    "simulation": false
+  },
+  "pi_camera_script": "staged; offline Pis not updated",
+  "page": "http://127.0.0.1:5050/#cameras"
+}

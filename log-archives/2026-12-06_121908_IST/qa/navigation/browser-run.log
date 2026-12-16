@@ -1,0 +1,7 @@
+[
+  'Original monochrome shell; GPS-valid resume; in-flight failure uses an explicitly labelled estimate while continuing; restore returns a valid fix.',
+  'Larger-bias exercise exhausts the position budget, holds the scenario and requires explicit resume after GPS restoration.',
+  'Previous-flight log replay plots a pre-cut history estimate against withheld GPS scoring reference.',
+  'Navigation lab and existing mission control fit 390 px without horizontal document overflow.',
+  'Invalid replay input returns a visible error and can be corrected; actual empty monitor explains missing aircraft and exposes no GPS injection.'
+]

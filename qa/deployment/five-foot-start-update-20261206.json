@@ -1,0 +1,15 @@
+{
+  "full_tests": 261,
+  "browser_passed": true,
+  "physical_commands": 0,
+  "horizontal_minimum_ft": 5,
+  "crossing_routes_blocked": true,
+  "physical_clearance_validated": false,
+  "start_button": "Top of sidebar; requires verified upload",
+  "pi": {
+    "files_verified": 13,
+    "agent_build": "57f0ec638989"
+  },
+  "pi_autostart": "active and enabled",
+  "fc_settings_changed": false
+}

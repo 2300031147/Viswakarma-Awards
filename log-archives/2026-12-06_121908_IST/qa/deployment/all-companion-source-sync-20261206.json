@@ -1,0 +1,22 @@
+{
+  "devices": {
+    "phone": {
+      "source_files_verified": 13,
+      "syntax": "passed",
+      "agent_build": "57f0ec638989"
+    },
+    "Pi": {
+      "source_files_verified": 13,
+      "syntax": "passed",
+      "agent_build": "57f0ec638989"
+    },
+    "Jetson": {
+      "source_files_verified": 13,
+      "syntax": "passed",
+      "agent_build": "57f0ec638989"
+    }
+  },
+  "flight_agent_restarts": false,
+  "fc_parameter_changes": false,
+  "physical_commands": 0
+}

@@ -1,0 +1,15 @@
+time="2026-11-10T13:56:01+05:30" level=warning msg="volume \"apexsentinel-data\" already exists but was not created by Docker Compose. Use `external: true` to use an existing volume"
+time="2026-11-10T13:56:01+05:30" level=warning msg="volume \"apexsentinel-mqtt-data\" already exists but was not created by Docker Compose. Use `external: true` to use an existing volume"
+ Container apexsentinel-mqtt-1 Running 
+ Container apexsentinel-init-1 Recreate 
+ Container apexsentinel-init-1 Recreated 
+ Container apexsentinel-gcs-1 Recreate 
+ Container apexsentinel-gcs-1 Recreated 
+ Container apexsentinel-init-1 Starting 
+ Container apexsentinel-mqtt-1 Waiting 
+ Container apexsentinel-mqtt-1 Healthy 
+ Container apexsentinel-init-1 Started 
+ Container apexsentinel-init-1 Waiting 
+ Container apexsentinel-init-1 Exited 
+ Container apexsentinel-gcs-1 Starting 
+ Container apexsentinel-gcs-1 Started 

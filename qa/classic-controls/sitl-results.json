@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "environment": "Two child-owned ArduCopter 4.7.2 SITLs; no physical endpoints",
+  "events": [
+    "Classic SET, RC TEST/RELEASE, mapped servo OPEN/CLOSE, ARM/DISA, GO/LAND, and FC mission CLEAR verified through API/MQTT/MAVLink",
+    "Both missions uploaded, ACKed and read back while disarmed",
+    "Airborne HOLD and Resume AUTO verified; airborne DISA was refused",
+    "ARM \u2192 GUIDED \u2192 TAKEOFF \u2192 AUTO acknowledged for both; launches sequenced",
+    "Both FCs completed AUTO, returned to launch and landed/disarmed"
+  ],
+  "vehicles": {
+    "sitl-flight-0": {
+      "phase": "completed",
+      "mode": "AUTO",
+      "armed": false,
+      "home_distance_m": 0.030844074064096214,
+      "reached_items": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "sitl-flight-1": {
+      "phase": "completed",
+      "mode": "AUTO",
+      "armed": false,
+      "home_distance_m": 0.015422031853004618,
+      "reached_items": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  },
+  "work_directory": "/home/ravuririthesh/Pictures/3D models/Software/.runtime/dispatch-5dz9bxhh"
+}

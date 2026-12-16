@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "focused_tests": 50,
+  "full_tests": 242,
+  "physical_commands": 0,
+  "physical_downwash_validated": false,
+  "policy": "10 m horizontal corridor clearance at all heights; no height exemption in runtime horizontal conflict prediction",
+  "scenarios": [
+    "Crossing routes",
+    "Shared endpoints",
+    "Early RTL intersections",
+    "Close parallel corridors at large height differences",
+    "Runtime stacked aircraft",
+    "Moved launch site"
+  ],
+  "current_fleet_verified": false,
+  "limitations": [
+    "Prototype margin is not measured aerodynamic clearance",
+    "GCS hold is not an onboard avoidance controller",
+    "Fresh valid position and communications required"
+  ]
+}

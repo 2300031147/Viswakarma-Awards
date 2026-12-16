@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-01",
+  "pi_updated": true,
+  "pi_autostart_enabled": true,
+  "pi_status": "waiting for USB FC",
+  "phone_updated": true,
+  "phone_autostart_enabled": true,
+  "flight_agent_build": "492d96fcd42a",
+  "phone_restarted": false,
+  "reason": "Already running identical verified version; retained active Indoor bench state",
+  "compass_bypass": false,
+  "scope": "GPS and RC only",
+  "physical_arming_commands_sent": false
+}

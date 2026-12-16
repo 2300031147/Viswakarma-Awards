@@ -1,0 +1,5 @@
+[
+  'Loading and unavailable API/reconnect states render.',
+  'Actual empty monitor service keeps the same sidebar and navigation, disables commands and explains empty recovery.',
+  'Empty detections state explains filters/input.'
+]

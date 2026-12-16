@@ -1,0 +1,23 @@
+[Unit]
+Description=ApexSentinel USB telemetry
+Wants=network-online.target tailscaled.service
+After=network-online.target tailscaled.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=scout
+SupplementaryGroups=dialout
+WorkingDirectory=/home/scout/apexsentinel
+EnvironmentFile=/home/scout/apexsentinel/edge.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/bin/bash /home/scout/apexsentinel/deploy/scout-2/boot-telemetry.sh
+Restart=always
+RestartSec=15
+KillMode=control-group
+TimeoutStopSec=10
+NoNewPrivileges=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

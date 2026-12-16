@@ -1,0 +1,232 @@
+Waiting for normal FC/GPS/arming readiness...
+Both FCs ready; generating and uploading physical-path plan.
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socketEOF on TCP socket
+
+EOF on TCP socket
+EOF on TCP socketEOF on TCP socket
+
+EOF on TCP socketEOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+
+EOF on TCP socketEOF on TCP socket
+
+EOF on TCP socketEOF on TCP socket
+
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socketEOF on TCP socket
+EOF on TCP socket
+
+EOF on TCP socketEOF on TCP socket
+
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socketEOF on TCP socket
+
+EOF on TCP socketEOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+
+EOF on TCP socketEOF on TCP socket
+EOF on TCP socket
+
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socketEOF on TCP socket
+
+EOF on TCP socketEOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+
+EOF on TCP socketEOF on TCP socket
+
+EOF on TCP socketEOF on TCP socket
+
+EOF on TCP socketEOF on TCP socket
+
+EOF on TCP socket
+EOF on TCP socketEOF on TCP socket
+
+EOF on TCP socketEOF on TCP socket
+
+EOF on TCP socket
+EOF on TCP socketEOF on TCP socket
+EOF on TCP socket
+
+EOF on TCP socket
+EOF on TCP socketEOF on TCP socket
+EOF on TCP socket
+
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socketEOF on TCP socket
+
+EOF on TCP socket
+EOF on TCP socketEOF on TCP socket
+
+EOF on TCP socket
+EOF on TCP socketEOF on TCP socket
+
+EOF on TCP socketEOF on TCP socket
+
+EOF on TCP socketEOF on TCP socket
+
+EOF on TCP socketEOF on TCP socket
+
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socketEOF on TCP socket
+
+EOF on TCP socketEOF on TCP socket
+
+EOF on TCP socketTraceback (most recent call last):
+
+EOF on TCP socket  File "/home/ravuririthesh/Pictures/3D models/Software/scripts/test_flight_dispatch.py", line 94, in <module>
+    if __name__=='__main__':asyncio.run(main())
+                            ~~~~~~~~~~~^^^^^^^^
+
+EOF on TCP socket
+  File "/usr/lib/python3.14/asyncio/runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+EOF on TCP socket  File "/usr/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+EOF on TCP socket  File "/home/ravuririthesh/Pictures/3D models/Software/scripts/test_flight_dispatch.py", line 92, in main
+    try:await asyncio.to_thread(run)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+EOF on TCP socket
+  File "/usr/lib/python3.14/asyncio/threads.py", line 26, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+EOF on TCP socket  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+
+EOF on TCP socket  File "/home/ravuririthesh/Pictures/3D models/Software/scripts/test_flight_dispatch.py", line 64, in run
+    assert hw.phase=='prepared',hw.error
+           ^^^^^^^^^^^^^^^^^^^^
+
+EOF on TCP socketAssertionError: sitl-flight-0: Mission readback mismatch at item 1
+EOF on TCP socket
+

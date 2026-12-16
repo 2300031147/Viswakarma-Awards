@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-01",
+  "unit_tests_passed": 162,
+  "tested_fleet_sizes": [
+    1,
+    3,
+    17,
+    100
+  ],
+  "browser": {
+    "passed": true,
+    "fixture_only": true,
+    "checks": [
+      "Only connected phone displays as Drone 1",
+      "Offline registrations excluded from live numbering",
+      "Live fleet sorted before offline cards",
+      "Selected control heading uses live label",
+      "Permanent command identity preserved"
+    ],
+    "page_errors": []
+  },
+  "gcs_deployed": true,
+  "currently_connected": 0,
+  "phone_last_check": "Tailscale offline; SSH timed out",
+  "permanent_command_ids_preserved": true,
+  "phone_script_change_required": false
+}

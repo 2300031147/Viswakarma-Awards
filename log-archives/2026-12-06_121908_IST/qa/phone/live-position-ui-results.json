@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "fixture_only": true,
+  "physical_commands": 0,
+  "checks": [
+    "Fresh GPS marker shown",
+    "Moving GPS coordinates update HUD",
+    "Stale coordinates removed from map",
+    "Connected count independent of valid position",
+    "Foreign recovery error visible"
+  ],
+  "page_errors": []
+}

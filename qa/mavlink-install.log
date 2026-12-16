@@ -1,0 +1,17 @@
+Collecting pymavlink
+  Downloading pymavlink-2.4.50-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (7.6 kB)
+Collecting lxml (from pymavlink)
+  Using cached lxml-6.1.3-cp314-cp314-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (3.3 kB)
+Collecting fastcrc (from pymavlink)
+  Downloading fastcrc-0.5.0-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+Downloading pymavlink-2.4.50-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (7.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.2/7.2 MB 11.3 MB/s  0:00:00
+Downloading fastcrc-0.5.0-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.0/1.0 MB 11.3 MB/s  0:00:00
+Using cached lxml-6.1.3-cp314-cp314-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.2 MB)
+Installing collected packages: lxml, fastcrc, pymavlink
+
+Successfully installed fastcrc-0.5.0 lxml-6.1.3 pymavlink-2.4.50
+
+[notice] A new release of pip is available: 26.2.1 -> 26.2.2
+[notice] To update, run: /home/ravuririthesh/Pictures/3D models/Software/.venv/bin/python3 -m pip install --upgrade pip

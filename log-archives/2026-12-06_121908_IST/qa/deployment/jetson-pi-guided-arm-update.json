@@ -1,0 +1,33 @@
+{
+  "updated_on": "2026-12-06",
+  "agent_build": "57f0ec638989",
+  "source_files_verified_per_device": 13,
+  "physical_arming_commands_sent": false,
+  "fc_parameters_changed": false,
+  "devices": {
+    "Jetson": {
+      "service": "apex-agent.service",
+      "active": true,
+      "boot_enabled": true,
+      "online": true,
+      "armed": false,
+      "fc_connected": true,
+      "ready": true,
+      "agent_build": "57f0ec638989",
+      "agent_update_status": "current",
+      "blockers": []
+    },
+    "Pi": {
+      "service": "apex-telemetry.service",
+      "active": true,
+      "boot_enabled": true,
+      "online": true,
+      "armed": false,
+      "fc_connected": true,
+      "ready": true,
+      "agent_build": "57f0ec638989",
+      "agent_update_status": "current",
+      "blockers": []
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "fixture_only": true,
+  "physical_commands": 0,
+  "checks": [
+    "Explicit props-off confirmation",
+    "Explicit optional compass override and acknowledgement",
+    "BENCH ARM without fixed timer",
+    "Manual DISARM",
+    "Takeoff blocked",
+    "Indoor OFF"
+  ],
+  "page_errors": []
+}

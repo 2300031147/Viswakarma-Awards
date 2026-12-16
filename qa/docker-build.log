@@ -1,0 +1,321 @@
+time="2026-11-08T17:09:12+05:30" level=warning msg="buildx Docker CLI plugin not found: falling back to the classic builder. BuildKit-only build features (multi-arch, secrets, ssh, additional contexts, ...) will not be available"
+ Image apexsentinel-tests:local Building 
+ Image apexsentinel-gcs:local Building 
+ Image apexsentinel-gcs:local Building 
+ Image apexsentinel-tests:local Building 
+Sending build context to Docker daemon  524.5kBSending build context to Docker daemon  524.5kBSending build context to Docker daemon  605.4kB
+Sending build context to Docker daemon  605.4kB
+Step 1/28 : FROM node:24-alpine AS ui
+Step 1/37 : FROM node:24-alpine AS ui
+ ---> 44fce696f38b
+Step 2/28 : WORKDIR /build/frontend
+ ---> 44fce696f38b
+Step 2/37 : WORKDIR /build/frontend
+ ---> Using cache
+ ---> d74eff0b80fb
+Step 3/37 : COPY frontend/package*.json ./
+ ---> Using cache
+ ---> d74eff0b80fb
+Step 3/28 : COPY frontend/package*.json ./
+ ---> Using cache
+ ---> 8cc67b72217a
+Step 4/28 : RUN npm ci
+ ---> Using cache
+ ---> 8cc67b72217a
+Step 4/37 : RUN npm ci
+ ---> Using cache
+ ---> bf2bbf396a8c
+Step 5/28 : COPY frontend/ ./
+ ---> Using cache
+ ---> bf2bbf396a8c
+Step 5/37 : COPY frontend/ ./
+ ---> Using cache
+ ---> 2aee8fc3f01f
+Step 6/28 : RUN npm run build
+ ---> Using cache
+ ---> 2aee8fc3f01f
+Step 6/37 : RUN npm run build
+ ---> Using cache
+ ---> 7028f57e1da9
+Step 7/37 : FROM python:3.12-slim AS runtime
+ ---> Using cache
+ ---> 7028f57e1da9
+Step 7/28 : FROM python:3.12-slim AS runtime
+ ---> 5e2bdb1b0d54
+Step 8/28 : WORKDIR /app
+ ---> 5e2bdb1b0d54
+Step 8/37 : WORKDIR /app
+ ---> Using cache
+ ---> da0902a2957d
+Step 9/28 : ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+ ---> Using cache
+ ---> da0902a2957d
+Step 9/37 : ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+ ---> Using cache
+ ---> 8aead4fe1415
+Step 10/28 : RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates     && rm -rf /var/lib/apt/lists/*     && groupadd --gid 10001 apex && useradd --uid 10001 --gid apex --create-home apex
+ ---> Using cache
+ ---> 8aead4fe1415
+Step 10/37 : RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates     && rm -rf /var/lib/apt/lists/*     && groupadd --gid 10001 apex && useradd --uid 10001 --gid apex --create-home apex
+ ---> Using cache
+ ---> 5fae19459151
+Step 11/28 : COPY backend/requirements.txt /app/backend/requirements.txt
+ ---> Using cache
+ ---> 5fae19459151
+Step 11/37 : COPY backend/requirements.txt /app/backend/requirements.txt
+ ---> Using cache
+ ---> ecb5bc914259
+Step 12/37 : RUN pip install --no-cache-dir -r /app/backend/requirements.txt
+ ---> Using cache
+ ---> ecb5bc914259
+Step 12/28 : RUN pip install --no-cache-dir -r /app/backend/requirements.txt
+ ---> Using cache
+ ---> 06472fa93bbc
+Step 13/37 : COPY backend/ /app/backend/
+ ---> Using cache
+ ---> 06472fa93bbc
+Step 13/28 : COPY backend/ /app/backend/
+ ---> Using cache
+ ---> 3ccaa10d7f79
+Step 14/28 : COPY shared/ /app/shared/
+ ---> Using cache
+ ---> 3ccaa10d7f79
+Step 14/37 : COPY shared/ /app/shared/
+ ---> Using cache
+ ---> 924e5886518c
+Step 15/28 : COPY edge/ /app/edge/
+ ---> Using cache
+ ---> 924e5886518c
+Step 15/37 : COPY edge/ /app/edge/
+ ---> Using cache
+ ---> 6972bad4f02f
+Step 16/28 : COPY scripts/ /app/scripts/
+ ---> Using cache
+ ---> 6972bad4f02f
+Step 16/37 : COPY scripts/ /app/scripts/
+ ---> 9b511cbc1b9c
+Step 17/28 : COPY deploy/ /app/deploy/
+ ---> e6fe8209b71b
+Step 17/37 : COPY deploy/ /app/deploy/
+ ---> 69acaf1f2f8e
+Step 18/28 : COPY docker/ /app/docker/
+ ---> 8dea1473e5ea
+Step 18/37 : COPY docker/ /app/docker/
+ ---> dbd35b6d3f56
+Step 19/28 : COPY qa/ /app/qa/
+ ---> 70725ded52df
+Step 19/37 : COPY qa/ /app/qa/
+ ---> e11d7d3c8fe8
+Step 20/28 : COPY --from=ui /build/frontend/dist /app/frontend/dist
+ ---> 9cb5331d9f88
+Step 20/37 : COPY --from=ui /build/frontend/dist /app/frontend/dist
+ ---> 0b556aba8b38
+Step 21/37 : RUN mkdir -p /app/.runtime && chown apex:apex /app/.runtime
+ ---> c5eb125fbe93
+Step 21/28 : RUN mkdir -p /app/.runtime && chown apex:apex /app/.runtime
+ ---> Running in 9a3b15a97c64
+ ---> Running in 84fae064b5cc
+ ---> Removed intermediate container 9a3b15a97c64
+ ---> 3f30f3672fd8
+Step 22/37 : ENV APEX_HOST=0.0.0.0 APEX_PORT=5050 APEX_MODE=monitor
+ ---> Removed intermediate container 84fae064b5cc
+ ---> c780d6fedadc
+Step 22/28 : ENV APEX_HOST=0.0.0.0 APEX_PORT=5050 APEX_MODE=monitor
+ ---> Running in c93441e2c1d6
+ ---> Running in 53808d096ada
+ ---> Removed intermediate container c93441e2c1d6
+ ---> f36836015d7a
+Step 23/37 : USER apex
+ ---> Removed intermediate container 53808d096ada
+ ---> 064d933cbaba
+Step 23/28 : USER apex
+ ---> Running in 690aad885df2
+ ---> Running in c79bfbea92b9
+ ---> Removed intermediate container 690aad885df2
+ ---> f60324bcb229
+Step 24/37 : EXPOSE 5050 5052
+ ---> Removed intermediate container c79bfbea92b9
+ ---> 3c3f545ca6d8
+Step 24/28 : EXPOSE 5050 5052
+ ---> Running in 4f79c92f5b7d
+ ---> Running in 51869a4ff081
+ ---> Removed intermediate container 4f79c92f5b7d
+ ---> a0de40fa041f
+Step 25/37 : HEALTHCHECK --interval=10s --timeout=4s --start-period=15s --retries=5   CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5050/api/health', timeout=3)"
+ ---> Removed intermediate container 51869a4ff081
+ ---> edb2886065b7
+Step 25/28 : HEALTHCHECK --interval=10s --timeout=4s --start-period=15s --retries=5   CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5050/api/health', timeout=3)"
+ ---> Running in f235a91f3481
+ ---> Running in 3f9e8d02074d
+ ---> Removed intermediate container f235a91f3481
+ ---> 4f8ab3787e72
+Step 26/37 : ENTRYPOINT ["python", "/app/docker/bootstrap.py"]
+ ---> Removed intermediate container 3f9e8d02074d
+ ---> b4ee3a77f6c5
+Step 26/28 : ENTRYPOINT ["python", "/app/docker/bootstrap.py"]
+ ---> Running in 4c064f68e5cf
+ ---> Running in 44fe227ae1d4
+ ---> Removed intermediate container 4c064f68e5cf
+ ---> 7d0aff5a94a9
+Step 27/37 : CMD ["python", "-u", "backend/server.py"]
+ ---> Removed intermediate container 44fe227ae1d4
+ ---> 638b19c70773
+Step 27/28 : CMD ["python", "-u", "backend/server.py"]
+ ---> Running in 8351e9f4f80f
+ ---> Running in a4a063833d92
+ ---> Removed intermediate container 8351e9f4f80f
+ ---> 52bf979628cf
+Step 28/37 : FROM runtime AS tests
+ ---> 52bf979628cf
+Step 29/37 : USER root
+ ---> Removed intermediate container a4a063833d92
+ ---> 59a9524dc4ba
+Step 28/28 : LABEL com.docker.compose.image.builder=classic
+ ---> Running in f8e655107191
+ ---> Running in 3fba9dcbc0bf
+ ---> Removed intermediate container f8e655107191
+ ---> 556df87ad22e
+Step 30/37 : COPY tests/requirements.txt /app/tests/requirements.txt
+ ---> Removed intermediate container 3fba9dcbc0bf
+ ---> 662ee8d5db8c
+Successfully built 662ee8d5db8c
+Successfully tagged apexsentinel-gcs:local
+ Image apexsentinel-gcs:local Built 
+ Image apexsentinel-gcs:local Built 
+ ---> ba1e5fac6018
+Step 31/37 : COPY edge/requirements.txt /app/edge/requirements.txt
+ ---> cf135853ec35
+Step 32/37 : RUN pip install --no-cache-dir -r tests/requirements.txt -r edge/requirements.txt
+ ---> Running in ea3575485e2d
+Collecting pytest<10,>=9 (from -r tests/requirements.txt (line 1))
+  Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting requests<3,>=2.32 (from -r tests/requirements.txt (line 2))
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting pymavlink<3,>=2.4.49 (from -r tests/requirements.txt (line 3))
+  Downloading pymavlink-2.4.50-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (7.6 kB)
+Collecting amqtt==0.12.1 (from -r tests/requirements.txt (line 4))
+  Downloading amqtt-0.12.1-py3-none-any.whl.metadata (6.0 kB)
+Collecting pyserial<4,>=3.5 (from -r edge/requirements.txt (line 3))
+  Downloading pyserial-3.5-py2.py3-none-any.whl.metadata (1.6 kB)
+Collecting dacite>=1.9.2 (from amqtt==0.12.1->-r tests/requirements.txt (line 4))
+  Downloading dacite-1.9.2-py3-none-any.whl.metadata (17 kB)
+Collecting psutil>=7.0.0 (from amqtt==0.12.1->-r tests/requirements.txt (line 4))
+  Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)
+Collecting pwdlib>=0.3.0 (from pwdlib[argon2]>=0.3.0->amqtt==0.12.1->-r tests/requirements.txt (line 4))
+  Downloading pwdlib-0.3.1-py3-none-any.whl.metadata (5.6 kB)
+Collecting pyyaml>=6.0.2 (from amqtt==0.12.1->-r tests/requirements.txt (line 4))
+  Downloading pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+Collecting transitions>=0.9.2 (from amqtt==0.12.1->-r tests/requirements.txt (line 4))
+  Downloading transitions-0.9.3-py2.py3-none-any.whl.metadata (97 kB)
+Collecting typer>=0.24.0 (from amqtt==0.12.1->-r tests/requirements.txt (line 4))
+  Downloading typer-0.28.0-py3-none-any.whl.metadata (16 kB)
+Collecting typing-extensions>=4.0.0 (from amqtt==0.12.1->-r tests/requirements.txt (line 4))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting websockets==15.0.1 (from amqtt==0.12.1->-r tests/requirements.txt (line 4))
+  Downloading websockets-15.0.1-cp312-cp312-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.8 kB)
+Collecting iniconfig>=2 (from pytest<10,>=9->-r tests/requirements.txt (line 1))
+  Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting packaging>=24 (from pytest<10,>=9->-r tests/requirements.txt (line 1))
+  Downloading packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.6 (from pytest<10,>=9->-r tests/requirements.txt (line 1))
+  Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.15 (from pytest<10,>=9->-r tests/requirements.txt (line 1))
+  Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting charset_normalizer<4,>=2 (from requests<3,>=2.32->-r tests/requirements.txt (line 2))
+  Downloading charset_normalizer-3.5.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (46 kB)
+Collecting idna<4,>=2.5 (from requests<3,>=2.32->-r tests/requirements.txt (line 2))
+  Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests<3,>=2.32->-r tests/requirements.txt (line 2))
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests<3,>=2.32->-r tests/requirements.txt (line 2))
+  Downloading certifi-2026.10.23-py3-none-any.whl.metadata (2.5 kB)
+Collecting lxml (from pymavlink<3,>=2.4.49->-r tests/requirements.txt (line 3))
+  Downloading lxml-6.1.3-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (3.3 kB)
+Collecting fastcrc (from pymavlink<3,>=2.4.49->-r tests/requirements.txt (line 3))
+  Downloading fastcrc-0.5.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+Collecting argon2-cffi>=23.1.0 (from pwdlib[argon2]>=0.3.0->amqtt==0.12.1->-r tests/requirements.txt (line 4))
+  Downloading argon2_cffi-25.1.0-py3-none-any.whl.metadata (4.1 kB)
+Collecting six (from transitions>=0.9.2->amqtt==0.12.1->-r tests/requirements.txt (line 4))
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting shellingham>=1.3.0 (from typer>=0.24.0->amqtt==0.12.1->-r tests/requirements.txt (line 4))
+  Downloading shellingham-1.5.4-py2.py3-none-any.whl.metadata (3.5 kB)
+Collecting rich>=13.8.0 (from typer>=0.24.0->amqtt==0.12.1->-r tests/requirements.txt (line 4))
+  Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+Collecting annotated-doc>=0.0.2 (from typer>=0.24.0->amqtt==0.12.1->-r tests/requirements.txt (line 4))
+  Downloading annotated_doc-0.0.5-py3-none-any.whl.metadata (6.5 kB)
+Collecting argon2-cffi-bindings (from argon2-cffi>=23.1.0->pwdlib[argon2]>=0.3.0->amqtt==0.12.1->-r tests/requirements.txt (line 4))
+  Downloading argon2_cffi_bindings-26.1.0-cp310-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (7.5 kB)
+Collecting markdown-it-py>=2.2.0 (from rich>=13.8.0->typer>=0.24.0->amqtt==0.12.1->-r tests/requirements.txt (line 4))
+  Downloading markdown_it_py-4.2.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich>=13.8.0->typer>=0.24.0->amqtt==0.12.1->-r tests/requirements.txt (line 4))
+  Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+Collecting cffi>=1.0.1 (from argon2-cffi-bindings->argon2-cffi>=23.1.0->pwdlib[argon2]>=0.3.0->amqtt==0.12.1->-r tests/requirements.txt (line 4))
+  Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+Collecting pycparser (from cffi>=1.0.1->argon2-cffi-bindings->argon2-cffi>=23.1.0->pwdlib[argon2]>=0.3.0->amqtt==0.12.1->-r tests/requirements.txt (line 4))
+  Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Downloading amqtt-0.12.1-py3-none-any.whl (129 kB)
+Downloading websockets-15.0.1-cp312-cp312-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (182 kB)
+Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading pymavlink-2.4.50-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (7.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.2/7.2 MB 2.9 MB/s eta 0:00:00
+Downloading pyserial-3.5-py2.py3-none-any.whl (90 kB)
+Downloading certifi-2026.10.23-py3-none-any.whl (135 kB)
+Downloading charset_normalizer-3.5.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (257 kB)
+Downloading dacite-1.9.2-py3-none-any.whl (16 kB)
+Downloading idna-3.20-py3-none-any.whl (69 kB)
+Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Downloading packaging-26.3-py3-none-any.whl (129 kB)
+Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+Downloading pwdlib-0.3.1-py3-none-any.whl (9.3 kB)
+Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 5.0 MB/s eta 0:00:00
+Downloading pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (807 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 807.9/807.9 kB 5.4 MB/s eta 0:00:00
+Downloading transitions-0.9.3-py2.py3-none-any.whl (112 kB)
+Downloading typer-0.28.0-py3-none-any.whl (123 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading fastcrc-0.5.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.0/1.0 MB 7.1 MB/s eta 0:00:00
+Downloading lxml-6.1.3-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.2/5.2 MB 7.0 MB/s eta 0:00:00
+Downloading annotated_doc-0.0.5-py3-none-any.whl (5.3 kB)
+Downloading argon2_cffi-25.1.0-py3-none-any.whl (14 kB)
+Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+Downloading shellingham-1.5.4-py2.py3-none-any.whl (9.8 kB)
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading markdown_it_py-4.2.0-py3-none-any.whl (91 kB)
+Downloading argon2_cffi_bindings-26.1.0-cp310-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (26 kB)
+Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+Installing collected packages: pyserial, websockets, urllib3, typing-extensions, six, shellingham, pyyaml, pygments, pycparser, pwdlib, psutil, pluggy, packaging, mdurl, lxml, iniconfig, idna, fastcrc, dacite, charset_normalizer, certifi, annotated-doc, transitions, requests, pytest, pymavlink, markdown-it-py, cffi, rich, argon2-cffi-bindings, typer, argon2-cffi, amqtt
+Successfully installed amqtt-0.12.1 annotated-doc-0.0.5 argon2-cffi-25.1.0 argon2-cffi-bindings-26.1.0 certifi-2026.10.23 cffi-2.1.1 charset_normalizer-3.5.2 dacite-1.9.2 fastcrc-0.5.0 idna-3.20 iniconfig-2.3.1 lxml-6.1.3 markdown-it-py-4.2.0 mdurl-0.1.2 packaging-26.3 pluggy-1.7.0 psutil-7.2.2 pwdlib-0.3.1 pycparser-3.12 pygments-2.21.0 pymavlink-2.4.50 pyserial-3.5 pytest-9.2.0 pyyaml-6.0.3 requests-2.34.2 rich-15.0.0 shellingham-1.5.4 six-1.17.0 transitions-0.9.3 typer-0.28.0 typing-extensions-4.16.0 urllib3-2.8.0 websockets-15.0.1
+[91mWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[0m ---> Removed intermediate container ea3575485e2d
+ ---> 81f305756469
+Step 33/37 : COPY tests/ /app/tests/
+ ---> e0c0225e9384
+Step 34/37 : USER apex
+ ---> Running in 7b8566b6aeaa
+ ---> Removed intermediate container 7b8566b6aeaa
+ ---> 1420deb3b683
+Step 35/37 : HEALTHCHECK NONE
+Note: overriding previous HEALTHCHECK: [CMD-SHELL python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5050/api/health', timeout=3)"]
+ ---> Running in 856a33217e6a
+ ---> Removed intermediate container 856a33217e6a
+ ---> 0bbd33afa4f0
+Step 36/37 : CMD ["python", "-m", "pytest", "tests", "-q", "-p", "no:cacheprovider"]
+ ---> Running in e644eabd658c
+ ---> Removed intermediate container e644eabd658c
+ ---> 39fd85045e93
+Step 37/37 : LABEL com.docker.compose.image.builder=classic
+ ---> Running in 4af2d030a6da
+ ---> Removed intermediate container 4af2d030a6da
+ ---> 17e6d461f8da
+Successfully built 17e6d461f8da
+Successfully tagged apexsentinel-tests:local
+ Image apexsentinel-tests:local Built 
+ Image apexsentinel-tests:local Built 

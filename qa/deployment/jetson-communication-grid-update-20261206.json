@@ -1,0 +1,28 @@
+{
+  "files_verified": 13,
+  "agent_build": "7404feabd2a5",
+  "service": "active and boot-enabled",
+  "dependencies": "pip check passed",
+  "FC_parameters_changed": false,
+  "physical_commands": 0,
+  "live_status": {
+    "online": true,
+    "armed": false,
+    "ready": false,
+    "agent_build": "7404feabd2a5",
+    "agent_update_status": "current",
+    "blockers": [
+      "Waiting for fresh spring-centred RC mapping/calibration",
+      "Native FC pre-arm checks have not passed; review FC alerts",
+      "EKF absolute horizontal position unavailable"
+    ],
+    "error": "GCS Failsafe Cleared",
+    "transport": {
+      "connect_count": 1,
+      "connected": true,
+      "disconnect_count": 0,
+      "last_error": "",
+      "rejected_messages": 0
+    }
+  }
+}

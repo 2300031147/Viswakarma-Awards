@@ -1,0 +1,7 @@
+time="2026-11-10T15:12:02+05:30" level=warning msg="volume \"apexsentinel-test-data\" already exists but was not created by Docker Compose. Use `external: true` to use an existing volume"
+time="2026-11-10T15:12:02+05:30" level=warning msg="Found orphan containers (apexsentinel-five-foot-qa, apexsentinel-virtual-fleet-qa) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container apexsentinel-tests-run-ae0e3768f52c Creating 
+ Container apexsentinel-tests-run-ae0e3768f52c Created 
+........................................................................ [ 59%]
+.................................................                        [100%]
+121 passed in 7.15s

@@ -1,0 +1,19 @@
+# Fleet takeoff and mission start
+
+**Start Mission** uses three fleet-wide stages: all selected FCs confirm GUIDED and normal arming; all are then commanded to climb concurrently; only after all climb acknowledgements confirm assigned height does the GCS release concurrent `start-search` commands. AUTO starts at mission item 3 (first search waypoint); speed is set explicitly, avoiding a second NAV_TAKEOFF. A verified GUIDED-hover fleet can proceed directly to the search stage. Exact wall-clock synchronization is not guaranteed. Older agents lacking `start-search` are rejected before launch. A failed stage blocks later stages and records ground-disarm or airborne-HOLD recovery receipts; outcomes remain per aircraft, not atomic.
+
+**Takeoff all N** first prepares all selected FCs in GUIDED and confirms normal arming. Only after every preparation acknowledgement succeeds does it dispatch climb commands concurrently using the uploaded fleet allocation. A preparation failure or cancellation sends no climb commands and requests native ground-only disarm, with cleanup outcomes recorded. An aircraft that auto-disarms before the climb release is rejected rather than silently rearmed. Every companion must advertise `prepare-takeoff`; older scripts cannot join this operation. Every aircraft must be disarmed and ready; base height must match the reviewed plan. Launch/search/return corridors are checked again. Each drone uses its assigned height. Network and FC latency mean liftoff times can differ. This action hovers in GUIDED; it does not start a search. Start Mission can also release search from a complete, freshly verified GUIDED-hover fleet.
+
+Partial or unconfirmed takeoff is reported per aircraft. Inspect telemetry and use HOLD/RTL as appropriate; never assume an unconfirmed command failed. Concurrent dispatch cannot provide atomic all-or-none takeoff.
+
+Spring-centred throttle is identified from FC `PILOT_THR_BHV` bit 0, never guessed from a 1500 PWM value. The agent checks fresh receiver data, mapped-channel calibration and released neutral input for that profile. Selecting GUIDED before normal arming avoids briefly arming in manual-throttle STABILIZE. No forced arming, throttle override or FC parameter changes are made. A spring-centred transmitter still needs matching FC configuration and RC calibration. Low-throttle transmitters retain their own profile and native checks.
+
+Reference: https://ardupilot.org/copter/docs/parameters.html#pilot-thr-bhv-throttle-stick-behavior
+
+Verification covers mocked FC responses, simulated fleets, corridor checks and browser interaction. Physical flight validation remains outstanding.
+
+**Standalone outdoor ARM** also confirms GUIDED before sending normal arming. It checks ground state, existing readiness and spring-centred neutral input, preserves native FC rejection and sends no takeoff command. Indoor bench continues to use its explicit bench-arm flow. This does not correct a mismatched transmitter/FC throttle profile.
+
+Native RTL altitude is independent of the search layer. Upload preserves the FC configuration, verifies fresh RTL_ALT_M/RTL_ALT within 1–60 m, and records the value. Launch is refused if it changes after upload. Horizontal search/transit/direct-return corridor validation still applies regardless of heights. Native terrain, rally, climb and landing behavior requires field validation.
+
+Climb completion requires fresh heartbeat, fresh position, fresh EXTENDED_SYS_STATE=IN_AIR and at least 90% of assigned altitude. AUTO handover allows up to eight seconds for a delayed fresh airborne report and rechecks GUIDED/armed state. Altitude alone is insufficient, including when barometric relative altitude drifts on the ground. A missing airborne report remains a blocker rather than being bypassed.

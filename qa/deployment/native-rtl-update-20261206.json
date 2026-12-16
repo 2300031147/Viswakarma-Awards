@@ -1,0 +1,22 @@
+{
+  "devices": {
+    "phone": {
+      "files_verified": 13,
+      "agent_build": "b523c9c0add8"
+    },
+    "Pi": {
+      "files_verified": 13,
+      "agent_build": "b523c9c0add8"
+    },
+    "Jetson": {
+      "files_verified": 13,
+      "agent_build": "b523c9c0add8"
+    }
+  },
+  "full_tests": 273,
+  "physical_arming_commands": 0,
+  "FC_settings_changed": false,
+  "native_rtl_height_preserved_m": 15,
+  "search_layers_independent_of_rtl": true,
+  "native_rtl_change_requires_reupload": true
+}

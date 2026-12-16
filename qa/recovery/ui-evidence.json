@@ -1,0 +1,63 @@
+{
+  "contract": "../../docs/PRODUCT_CONTRACT.md \u2014 original SWARM layout, monochrome controls, satellite default and extra pages sharing one shell; dynamic fleet IDs, three-aircraft showcase.",
+  "targetViewports": [
+    "1440x900",
+    "390x844"
+  ],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "browser-results.json verifies enabled native controls, modal Tab containment and Escape. Visible monochrome focus rings and labelled target/filter controls; fleet-results.json verifies aircraft-12 targeting. Targeted checks only."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "Inspected original satellite desktop, monochrome recovery mobile and 12-aircraft desktop screenshots. All seven pages retain sidebar/nav positions at 1440\u00d7900; each has no horizontal document overflow at 390\u00d7844. Larger-fleet GPS and legend lists are bounded."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "pass",
+      "evidence": "state-test.cjs delayed the initial state response: loading.png shows Connecting to mission control."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "Actual empty monitor service shows awaiting telemetry and an explanation on Recovery; detections show No matching findings (state-results.json)."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "state-test.cjs injected API 503 and observed Reconnect (connection-error.png); browser test verified airborne DISARM rejection."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "Both reporting paths interrupted in browser test; search held before clearance, then one aircraft confirmed unavailable, pending cells reassigned while completed cells retained. Partial satellite tile rendering during initial load is visible in the desktop evidence; live preview later loaded the full view."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "browser-results.json: KML grid save, preflight gate, confirmation handover and battery withdrawal. fleet-results.json: 12 targets/GPS rows/recovery cards, isolated direct preview and 12 selections in the planner."
+    },
+    "permission": {
+      "status": "pass",
+      "evidence": "Actual monitor service renders disabled flight controls, same shell and no seeded aircraft (monitor-permissions.png). Replay disables live commands. Domain tests reject physical actuation."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "1440x900",
+      "artifact": "monochrome-satellite-desktop.png",
+      "observation": "Original 384 px sidebar, monochrome controls and full map. Imagery loads by tile with original Esri credits. Desktop inspected locally."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "consistent-recovery-mobile.png",
+      "observation": "Monochrome shared header, selected nav, vertically stacked recovery cards/rules, then original controls; inspected locally, no horizontal overflow."
+    },
+    {
+      "viewport": "1440x900",
+      "artifact": "fleet-12-desktop.png",
+      "observation": "Same layout with 12 targets, searchable list, labelled map positions and scrollable GPS HUD; inspected locally."
+    },
+    {
+      "viewport": "1440x900",
+      "artifact": "monitor-permissions.png",
+      "observation": "Same shell on actual empty monitor service with command controls disabled."
+    }
+  ]
+}

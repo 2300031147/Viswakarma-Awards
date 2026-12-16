@@ -1,0 +1,68 @@
+[
+  {
+    "seq": 1,
+    "cell_id": null,
+    "phase": "recovery-search",
+    "time": 1792832601.431117
+  },
+  {
+    "seq": 2,
+    "cell_id": "cell-001",
+    "phase": "recovery-search",
+    "time": 1792832604.2052174
+  },
+  {
+    "seq": 3,
+    "cell_id": "cell-002",
+    "phase": "recovery-search",
+    "time": 1792832605.721695
+  },
+  {
+    "seq": 4,
+    "cell_id": "cell-004",
+    "phase": "recovery-search",
+    "time": 1792832607.6217997
+  },
+  {
+    "seq": 5,
+    "cell_id": "cell-007",
+    "phase": "recovery-search",
+    "time": 1792832609.2795599
+  },
+  {
+    "seq": 6,
+    "cell_id": "cell-005",
+    "phase": "recovery-search",
+    "time": 1792832611.4327555
+  },
+  {
+    "seq": 7,
+    "cell_id": "cell-016",
+    "phase": "recovery-search",
+    "time": 1792832614.7026823
+  },
+  {
+    "seq": 8,
+    "cell_id": "cell-015",
+    "phase": "recovery-search",
+    "time": 1792832615.9921467
+  },
+  {
+    "seq": 9,
+    "cell_id": "cell-014",
+    "phase": "recovery-search",
+    "time": 1792832617.3697643
+  },
+  {
+    "seq": 10,
+    "cell_id": "cell-013",
+    "phase": "recovery-search",
+    "time": 1792832619.2722619
+  },
+  {
+    "seq": 11,
+    "cell_id": null,
+    "phase": "recovery-rtl",
+    "time": 1792832632.6533108
+  }
+]

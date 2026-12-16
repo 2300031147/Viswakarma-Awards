@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "broker": "AMQTT 0.12.1 / actual MQTT TCP on localhost:18884",
+  "checks": [
+    "MQTT client publication \u2192 broker \u2192 subscriber \u2192 domain registration",
+    "GCS persistence receipt received before detection outbox delivery completes",
+    "QoS 1 repeated event deduplication",
+    "Same stable event ID deduplicated across MQTT and RF record input",
+    "Primary packet timeout; fresh RF fixture preserves online RF-only state"
+  ],
+  "limits": "RF transport is a decoded JSON fixture. No physical radio, range, interference or Tailscale outage tested."
+}

@@ -1,0 +1,28 @@
+{
+  "read_only": true,
+  "services": {
+    "Jetson": {
+      "restarts_since_update": 0,
+      "flight_agent_processes": 1
+    },
+    "Pi": {
+      "restarts_since_update": 0,
+      "flight_agent_processes": 1
+    }
+  },
+  "observed": [
+    "Pi signed status gap exceeded 30 seconds",
+    "MQTT keepalive timeout and session re-establishment",
+    "Expired command messages rejected on Pi and Jetson",
+    "Pi connected through Tailscale DERP relay",
+    "20-second sample: all three remained online"
+  ],
+  "sample_max_age_s": {
+    "phone": 2.14,
+    "Jetson": 1.14,
+    "Pi": 0.56
+  },
+  "assessment": "Intermittent network/transport stalls supported; no Pi/Jetson companion crash loop found. Exact upstream network cause not isolated.",
+  "network_fix_applied": false,
+  "readiness_blocked_device": "phone: ARMING_CHECK=0 and FS_GCS_ENABLE=0, plus native prearm not passed"
+}

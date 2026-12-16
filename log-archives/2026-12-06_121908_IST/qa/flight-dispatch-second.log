@@ -1,0 +1,148 @@
+[Errno 111] Connection refused sleeping
+Waiting for normal FC/GPS/arming readiness...
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socketEOF on TCP socket
+
+EOF on TCP socketEOF on TCP socket
+
+EOF on TCP socketEOF on TCP socket
+
+EOF on TCP socketEOF on TCP socket
+
+EOF on TCP socketEOF on TCP socket
+
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socketEOF on TCP socket
+
+EOF on TCP socketEOF on TCP socket
+EOF on TCP socket
+
+EOF on TCP socketEOF on TCP socket
+
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socketEOF on TCP socket
+
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socketEOF on TCP socket
+EOF on TCP socket
+
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socketEOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socketEOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+
+EOF on TCP socketEOF on TCP socket
+EOF on TCP socket
+
+EOF on TCP socketEOF on TCP socket
+EOF on TCP socket
+
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socketEOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+
+EOF on TCP socketEOF on TCP socket
+
+EOF on TCP socketEOF on TCP socket
+
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socket
+EOF on TCP socketTraceback (most recent call last):
+
+EOF on TCP socket  File "/home/ravuririthesh/Pictures/3D models/Software/scripts/test_flight_dispatch.py", line 94, in <module>
+    if __name__=='__main__':asyncio.run(main())
+                            ~~~~~~~~~~~^^^^^^^^
+EOF on TCP socket  File "/usr/lib/python3.14/asyncio/runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+
+EOF on TCP socket
+  File "/home/ravuririthesh/Pictures/3D models/Software/scripts/test_flight_dispatch.py", line 92, in main
+    try:await asyncio.to_thread(run)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/lib/python3.14/asyncio/threads.py", line 26, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/home/ravuririthesh/Pictures/3D models/Software/scripts/test_flight_dispatch.py", line 57, in run
+    wait(lambda:all(s['ready'] for s in hw.snapshot()['agents'].values()),70,'Readiness')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+EOF on TCP socket  File "/home/ravuririthesh/Pictures/3D models/Software/scripts/test_flight_dispatch.py", line 40, in wait
+    raise TimeoutError(label+' '+json.dumps(hw.snapshot()))
+TimeoutError: Readiness {"enabled": true, "phase": "idle", "busy": false, "error": "", "mission_id": null, "agents": {"sitl-flight-0": {"phase": "connected", "mode": "STABILIZE", "armed": false, "ready": false, "blockers": ["FC ARMING_CHECK must be enabled"], "plan_hash": null, "error": "", "fc_checks": {"FS_GCS_ENABLE": 1.0, "MAV_GCS_SYSID": 255.0, "BARO1_GND_PRESS": 101324.9609375, "BARO2_GND_PRESS": 101324.3515625, "INS_GYR_ID": 2752772.0, "INS_ACC_ID": 2753028.0, "INS_GYR2_ID": 2752780.0, "INS_ACC2_ID": 2753036.0, "INS_GYROFFS_X": 3.4245531423948705e-05, "INS_GYROFFS_Y": 3.115843719569966e-05, "INS_GYROFFS_Z": 2.2741198336007074e-05, "INS_GYR1_CALTEMP": 25.018352508544922, "INS_GYR2OFFS_X": 2.486546327418182e-05, "INS_GYR2OFFS_Y": 3.715497223311104e-05, "INS_GYR2OFFS_Z": 7.400674803648144e-05, "INS_GYR2_CALTEMP": 25.018352508544922, "INS_GYR3OFFS_X": 0.0, "INS_GYR3OFFS_Y": 0.0, "INS_GYR3OFFS_Z": 0.0, "INS_GYR3_ID": 0.0, "ARMING_SKIPCHK": 0.0, "EK3_SRC1_POSXY": 3.0, "MIS_TOTAL": 1.0, "STAT_RUNTIME": 123.0}, "reached_items": [], "altitude_m": -0.012, "home_distance_m": null, "received_at": 1794045991.9192, "online": true}, "sitl-flight-1": {"phase": "connected", "mode": "STABILIZE", "armed": false, "ready": false, "blockers": ["FC ARMING_CHECK must be enabled"], "plan_hash": null, "error": "", "fc_checks": {"FS_GCS_ENABLE": 1.0, "MAV_GCS_SYSID": 255.0, "INS_GYROFFS_X": 3.4245531423948705e-05, "INS_GYROFFS_Y": 3.115843719569966e-05, "INS_GYROFFS_Z": 2.2741198336007074e-05, "INS_GYR_ID": 2752772.0, "INS_GYR1_CALTEMP": 25.018352508544922, "INS_GYR2OFFS_X": 2.486546327418182e-05, "INS_GYR2OFFS_Y": 3.715497223311104e-05, "INS_GYR2OFFS_Z": 7.400674803648144e-05, "INS_GYR2_ID": 2752780.0, "INS_GYR2_CALTEMP": 25.018352508544922, "INS_GYR3OFFS_X": 0.0, "INS_GYR3OFFS_Y": 0.0, "INS_GYR3OFFS_Z": 0.0, "INS_GYR3_ID": 0.0, "ARMING_SKIPCHK": 0.0, "EK3_SRC1_POSXY": 3.0, "MIS_TOTAL": 1.0, "BARO1_GND_PRESS": 101324.9609375, "BARO2_GND_PRESS": 101324.3515625, "STAT_RUNTIME": 123.0}, "reached_items": [], "altitude_m": -0.012, "home_distance_m": null, "received_at": 1794045991.9393184, "online": true}}, "prepared": {}, "checks": ["Boundary, launch sites and transit routes reviewed", "Airspace and ground area clear for this test", "Frame, arm locks, propellers and batteries inspected", "RC takeover, RTL home and FC failsafes checked", "Operator ready to supervise every assigned aircraft"], "test_limits": "RTL missions; 10\u201360 m altitude, 1\u20135 m/s speed, 500 m maximum radius from launch"}
+
+EOF on TCP socket

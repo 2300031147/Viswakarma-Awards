@@ -1,0 +1,6 @@
+time="2026-11-10T13:55:46+05:30" level=warning msg="volume \"apexsentinel-test-data\" already exists but was not created by Docker Compose. Use `external: true` to use an existing volume"
+ Container apexsentinel-tests-run-ba231dffd2ee Creating 
+ Container apexsentinel-tests-run-ba231dffd2ee Created 
+........................................................................ [ 72%]
+............................                                             [100%]
+100 passed in 6.39s

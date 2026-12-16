@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-08",
+  "ui_controls_restored": [
+    "ARM",
+    "DISA",
+    "LAND",
+    "RTL",
+    "Open Servo",
+    "Close Servo",
+    "SET INDOOR MODE",
+    "SET",
+    "TEST SEND",
+    "RELEASE",
+    "GO",
+    "Auto-Follow Map",
+    "Points",
+    "Area (Box)",
+    "+ Add WP",
+    "Upload Mission",
+    "Start Mission",
+    "Clear Mission (FC)",
+    "Clear Points",
+    "Import KML File"
+  ],
+  "unit_tests_passed": 88,
+  "build": "passed",
+  "browser_checks": [
+    "All requested controls visible in original sidebar order",
+    "Manual coordinate entry creates ordered waypoint",
+    "Two diagonal corners create four-corner box",
+    "Auto-follow changes map follow state",
+    "Clear Points resets local draft"
+  ],
+  "physical_pis": "offline; new agent update staged, not deployed",
+  "limitations": [
+    "Indoor/VIO remains unavailable",
+    "Servo requires actual channel/PWM mapping",
+    "RC TEST SEND is ground-only and disarmed, throttle 1000, with two-second release"
+  ]
+}

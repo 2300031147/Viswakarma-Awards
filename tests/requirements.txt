@@ -1,0 +1,4 @@
+pytest>=9,<10
+requests>=2.32,<3
+pymavlink>=2.4.50,<3
+amqtt==0.12.1

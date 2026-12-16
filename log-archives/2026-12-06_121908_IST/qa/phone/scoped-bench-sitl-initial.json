@@ -1,0 +1,68 @@
+{
+  "passed": false,
+  "environment": "Two child-owned ArduCopter 4.7.2 SITLs; no physical endpoints",
+  "events": [],
+  "base_height_ft": 32.808398950131235,
+  "layer_gap_ft": 32.808398950131235,
+  "error": "{'request_id': '8db1eb2bbf93465f9c5098eb1075925e', 'action': 'bench-arm', 'status': 'finished', 'targets': ['sitl-flight-0', 'sitl-flight-1'], 'results': {'sitl-flight-0': {'error': 'sitl-flight-0: FC rejected command 400: result 4; Arm: Accels inconsistent'}, 'sitl-flight-1': {'error': 'sitl-flight-1: FC rejected command 400: result 4; Arm: Accels inconsistent'}}}",
+  "separation_alerts": [],
+  "audit": [
+    {
+      "id": "evt-a3b441250967",
+      "timestamp": "2026-12-01T06:16:02.659672+00:00",
+      "kind": "hardware",
+      "message": "INDOOR-MODE results: {'sitl-flight-0': {'ok': True, 'indoor_bench': True, 'bench_rc_profile': 'gps-rc-bench', 'mode': 'ALT_HOLD', 'parameters_changed': True}, 'sitl-flight-1': {'ok': True, 'indoor_bench': True, 'bench_rc_profile': 'gps-rc-bench', 'mode': 'ALT_HOLD', 'parameters_changed': True}}",
+      "level": "info",
+      "environment": "monitor"
+    },
+    {
+      "id": "evt-4737dbbe6a86",
+      "timestamp": "2026-12-01T06:16:03.084452+00:00",
+      "kind": "hardware",
+      "message": "BENCH-ARM results: {'sitl-flight-0': {'error': 'sitl-flight-0: FC rejected command 400: result 4; Arm: Accels inconsistent'}, 'sitl-flight-1': {'error': 'sitl-flight-1: FC rejected command 400: result 4; Arm: Accels inconsistent'}}",
+      "level": "warning",
+      "environment": "monitor"
+    }
+  ],
+  "agent_states": {
+    "sitl-flight-0": {
+      "phase": "indoor-bench",
+      "mode": "ALT_HOLD",
+      "armed": false,
+      "navigation": {
+        "valid": false,
+        "lat": 0.0,
+        "lon": 0.0,
+        "altitude_msl_m": 0.0,
+        "vn_mps": 0.0,
+        "ve_mps": 0.0,
+        "vu_mps": 0.0
+      },
+      "blockers": [
+        "Need GPS 3D fix and at least 8 satellites",
+        "EKF absolute horizontal position unavailable",
+        "FC arming-check configuration is unavailable or checks are skipped"
+      ]
+    },
+    "sitl-flight-1": {
+      "phase": "connected",
+      "mode": "ALT_HOLD",
+      "armed": false,
+      "navigation": {
+        "valid": false,
+        "lat": 0.0,
+        "lon": 0.0,
+        "altitude_msl_m": 0.0,
+        "vn_mps": 0.0,
+        "ve_mps": 0.0,
+        "vu_mps": -0.03
+      },
+      "blockers": [
+        "Need GPS 3D fix and at least 8 satellites",
+        "EKF absolute horizontal position unavailable",
+        "FC arming-check configuration is unavailable or checks are skipped"
+      ]
+    }
+  },
+  "work_directory": "/app/.runtime/dispatch-khzok3vz"
+}

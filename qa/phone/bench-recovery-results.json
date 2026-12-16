@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-01",
+  "unit_tests_passed": 175,
+  "startup_keepalive_dependency_fixed": true,
+  "phone": {
+    "name": "Drone 1",
+    "online": true,
+    "fc_connected": true,
+    "armed": false,
+    "indoor_bench": false,
+    "bench_restore_pending": false,
+    "agent_update_status": "current"
+  },
+  "original_bench_parameters_restored": {
+    "ARMING_SKIPCHK": 2060,
+    "FS_THR_ENABLE": 0,
+    "PILOT_THR_BHV": 0
+  },
+  "arming_requested": false
+}

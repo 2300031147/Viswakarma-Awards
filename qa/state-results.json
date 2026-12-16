@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "checks": [
+    "Initial loading and API error/reconnect states rendered with network fault fixtures.",
+    "Actual recorded SITL replay loads, plays, pauses and scrubs.",
+    "Actual monitor service starts empty and disables flight controls."
+  ],
+  "errors": []
+}

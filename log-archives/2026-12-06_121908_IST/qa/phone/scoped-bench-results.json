@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-01",
+  "unit_tests_passed": 174,
+  "sitl": true,
+  "browser": {
+    "passed": true,
+    "fixture_only": true,
+    "physical_commands": 0,
+    "checks": [
+      "Explicit props-off confirmation",
+      "Scoped GPS/RC profile",
+      "BENCH ARM without fixed timer",
+      "Manual DISARM",
+      "Takeoff blocked",
+      "Indoor OFF"
+    ],
+    "page_errors": []
+  },
+  "gcs_deployed": true,
+  "phone_deployed": true,
+  "phone": {
+    "name": "Drone 1",
+    "online": true,
+    "fc_connected": true,
+    "armed": false,
+    "indoor_bench": false,
+    "agent_build": "691264cfc82c",
+    "agent_update_status": "current",
+    "mode": "STABILIZE"
+  },
+  "physical_parameters_changed_during_deployment": false,
+  "physical_arming_commands_sent": false,
+  "battery_status": "User confirms USB power only; no flight battery connected",
+  "fixed_ten_second_app_timer": false,
+  "native_fc_disarm_behavior_unchanged": true
+}

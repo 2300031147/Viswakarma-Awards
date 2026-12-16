@@ -1,0 +1,62 @@
+{
+  "checked_at_utc": "2026-12-05T12:05:32.880954+00:00",
+  "tests_passed": 208,
+  "phone": "Left unchanged at user request",
+  "arming_or_launch_commands_sent": false,
+  "agents": {
+    "drone-4": {
+      "name": "Drone 2",
+      "online": true,
+      "armed": false,
+      "ready": true,
+      "native_prearm_ok": true,
+      "agent_build": "9fc566a96cb8",
+      "agent_update_status": "current",
+      "blockers": [],
+      "error": "",
+      "bench_restore_pending": false,
+      "bench_recovery_error": "",
+      "fc_checks": {
+        "ARMING_SKIPCHK": 0.0,
+        "FS_GCS_ENABLE": 1.0,
+        "FS_THR_ENABLE": 1.0,
+        "MAV_GCS_SYSID": 255.0,
+        "PILOT_THR_BHV": 1.0,
+        "RC3_DZ": 30.0,
+        "RC3_MAX": 1951.0,
+        "RC3_MIN": 1051.0,
+        "RC3_REVERSED": 0.0,
+        "RCMAP_THROTTLE": 3.0,
+        "RTL_ALT_M": 15.0,
+        "THR_DZ": 100.0
+      }
+    },
+    "scout-1": {
+      "name": "Drone 1",
+      "online": true,
+      "armed": false,
+      "ready": true,
+      "native_prearm_ok": true,
+      "agent_build": "9fc566a96cb8",
+      "agent_update_status": "current",
+      "blockers": [],
+      "error": "",
+      "bench_restore_pending": false,
+      "bench_recovery_error": "",
+      "fc_checks": {
+        "ARMING_SKIPCHK": 0.0,
+        "FS_GCS_ENABLE": 1.0,
+        "FS_THR_ENABLE": 1.0,
+        "MAV_GCS_SYSID": 255.0,
+        "PILOT_THR_BHV": 0.0,
+        "RC3_DZ": 30.0,
+        "RC3_MAX": 2000.0,
+        "RC3_MIN": 1000.0,
+        "RC3_REVERSED": 0.0,
+        "RCMAP_THROTTLE": 3.0,
+        "RTL_ALT_M": 15.0,
+        "THR_DZ": 100.0
+      }
+    }
+  }
+}

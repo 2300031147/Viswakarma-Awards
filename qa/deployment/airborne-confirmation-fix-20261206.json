@@ -1,0 +1,34 @@
+{
+  "full_tests": 301,
+  "agent_build": "27f6d051edc1",
+  "deployed": [
+    "Pi",
+    "Jetson"
+  ],
+  "phone": "pending SSH authentication closes",
+  "physical_commands": 0,
+  "native_checks_preserved": true,
+  "live": {
+    "drone-3": {
+      "online": true,
+      "armed": false,
+      "agent_build": "7404feabd2a5",
+      "agent_update_status": "update-required",
+      "blockers": []
+    },
+    "drone-4": {
+      "online": true,
+      "armed": false,
+      "agent_build": "27f6d051edc1",
+      "agent_update_status": "current",
+      "blockers": []
+    },
+    "scout-1": {
+      "online": true,
+      "armed": false,
+      "agent_build": "27f6d051edc1",
+      "agent_update_status": "current",
+      "blockers": []
+    }
+  }
+}

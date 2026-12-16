@@ -1,27 +1,89 @@
-version: '3.8'
+name: apexsentinel
+
+x-runtime: &runtime
+  APEX_MODE: ${APEX_MODE:-monitor}
+  APEX_SIM_DRONES: ${APEX_SIM_DRONES:-3}
+  APEX_HOST: 0.0.0.0
+  APEX_PORT: "5050"
+  APEX_DB: /app/.runtime/${APEX_DATABASE:-monitor.db}
+  APEX_FLIGHT_CONTROL: ${APEX_FLIGHT_CONTROL:-1}
+  APEX_FLIGHT_KEYS: /app/.runtime/flight-keys.json
+  APEX_FLEET_ENROLLMENT: ${APEX_FLEET_ENROLLMENT:-1}
+  GCS_TAILSCALE_IP: ${GCS_TAILSCALE_IP:-127.0.0.1}
+  MQTT_ENABLED: "1"
+  MQTT_BROKER: mqtt
+  MQTT_PORT: "1883"
 
 services:
-  mqtt:
-    image: eclipse-mosquitto
-    ports:
-      - "1883:1883"
-      - "9001:9001"
+  init:
+    image: apexsentinel-gcs:local
+    build:
+      context: .
+      target: runtime
+    user: "0:0"
+    environment: *runtime
     volumes:
-      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
+      - apex-data:/app/.runtime
+    command: ["--init-volume"]
+    healthcheck:
+      disable: true
 
-  backend:
-    build: ./backend
+  gcs:
+    image: apexsentinel-gcs:local
+    build:
+      context: .
+      target: runtime
+    init: true
     ports:
-      - "5000:5000"
+      - "127.0.0.1:5050:5050"
+      - "${GCS_TAILSCALE_IP:-127.0.0.1}:5052:5052"
+    environment: *runtime
+    volumes:
+      - apex-data:/app/.runtime
     depends_on:
-      - mqtt
-    environment:
-      - MQTT_BROKER=mqtt
+      init:
+        condition: service_completed_successfully
+      mqtt:
+        condition: service_healthy
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs: [/tmp]
 
-  frontend:
-    build: ./frontend
+  mqtt:
+    image: eclipse-mosquitto:2
     ports:
-      - "3000:3000"
+      - "${GCS_TAILSCALE_IP:-127.0.0.1}:1883:1883"
     volumes:
-      - ./frontend/src:/app/src
-    stdin_open: true
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mqtt-data:/mosquitto/data
+    healthcheck:
+      test: ["CMD", "mosquitto_pub", "-h", "127.0.0.1", "-t", "apex/health", "-m", "ready"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  tests:
+    image: apexsentinel-tests:local
+    build:
+      context: .
+      target: tests
+    profiles: [test]
+    environment:
+      APEX_MODE: simulation
+      APEX_FLIGHT_CONTROL: "0"
+      APEX_FLEET_ENROLLMENT: "0"
+    volumes:
+      - test-data:/app/.runtime
+    tmpfs: [/tmp]
+    init: true
+
+volumes:
+  apex-data:
+    name: apexsentinel-data
+  mqtt-data:
+    name: apexsentinel-mqtt-data
+  test-data:
+    name: apexsentinel-test-data

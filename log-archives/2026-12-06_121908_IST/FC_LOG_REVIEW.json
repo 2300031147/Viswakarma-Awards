@@ -1,0 +1,29 @@
+{
+  "source": "Saved GCS audit and companion journals; onboard BIN files not yet retrieved to laptop",
+  "onboard_logs_status": {
+    "Pi": "Remote download previously reported log 65 complete (2,824,776 bytes); latest remote state unavailable",
+    "Jetson": "Previously downloading log 340; completeness unknown",
+    "phone": "Skipped at user request"
+  },
+  "confirmed_auto_acknowledgements": [
+    {
+      "time_IST": "2026-12-06T12:14:06.705365+05:30",
+      "message": "scout-1: armed, GUIDED takeoff and AUTO confirmed"
+    },
+    {
+      "time_IST": "2026-12-06T12:14:18.607366+05:30",
+      "message": "drone-3: armed, GUIDED takeoff and AUTO confirmed"
+    },
+    {
+      "time_IST": "2026-12-06T12:14:30.452431+05:30",
+      "message": "drone-4: armed, GUIDED takeoff and AUTO confirmed"
+    }
+  ],
+  "findings": [
+    "Sequential AUTO acknowledgements approximately 12 seconds apart; confirms earlier start flow was not concurrent",
+    "Pi and Jetson journals contain expired flight-message rejections, consistent with earlier transport delays",
+    "No verified onboard attitude, motor-output or mission-tracking analysis possible without complete BIN files"
+  ],
+  "device_access": "Pi and Jetson offline; SSH timed out",
+  "no_new_physical_commands": true
+}

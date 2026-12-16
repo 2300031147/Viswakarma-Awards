@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "source": "Repeated official Ultralytics bus.jpg frames encoded into local MJPEG test video",
+  "checks": [
+    "OpenCV capture and fresh JPEG display endpoint",
+    "Real local YOLO inference events \u2192 token-authenticated HTTP \u2192 persistent GCS findings",
+    "Uncalibrated moving-camera events remain unlocated"
+  ],
+  "candidate_count": 4,
+  "hardware": "No C12 or VENTUNO Q connected; desktop CPU test only"
+}

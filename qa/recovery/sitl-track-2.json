@@ -1,0 +1,4672 @@
+[
+  {
+    "time": 1792832572.6981027,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": 0.0,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832572.844622,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": 0.0,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832572.9444993,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": 0.0,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832573.0926821,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": 0.0,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832573.1448286,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": 0.0,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832573.2452495,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": 0.0,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832573.3934212,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": 0.0,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832573.5422745,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": 0.0,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832573.6451566,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": 0.0,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832573.745338,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": 0.0,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832573.8936524,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": 0.0,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832573.9941514,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": 0.0,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832574.145094,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": 0.0,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832574.2441864,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": 0.0,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832574.3957,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": 0.0,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832574.5421364,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": 0.0,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832574.6903281,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": 0.0,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832574.7962613,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": 0.0,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832574.942107,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": 0.0,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832575.0407307,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": 0.0,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832575.144003,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": 0.0,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832575.2916734,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.007,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832575.4420748,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.009,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832575.541856,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.008,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832575.6435702,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.008,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832575.7436118,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.007,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832575.8935914,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.006,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832576.0416522,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.006,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832576.143591,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.006,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832576.2927825,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.006,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832576.3930535,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.006,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832576.4929645,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.006,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832576.64155,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.006,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832576.791167,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.006,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832576.9399028,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.006,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832577.0388548,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.007,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832577.1423879,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.007,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832577.287676,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.007,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832577.3901222,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.007,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832577.489672,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.008,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832577.5897532,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.008,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832577.691716,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.008,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832577.791752,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.009,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832577.8920674,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.009,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832577.992298,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.009,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832578.092652,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.009,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832578.2402909,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.009,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832578.3399599,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.01,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832578.4917674,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.01,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832578.5930135,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.01,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832578.7414045,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.01,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832578.8406684,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.011,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832578.9406645,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.011,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832579.0408595,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.011,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832579.1897244,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.011,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832579.2880821,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.011,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832579.3918755,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.011,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832579.538211,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832579.6404958,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832579.7894416,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832579.8894851,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832579.9895988,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832580.089651,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832580.2401865,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832580.3388839,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832580.438981,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832580.5391357,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832580.6882625,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832580.7873025,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832580.9089904,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832580.9881196,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832581.0883152,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832581.188604,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832581.334903,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832581.4371665,
+    "phase": "initializing",
+    "lat": 16.5064599,
+    "lon": 80.6473001,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832581.5383797,
+    "phase": "initializing",
+    "lat": 16.5064599,
+    "lon": 80.6473001,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832581.6384017,
+    "phase": "initializing",
+    "lat": 16.5064599,
+    "lon": 80.6473001,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832581.788294,
+    "phase": "initializing",
+    "lat": 16.5064599,
+    "lon": 80.6473001,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832581.8892326,
+    "phase": "initializing",
+    "lat": 16.5064599,
+    "lon": 80.6473001,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832581.9892583,
+    "phase": "initializing",
+    "lat": 16.5064599,
+    "lon": 80.6473001,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832582.1366704,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473001,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832582.237755,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832582.337821,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832582.488525,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832582.6379433,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832582.7378068,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832582.8378847,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832582.9378736,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832583.0379028,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832583.13792,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832583.2838767,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832583.3859782,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473001,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832583.5347953,
+    "phase": "initializing",
+    "lat": 16.50646,
+    "lon": 80.6473001,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832583.5875933,
+    "phase": "initializing",
+    "lat": 16.5064599,
+    "lon": 80.6473001,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832583.7329552,
+    "phase": "initializing",
+    "lat": 16.5064599,
+    "lon": 80.6473001,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832583.8330624,
+    "phase": "initializing",
+    "lat": 16.5064599,
+    "lon": 80.6473001,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832583.934988,
+    "phase": "initializing",
+    "lat": 16.5064599,
+    "lon": 80.6473001,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832584.0371811,
+    "phase": "initializing",
+    "lat": 16.5064599,
+    "lon": 80.6473001,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832584.1849859,
+    "phase": "initializing",
+    "lat": 16.5064599,
+    "lon": 80.6473001,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832584.2840536,
+    "phase": "initializing",
+    "lat": 16.5064599,
+    "lon": 80.6473001,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832584.4100251,
+    "phase": "initializing",
+    "lat": 16.5064599,
+    "lon": 80.6473001,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832584.4855464,
+    "phase": "initializing",
+    "lat": 16.5064599,
+    "lon": 80.6473001,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832584.5856345,
+    "phase": "initializing",
+    "lat": 16.5064599,
+    "lon": 80.6473001,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832584.7355626,
+    "phase": "initializing",
+    "lat": 16.5064599,
+    "lon": 80.6473001,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832584.9029617,
+    "phase": "initializing",
+    "lat": 16.5064599,
+    "lon": 80.6473001,
+    "altitude_m": -0.012,
+    "mode": "STABILIZE",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832585.0320363,
+    "phase": "initializing",
+    "lat": 16.5064599,
+    "lon": 80.6473001,
+    "altitude_m": -0.012,
+    "mode": "GUIDED",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832585.1332195,
+    "phase": "initializing",
+    "lat": 16.5064599,
+    "lon": 80.6473001,
+    "altitude_m": -0.012,
+    "mode": "GUIDED",
+    "armed": false,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832585.2344387,
+    "phase": "takeoff",
+    "lat": 16.5064599,
+    "lon": 80.6473001,
+    "altitude_m": 0.007,
+    "mode": "GUIDED",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832585.33533,
+    "phase": "takeoff",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": 0.007,
+    "mode": "GUIDED",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832585.4831605,
+    "phase": "takeoff",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": 0.007,
+    "mode": "GUIDED",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832585.5853424,
+    "phase": "takeoff",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": 0.007,
+    "mode": "GUIDED",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832585.7332733,
+    "phase": "takeoff",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": 0.007,
+    "mode": "GUIDED",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832585.835761,
+    "phase": "takeoff",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": 0.007,
+    "mode": "GUIDED",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832585.9834106,
+    "phase": "takeoff",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": 0.011,
+    "mode": "GUIDED",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832586.0834038,
+    "phase": "takeoff",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": 0.078,
+    "mode": "GUIDED",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832586.1834452,
+    "phase": "takeoff",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": 0.594,
+    "mode": "GUIDED",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832586.283508,
+    "phase": "takeoff",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": 1.096,
+    "mode": "GUIDED",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832586.3850045,
+    "phase": "takeoff",
+    "lat": 16.50646,
+    "lon": 80.6473,
+    "altitude_m": 1.754,
+    "mode": "GUIDED",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832586.5049598,
+    "phase": "takeoff",
+    "lat": 16.50646,
+    "lon": 80.6472999,
+    "altitude_m": 2.575,
+    "mode": "GUIDED",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832586.6338434,
+    "phase": "takeoff",
+    "lat": 16.50646,
+    "lon": 80.6472999,
+    "altitude_m": 3.54,
+    "mode": "GUIDED",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832586.780121,
+    "phase": "takeoff",
+    "lat": 16.50646,
+    "lon": 80.6472999,
+    "altitude_m": 5.067,
+    "mode": "GUIDED",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832586.880147,
+    "phase": "takeoff",
+    "lat": 16.5064601,
+    "lon": 80.6472999,
+    "altitude_m": 6.077,
+    "mode": "GUIDED",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832586.9832857,
+    "phase": "takeoff",
+    "lat": 16.5064601,
+    "lon": 80.6472999,
+    "altitude_m": 7.072,
+    "mode": "GUIDED",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832587.0818098,
+    "phase": "takeoff",
+    "lat": 16.5064602,
+    "lon": 80.6472999,
+    "altitude_m": 8.565,
+    "mode": "GUIDED",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832587.2317903,
+    "phase": "takeoff",
+    "lat": 16.5064602,
+    "lon": 80.6472999,
+    "altitude_m": 9.561,
+    "mode": "GUIDED",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832587.3818612,
+    "phase": "takeoff",
+    "lat": 16.5064602,
+    "lon": 80.6472999,
+    "altitude_m": 11.054,
+    "mode": "GUIDED",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832587.530491,
+    "phase": "takeoff",
+    "lat": 16.5064602,
+    "lon": 80.6472999,
+    "altitude_m": 12.548,
+    "mode": "GUIDED",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832587.6305737,
+    "phase": "takeoff",
+    "lat": 16.5064602,
+    "lon": 80.6472999,
+    "altitude_m": 14.048,
+    "mode": "GUIDED",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832587.7822216,
+    "phase": "takeoff",
+    "lat": 16.5064602,
+    "lon": 80.6472999,
+    "altitude_m": 15.049,
+    "mode": "GUIDED",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832587.8806129,
+    "phase": "takeoff",
+    "lat": 16.5064602,
+    "lon": 80.6472999,
+    "altitude_m": 16.548,
+    "mode": "GUIDED",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832587.9806054,
+    "phase": "takeoff",
+    "lat": 16.5064602,
+    "lon": 80.6472999,
+    "altitude_m": 17.544,
+    "mode": "GUIDED",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832588.0825632,
+    "phase": "takeoff",
+    "lat": 16.5064602,
+    "lon": 80.6472999,
+    "altitude_m": 18.046,
+    "mode": "GUIDED",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832588.182636,
+    "phase": "takeoff",
+    "lat": 16.5064602,
+    "lon": 80.6472999,
+    "altitude_m": 19.544,
+    "mode": "GUIDED",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832588.2826734,
+    "phase": "takeoff",
+    "lat": 16.5064602,
+    "lon": 80.6472999,
+    "altitude_m": 20.546,
+    "mode": "GUIDED",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832588.38271,
+    "phase": "takeoff",
+    "lat": 16.5064602,
+    "lon": 80.6472999,
+    "altitude_m": 21.545,
+    "mode": "GUIDED",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832588.4831412,
+    "phase": "takeoff",
+    "lat": 16.5064602,
+    "lon": 80.6472999,
+    "altitude_m": 22.039,
+    "mode": "GUIDED",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832588.5843909,
+    "phase": "takeoff",
+    "lat": 16.5064602,
+    "lon": 80.6472998,
+    "altitude_m": 23.348,
+    "mode": "GUIDED",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832588.685305,
+    "phase": "takeoff",
+    "lat": 16.5064602,
+    "lon": 80.6472998,
+    "altitude_m": 24.012,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832588.827502,
+    "phase": "initial-search",
+    "lat": 16.5064601,
+    "lon": 80.6472999,
+    "altitude_m": 24.572,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832588.9330223,
+    "phase": "initial-search",
+    "lat": 16.5064596,
+    "lon": 80.6473008,
+    "altitude_m": 24.995,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832589.0360498,
+    "phase": "initial-search",
+    "lat": 16.5064578,
+    "lon": 80.647304,
+    "altitude_m": 25.336,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832589.1522655,
+    "phase": "initial-search",
+    "lat": 16.5064556,
+    "lon": 80.647308,
+    "altitude_m": 25.433,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832589.281829,
+    "phase": "initial-search",
+    "lat": 16.5064524,
+    "lon": 80.6473138,
+    "altitude_m": 25.473,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832589.431004,
+    "phase": "initial-search",
+    "lat": 16.5064449,
+    "lon": 80.647327,
+    "altitude_m": 25.492,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832589.5318036,
+    "phase": "initial-search",
+    "lat": 16.5064379,
+    "lon": 80.6473393,
+    "altitude_m": 25.493,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832589.6307776,
+    "phase": "initial-search",
+    "lat": 16.506425,
+    "lon": 80.6473624,
+    "altitude_m": 25.483,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832589.7315538,
+    "phase": "initial-search",
+    "lat": 16.5064202,
+    "lon": 80.6473712,
+    "altitude_m": 25.477,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832589.882757,
+    "phase": "initial-search",
+    "lat": 16.5064036,
+    "lon": 80.647401,
+    "altitude_m": 25.447,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832589.9809887,
+    "phase": "hold-for-clearance",
+    "lat": 16.506391,
+    "lon": 80.6474234,
+    "altitude_m": 25.416,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832590.129001,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063724,
+    "lon": 80.6474566,
+    "altitude_m": 25.369,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832590.2286198,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063614,
+    "lon": 80.6474763,
+    "altitude_m": 25.332,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832590.3286357,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063471,
+    "lon": 80.6475018,
+    "altitude_m": 25.289,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832590.4350607,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063429,
+    "lon": 80.6475093,
+    "altitude_m": 25.279,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832590.5801988,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063324,
+    "lon": 80.647528,
+    "altitude_m": 25.258,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832590.7264476,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063252,
+    "lon": 80.6475407,
+    "altitude_m": 25.249,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832590.8299985,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063224,
+    "lon": 80.6475458,
+    "altitude_m": 25.247,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832590.9305437,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063212,
+    "lon": 80.647548,
+    "altitude_m": 25.248,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832591.078157,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063209,
+    "lon": 80.6475486,
+    "altitude_m": 25.25,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832591.178188,
+    "phase": "hold-for-clearance",
+    "lat": 16.506321,
+    "lon": 80.6475485,
+    "altitude_m": 25.249,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832591.2791548,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063211,
+    "lon": 80.6475483,
+    "altitude_m": 25.249,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832591.3801787,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063213,
+    "lon": 80.647548,
+    "altitude_m": 25.248,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832591.5317502,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063216,
+    "lon": 80.6475475,
+    "altitude_m": 25.248,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832591.6283402,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063219,
+    "lon": 80.6475472,
+    "altitude_m": 25.248,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832591.7284217,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063222,
+    "lon": 80.6475467,
+    "altitude_m": 25.248,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832591.8293352,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063223,
+    "lon": 80.6475466,
+    "altitude_m": 25.248,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832591.9298952,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063224,
+    "lon": 80.6475464,
+    "altitude_m": 25.248,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832592.0308213,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063225,
+    "lon": 80.6475462,
+    "altitude_m": 25.248,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832592.131582,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063226,
+    "lon": 80.647546,
+    "altitude_m": 25.248,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832592.2764268,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063227,
+    "lon": 80.6475459,
+    "altitude_m": 25.248,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832592.3765106,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063227,
+    "lon": 80.6475459,
+    "altitude_m": 25.247,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832592.480879,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063228,
+    "lon": 80.6475458,
+    "altitude_m": 25.245,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832592.630162,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063228,
+    "lon": 80.6475457,
+    "altitude_m": 25.243,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832592.7757058,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063228,
+    "lon": 80.6475456,
+    "altitude_m": 25.242,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832592.8790977,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063228,
+    "lon": 80.6475456,
+    "altitude_m": 25.241,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832593.0150108,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063228,
+    "lon": 80.6475456,
+    "altitude_m": 25.24,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832593.1267807,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063228,
+    "lon": 80.6475456,
+    "altitude_m": 25.24,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832593.226778,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063228,
+    "lon": 80.6475455,
+    "altitude_m": 25.24,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832593.3776975,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063228,
+    "lon": 80.6475455,
+    "altitude_m": 25.24,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832593.5275648,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063228,
+    "lon": 80.6475454,
+    "altitude_m": 25.24,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832593.6289,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063228,
+    "lon": 80.6475454,
+    "altitude_m": 25.24,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832593.7290995,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063228,
+    "lon": 80.6475454,
+    "altitude_m": 25.24,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832593.827258,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063228,
+    "lon": 80.6475454,
+    "altitude_m": 25.24,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832593.9276288,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063228,
+    "lon": 80.6475454,
+    "altitude_m": 25.239,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832594.0791552,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475453,
+    "altitude_m": 25.239,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832594.1791449,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475453,
+    "altitude_m": 25.239,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832594.2795126,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475453,
+    "altitude_m": 25.239,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832594.3796453,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475453,
+    "altitude_m": 25.239,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832594.5265741,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475453,
+    "altitude_m": 25.239,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832594.6791723,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475453,
+    "altitude_m": 25.239,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832594.7781212,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475453,
+    "altitude_m": 25.239,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832594.878072,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475453,
+    "altitude_m": 25.24,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832594.9798386,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475453,
+    "altitude_m": 25.239,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832595.1249704,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475453,
+    "altitude_m": 25.239,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832595.2257502,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475453,
+    "altitude_m": 25.239,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832595.3257422,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475453,
+    "altitude_m": 25.24,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832595.4745564,
+    "phase": "hold-for-clearance",
+    "lat": 16.506323,
+    "lon": 80.6475453,
+    "altitude_m": 25.24,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832595.5745354,
+    "phase": "hold-for-clearance",
+    "lat": 16.506323,
+    "lon": 80.6475453,
+    "altitude_m": 25.24,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832595.6747618,
+    "phase": "hold-for-clearance",
+    "lat": 16.506323,
+    "lon": 80.6475453,
+    "altitude_m": 25.24,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832595.7799163,
+    "phase": "hold-for-clearance",
+    "lat": 16.506323,
+    "lon": 80.6475453,
+    "altitude_m": 25.24,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832595.92677,
+    "phase": "hold-for-clearance",
+    "lat": 16.506323,
+    "lon": 80.6475453,
+    "altitude_m": 25.24,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832596.0251124,
+    "phase": "hold-for-clearance",
+    "lat": 16.506323,
+    "lon": 80.6475453,
+    "altitude_m": 25.24,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832596.1276562,
+    "phase": "hold-for-clearance",
+    "lat": 16.506323,
+    "lon": 80.6475453,
+    "altitude_m": 25.24,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832596.2280662,
+    "phase": "hold-for-clearance",
+    "lat": 16.506323,
+    "lon": 80.6475453,
+    "altitude_m": 25.239,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832596.3747811,
+    "phase": "hold-for-clearance",
+    "lat": 16.506323,
+    "lon": 80.6475453,
+    "altitude_m": 25.239,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832596.4779873,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475453,
+    "altitude_m": 25.239,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832596.5780013,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475453,
+    "altitude_m": 25.239,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832596.7263432,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475453,
+    "altitude_m": 25.24,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832596.8263726,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475453,
+    "altitude_m": 25.24,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832596.9263585,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475453,
+    "altitude_m": 25.24,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832597.0271864,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475453,
+    "altitude_m": 25.24,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832597.1282666,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475453,
+    "altitude_m": 25.24,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832597.273938,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475453,
+    "altitude_m": 25.241,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832597.3758621,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475453,
+    "altitude_m": 25.241,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832597.5237937,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475453,
+    "altitude_m": 25.241,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832597.6242862,
+    "phase": "hold-for-clearance",
+    "lat": 16.506323,
+    "lon": 80.6475453,
+    "altitude_m": 25.241,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832597.7258897,
+    "phase": "hold-for-clearance",
+    "lat": 16.506323,
+    "lon": 80.6475453,
+    "altitude_m": 25.241,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832597.8258789,
+    "phase": "hold-for-clearance",
+    "lat": 16.506323,
+    "lon": 80.6475453,
+    "altitude_m": 25.241,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832597.9712727,
+    "phase": "hold-for-clearance",
+    "lat": 16.506323,
+    "lon": 80.6475453,
+    "altitude_m": 25.241,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832598.075204,
+    "phase": "hold-for-clearance",
+    "lat": 16.506323,
+    "lon": 80.6475452,
+    "altitude_m": 25.241,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832598.1763718,
+    "phase": "hold-for-clearance",
+    "lat": 16.506323,
+    "lon": 80.6475453,
+    "altitude_m": 25.241,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832598.321147,
+    "phase": "hold-for-clearance",
+    "lat": 16.506323,
+    "lon": 80.6475453,
+    "altitude_m": 25.241,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832598.4212348,
+    "phase": "hold-for-clearance",
+    "lat": 16.506323,
+    "lon": 80.6475453,
+    "altitude_m": 25.241,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832598.5256345,
+    "phase": "hold-for-clearance",
+    "lat": 16.506323,
+    "lon": 80.6475452,
+    "altitude_m": 25.241,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832598.625939,
+    "phase": "hold-for-clearance",
+    "lat": 16.506323,
+    "lon": 80.6475452,
+    "altitude_m": 25.241,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832598.725892,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475453,
+    "altitude_m": 25.241,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832598.8723493,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475453,
+    "altitude_m": 25.241,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832598.9723725,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475453,
+    "altitude_m": 25.241,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832599.1239877,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475452,
+    "altitude_m": 25.241,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832599.2733583,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475453,
+    "altitude_m": 25.241,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832599.374483,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475453,
+    "altitude_m": 25.241,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832599.5216594,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475453,
+    "altitude_m": 25.241,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832599.6217356,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475452,
+    "altitude_m": 25.241,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832599.7221935,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475453,
+    "altitude_m": 25.242,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832599.8248553,
+    "phase": "hold-for-clearance",
+    "lat": 16.506323,
+    "lon": 80.6475453,
+    "altitude_m": 25.242,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832599.9742625,
+    "phase": "hold-for-clearance",
+    "lat": 16.506323,
+    "lon": 80.6475453,
+    "altitude_m": 25.242,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832600.1186159,
+    "phase": "hold-for-clearance",
+    "lat": 16.506323,
+    "lon": 80.6475452,
+    "altitude_m": 25.241,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832600.2225394,
+    "phase": "hold-for-clearance",
+    "lat": 16.506323,
+    "lon": 80.6475453,
+    "altitude_m": 25.242,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832600.323831,
+    "phase": "hold-for-clearance",
+    "lat": 16.506323,
+    "lon": 80.6475453,
+    "altitude_m": 25.242,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832600.4727528,
+    "phase": "hold-for-clearance",
+    "lat": 16.506323,
+    "lon": 80.6475453,
+    "altitude_m": 25.242,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832600.5849385,
+    "phase": "hold-for-clearance",
+    "lat": 16.506323,
+    "lon": 80.6475452,
+    "altitude_m": 25.243,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832600.7212625,
+    "phase": "hold-for-clearance",
+    "lat": 16.506323,
+    "lon": 80.6475452,
+    "altitude_m": 25.243,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832600.821325,
+    "phase": "hold-for-clearance",
+    "lat": 16.506323,
+    "lon": 80.6475453,
+    "altitude_m": 25.243,
+    "mode": "GUIDED",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832600.9314067,
+    "phase": "hold-for-clearance",
+    "lat": 16.506323,
+    "lon": 80.6475453,
+    "altitude_m": 25.243,
+    "mode": "GUIDED",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832601.068452,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475453,
+    "altitude_m": 25.242,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832601.1684706,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475453,
+    "altitude_m": 25.18,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832601.2685146,
+    "phase": "hold-for-clearance",
+    "lat": 16.5063229,
+    "lon": 80.6475453,
+    "altitude_m": 25.137,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832601.3685305,
+    "phase": "recovery-search",
+    "lat": 16.5063229,
+    "lon": 80.6475453,
+    "altitude_m": 25.01,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832601.4730651,
+    "phase": "recovery-search",
+    "lat": 16.506323,
+    "lon": 80.6475453,
+    "altitude_m": 24.986,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832601.5731382,
+    "phase": "recovery-search",
+    "lat": 16.5063237,
+    "lon": 80.6475447,
+    "altitude_m": 24.977,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832601.673075,
+    "phase": "recovery-search",
+    "lat": 16.5063266,
+    "lon": 80.6475421,
+    "altitude_m": 24.992,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832601.8201492,
+    "phase": "recovery-search",
+    "lat": 16.5063302,
+    "lon": 80.6475389,
+    "altitude_m": 24.998,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832601.920271,
+    "phase": "recovery-search",
+    "lat": 16.5063356,
+    "lon": 80.647534,
+    "altitude_m": 25.001,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832602.0210552,
+    "phase": "recovery-search",
+    "lat": 16.5063431,
+    "lon": 80.6475272,
+    "altitude_m": 25.001,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832602.1210232,
+    "phase": "recovery-search",
+    "lat": 16.5063588,
+    "lon": 80.6475132,
+    "altitude_m": 25.003,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832602.2217999,
+    "phase": "recovery-search",
+    "lat": 16.506365,
+    "lon": 80.6475075,
+    "altitude_m": 25.004,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832602.367451,
+    "phase": "recovery-search",
+    "lat": 16.5063872,
+    "lon": 80.6474875,
+    "altitude_m": 25.007,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832602.469323,
+    "phase": "recovery-search",
+    "lat": 16.5064054,
+    "lon": 80.6474713,
+    "altitude_m": 25.005,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832602.569504,
+    "phase": "recovery-search",
+    "lat": 16.5064259,
+    "lon": 80.6474531,
+    "altitude_m": 25.004,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832602.6702063,
+    "phase": "recovery-search",
+    "lat": 16.5064477,
+    "lon": 80.6474336,
+    "altitude_m": 25.005,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832602.771508,
+    "phase": "recovery-search",
+    "lat": 16.5064707,
+    "lon": 80.647413,
+    "altitude_m": 25.007,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832602.9191155,
+    "phase": "recovery-search",
+    "lat": 16.5065074,
+    "lon": 80.64738,
+    "altitude_m": 25.003,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832603.0190306,
+    "phase": "recovery-search",
+    "lat": 16.5065331,
+    "lon": 80.6473569,
+    "altitude_m": 25.0,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832603.1199017,
+    "phase": "recovery-search",
+    "lat": 16.506559,
+    "lon": 80.6473336,
+    "altitude_m": 24.999,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832603.27005,
+    "phase": "recovery-search",
+    "lat": 16.5065974,
+    "lon": 80.6472991,
+    "altitude_m": 25.005,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832603.3687599,
+    "phase": "recovery-search",
+    "lat": 16.5066225,
+    "lon": 80.6472765,
+    "altitude_m": 25.01,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832603.5215511,
+    "phase": "recovery-search",
+    "lat": 16.5066592,
+    "lon": 80.6472435,
+    "altitude_m": 25.011,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832603.6212273,
+    "phase": "recovery-search",
+    "lat": 16.5066821,
+    "lon": 80.647223,
+    "altitude_m": 25.009,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832603.7669935,
+    "phase": "recovery-search",
+    "lat": 16.5067125,
+    "lon": 80.6471956,
+    "altitude_m": 25.003,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832603.8691564,
+    "phase": "recovery-search",
+    "lat": 16.5067297,
+    "lon": 80.6471803,
+    "altitude_m": 24.997,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832603.968963,
+    "phase": "recovery-search",
+    "lat": 16.5067449,
+    "lon": 80.6471676,
+    "altitude_m": 24.992,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832604.1200216,
+    "phase": "recovery-search",
+    "lat": 16.5067639,
+    "lon": 80.6471551,
+    "altitude_m": 24.992,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832604.2168746,
+    "phase": "recovery-search",
+    "lat": 16.5067791,
+    "lon": 80.6471522,
+    "altitude_m": 24.998,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832604.3693638,
+    "phase": "recovery-search",
+    "lat": 16.5067879,
+    "lon": 80.6471559,
+    "altitude_m": 25.003,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832604.466959,
+    "phase": "recovery-search",
+    "lat": 16.5068013,
+    "lon": 80.6471705,
+    "altitude_m": 25.007,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832604.568229,
+    "phase": "recovery-search",
+    "lat": 16.506806,
+    "lon": 80.6471774,
+    "altitude_m": 25.008,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832604.670656,
+    "phase": "recovery-search",
+    "lat": 16.5068159,
+    "lon": 80.6471935,
+    "altitude_m": 25.008,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832604.7711604,
+    "phase": "recovery-search",
+    "lat": 16.506832,
+    "lon": 80.6472209,
+    "altitude_m": 25.008,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832604.91585,
+    "phase": "recovery-search",
+    "lat": 16.5068437,
+    "lon": 80.6472405,
+    "altitude_m": 25.008,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832605.0171363,
+    "phase": "recovery-search",
+    "lat": 16.5068561,
+    "lon": 80.6472609,
+    "altitude_m": 25.007,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832605.1184998,
+    "phase": "recovery-search",
+    "lat": 16.5068688,
+    "lon": 80.6472819,
+    "altitude_m": 25.006,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832605.2710445,
+    "phase": "recovery-search",
+    "lat": 16.5068878,
+    "lon": 80.647313,
+    "altitude_m": 25.006,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832605.369445,
+    "phase": "recovery-search",
+    "lat": 16.5069001,
+    "lon": 80.647333,
+    "altitude_m": 25.006,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832605.5178795,
+    "phase": "recovery-search",
+    "lat": 16.5069175,
+    "lon": 80.6473612,
+    "altitude_m": 25.004,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832605.6660423,
+    "phase": "recovery-search",
+    "lat": 16.5069324,
+    "lon": 80.6473858,
+    "altitude_m": 24.998,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832605.767731,
+    "phase": "recovery-search",
+    "lat": 16.5069393,
+    "lon": 80.6473991,
+    "altitude_m": 24.995,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832605.8679862,
+    "phase": "recovery-search",
+    "lat": 16.5069429,
+    "lon": 80.6474094,
+    "altitude_m": 24.994,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832605.9687464,
+    "phase": "recovery-search",
+    "lat": 16.5069425,
+    "lon": 80.6474167,
+    "altitude_m": 24.998,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832606.1141715,
+    "phase": "recovery-search",
+    "lat": 16.5069334,
+    "lon": 80.647423,
+    "altitude_m": 25.003,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832606.215465,
+    "phase": "recovery-search",
+    "lat": 16.5069142,
+    "lon": 80.6474252,
+    "altitude_m": 25.006,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832606.3195343,
+    "phase": "recovery-search",
+    "lat": 16.5069061,
+    "lon": 80.6474253,
+    "altitude_m": 25.009,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832606.4172192,
+    "phase": "recovery-search",
+    "lat": 16.5068875,
+    "lon": 80.6474252,
+    "altitude_m": 25.012,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832606.5173306,
+    "phase": "recovery-search",
+    "lat": 16.506854,
+    "lon": 80.6474249,
+    "altitude_m": 25.012,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832606.6638708,
+    "phase": "recovery-search",
+    "lat": 16.5068289,
+    "lon": 80.6474247,
+    "altitude_m": 25.009,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832606.7636635,
+    "phase": "recovery-search",
+    "lat": 16.5068023,
+    "lon": 80.6474244,
+    "altitude_m": 25.007,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832606.8638446,
+    "phase": "recovery-search",
+    "lat": 16.506775,
+    "lon": 80.647424,
+    "altitude_m": 25.009,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832606.9639852,
+    "phase": "recovery-search",
+    "lat": 16.5067473,
+    "lon": 80.6474236,
+    "altitude_m": 25.011,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832607.0640063,
+    "phase": "recovery-search",
+    "lat": 16.5067046,
+    "lon": 80.6474231,
+    "altitude_m": 25.01,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832607.2153401,
+    "phase": "recovery-search",
+    "lat": 16.5066758,
+    "lon": 80.6474228,
+    "altitude_m": 25.009,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832607.315324,
+    "phase": "recovery-search",
+    "lat": 16.5066341,
+    "lon": 80.6474225,
+    "altitude_m": 25.009,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832607.46502,
+    "phase": "recovery-search",
+    "lat": 16.506608,
+    "lon": 80.6474225,
+    "altitude_m": 25.007,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832607.5652437,
+    "phase": "recovery-search",
+    "lat": 16.5065708,
+    "lon": 80.6474242,
+    "altitude_m": 25.004,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832607.6652203,
+    "phase": "recovery-search",
+    "lat": 16.5065476,
+    "lon": 80.647427,
+    "altitude_m": 25.003,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832607.7652323,
+    "phase": "recovery-search",
+    "lat": 16.5065261,
+    "lon": 80.6474315,
+    "altitude_m": 25.001,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832607.8652742,
+    "phase": "recovery-search",
+    "lat": 16.5065063,
+    "lon": 80.647438,
+    "altitude_m": 25.0,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832607.9659204,
+    "phase": "recovery-search",
+    "lat": 16.5064877,
+    "lon": 80.647447,
+    "altitude_m": 25.0,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832608.0673938,
+    "phase": "recovery-search",
+    "lat": 16.5064786,
+    "lon": 80.6474526,
+    "altitude_m": 25.0,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832608.213353,
+    "phase": "recovery-search",
+    "lat": 16.5064519,
+    "lon": 80.6474731,
+    "altitude_m": 25.002,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832608.31333,
+    "phase": "recovery-search",
+    "lat": 16.5064255,
+    "lon": 80.647498,
+    "altitude_m": 25.001,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832608.4645422,
+    "phase": "recovery-search",
+    "lat": 16.5064081,
+    "lon": 80.647516,
+    "altitude_m": 25.001,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832608.566987,
+    "phase": "recovery-search",
+    "lat": 16.5063904,
+    "lon": 80.647535,
+    "altitude_m": 25.0,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832608.7143288,
+    "phase": "recovery-search",
+    "lat": 16.5063627,
+    "lon": 80.6475648,
+    "altitude_m": 25.0,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832608.814473,
+    "phase": "recovery-search",
+    "lat": 16.506344,
+    "lon": 80.6475849,
+    "altitude_m": 25.001,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832608.9143736,
+    "phase": "recovery-search",
+    "lat": 16.5063168,
+    "lon": 80.6476142,
+    "altitude_m": 25.002,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832609.0673888,
+    "phase": "recovery-search",
+    "lat": 16.5062997,
+    "lon": 80.6476325,
+    "altitude_m": 25.001,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832609.1674016,
+    "phase": "recovery-search",
+    "lat": 16.5062835,
+    "lon": 80.6476497,
+    "altitude_m": 25.0,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832609.3113267,
+    "phase": "recovery-search",
+    "lat": 16.5062627,
+    "lon": 80.6476721,
+    "altitude_m": 24.995,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832609.4109044,
+    "phase": "recovery-search",
+    "lat": 16.5062525,
+    "lon": 80.647684,
+    "altitude_m": 24.991,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832609.5157733,
+    "phase": "recovery-search",
+    "lat": 16.5062464,
+    "lon": 80.6476931,
+    "altitude_m": 24.994,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832609.6131546,
+    "phase": "recovery-search",
+    "lat": 16.5062458,
+    "lon": 80.6477017,
+    "altitude_m": 25.004,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832609.7659874,
+    "phase": "recovery-search",
+    "lat": 16.5062518,
+    "lon": 80.6477047,
+    "altitude_m": 25.007,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832609.8633866,
+    "phase": "recovery-search",
+    "lat": 16.5062695,
+    "lon": 80.6477062,
+    "altitude_m": 25.008,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832609.963386,
+    "phase": "recovery-search",
+    "lat": 16.5062851,
+    "lon": 80.6477061,
+    "altitude_m": 25.012,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832610.111504,
+    "phase": "recovery-search",
+    "lat": 16.5063026,
+    "lon": 80.6477057,
+    "altitude_m": 25.011,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832610.2127135,
+    "phase": "recovery-search",
+    "lat": 16.5063216,
+    "lon": 80.6477054,
+    "altitude_m": 25.006,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832610.3131697,
+    "phase": "recovery-search",
+    "lat": 16.5063516,
+    "lon": 80.647705,
+    "altitude_m": 24.998,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832610.4143138,
+    "phase": "recovery-search",
+    "lat": 16.5063718,
+    "lon": 80.6477048,
+    "altitude_m": 24.997,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832610.563576,
+    "phase": "recovery-search",
+    "lat": 16.5063918,
+    "lon": 80.6477045,
+    "altitude_m": 24.998,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832610.664573,
+    "phase": "recovery-search",
+    "lat": 16.506412,
+    "lon": 80.6477043,
+    "altitude_m": 24.998,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832610.812869,
+    "phase": "recovery-search",
+    "lat": 16.506443,
+    "lon": 80.6477039,
+    "altitude_m": 24.998,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832610.9142566,
+    "phase": "recovery-search",
+    "lat": 16.5064638,
+    "lon": 80.6477037,
+    "altitude_m": 24.998,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832611.055552,
+    "phase": "recovery-search",
+    "lat": 16.5064947,
+    "lon": 80.6477035,
+    "altitude_m": 24.999,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832611.1599443,
+    "phase": "recovery-search",
+    "lat": 16.5065153,
+    "lon": 80.6477034,
+    "altitude_m": 25.0,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832611.2601311,
+    "phase": "recovery-search",
+    "lat": 16.5065361,
+    "lon": 80.6477032,
+    "altitude_m": 25.001,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832611.3601074,
+    "phase": "recovery-search",
+    "lat": 16.5065676,
+    "lon": 80.6477031,
+    "altitude_m": 25.001,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832611.5119286,
+    "phase": "recovery-search",
+    "lat": 16.5065884,
+    "lon": 80.6477031,
+    "altitude_m": 25.001,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832611.6148477,
+    "phase": "recovery-search",
+    "lat": 16.5066092,
+    "lon": 80.647703,
+    "altitude_m": 25.002,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832611.7141392,
+    "phase": "recovery-search",
+    "lat": 16.5066301,
+    "lon": 80.6477029,
+    "altitude_m": 25.002,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832611.813774,
+    "phase": "recovery-search",
+    "lat": 16.5066513,
+    "lon": 80.6477028,
+    "altitude_m": 25.002,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832611.9615166,
+    "phase": "recovery-search",
+    "lat": 16.5066828,
+    "lon": 80.6477028,
+    "altitude_m": 25.002,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832612.0613556,
+    "phase": "recovery-search",
+    "lat": 16.5067027,
+    "lon": 80.6477027,
+    "altitude_m": 25.001,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832612.2122006,
+    "phase": "recovery-search",
+    "lat": 16.5067309,
+    "lon": 80.6477027,
+    "altitude_m": 24.999,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832612.31184,
+    "phase": "recovery-search",
+    "lat": 16.5067488,
+    "lon": 80.6477027,
+    "altitude_m": 24.998,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832612.4118397,
+    "phase": "recovery-search",
+    "lat": 16.5067742,
+    "lon": 80.6477026,
+    "altitude_m": 24.998,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832612.5580661,
+    "phase": "recovery-search",
+    "lat": 16.5067904,
+    "lon": 80.6477026,
+    "altitude_m": 24.998,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832612.6119556,
+    "phase": "recovery-search",
+    "lat": 16.5068063,
+    "lon": 80.6477026,
+    "altitude_m": 24.999,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832612.7613966,
+    "phase": "recovery-search",
+    "lat": 16.5068224,
+    "lon": 80.6477026,
+    "altitude_m": 25.001,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832612.911031,
+    "phase": "recovery-search",
+    "lat": 16.5068468,
+    "lon": 80.6477025,
+    "altitude_m": 25.002,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832613.0116026,
+    "phase": "recovery-search",
+    "lat": 16.5068629,
+    "lon": 80.6477025,
+    "altitude_m": 25.002,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832613.1124094,
+    "phase": "recovery-search",
+    "lat": 16.5068788,
+    "lon": 80.6477025,
+    "altitude_m": 25.001,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832613.212182,
+    "phase": "recovery-search",
+    "lat": 16.5068944,
+    "lon": 80.6477024,
+    "altitude_m": 25.001,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832613.360256,
+    "phase": "recovery-search",
+    "lat": 16.5069166,
+    "lon": 80.6477024,
+    "altitude_m": 25.0,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832613.4628425,
+    "phase": "recovery-search",
+    "lat": 16.5069296,
+    "lon": 80.6477024,
+    "altitude_m": 24.997,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832613.5613914,
+    "phase": "recovery-search",
+    "lat": 16.5069405,
+    "lon": 80.6477024,
+    "altitude_m": 24.996,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832613.6631079,
+    "phase": "recovery-search",
+    "lat": 16.5069485,
+    "lon": 80.6477024,
+    "altitude_m": 24.996,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832613.7631757,
+    "phase": "recovery-search",
+    "lat": 16.5069553,
+    "lon": 80.6477024,
+    "altitude_m": 24.999,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832613.8632338,
+    "phase": "recovery-search",
+    "lat": 16.5069571,
+    "lon": 80.6477025,
+    "altitude_m": 25.0,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832613.9644978,
+    "phase": "recovery-search",
+    "lat": 16.5069576,
+    "lon": 80.6477025,
+    "altitude_m": 24.999,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832614.0646489,
+    "phase": "recovery-search",
+    "lat": 16.5069574,
+    "lon": 80.6477025,
+    "altitude_m": 24.999,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832614.209261,
+    "phase": "recovery-search",
+    "lat": 16.5069572,
+    "lon": 80.6477025,
+    "altitude_m": 24.997,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832614.3594139,
+    "phase": "recovery-rtl",
+    "lat": 16.5069569,
+    "lon": 80.6477025,
+    "altitude_m": 24.988,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832614.5100944,
+    "phase": "recovery-rtl",
+    "lat": 16.5069564,
+    "lon": 80.6477021,
+    "altitude_m": 24.985,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832614.610226,
+    "phase": "recovery-rtl",
+    "lat": 16.5069545,
+    "lon": 80.6477006,
+    "altitude_m": 24.984,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832614.7600756,
+    "phase": "recovery-rtl",
+    "lat": 16.506952,
+    "lon": 80.6476985,
+    "altitude_m": 24.984,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832614.8602986,
+    "phase": "recovery-rtl",
+    "lat": 16.5069481,
+    "lon": 80.6476954,
+    "altitude_m": 24.984,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832614.9627929,
+    "phase": "recovery-rtl",
+    "lat": 16.5069425,
+    "lon": 80.6476909,
+    "altitude_m": 24.983,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832615.059358,
+    "phase": "recovery-rtl",
+    "lat": 16.5069304,
+    "lon": 80.647681,
+    "altitude_m": 24.983,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832615.1594017,
+    "phase": "recovery-rtl",
+    "lat": 16.5069195,
+    "lon": 80.6476722,
+    "altitude_m": 24.983,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832615.2604642,
+    "phase": "recovery-rtl",
+    "lat": 16.5069132,
+    "lon": 80.6476671,
+    "altitude_m": 24.983,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832615.4059699,
+    "phase": "recovery-rtl",
+    "lat": 16.5068904,
+    "lon": 80.6476487,
+    "altitude_m": 24.981,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832615.5062215,
+    "phase": "recovery-rtl",
+    "lat": 16.5068721,
+    "lon": 80.6476338,
+    "altitude_m": 24.978,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832615.606724,
+    "phase": "recovery-rtl",
+    "lat": 16.5068514,
+    "lon": 80.647617,
+    "altitude_m": 24.976,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832615.7067914,
+    "phase": "recovery-rtl",
+    "lat": 16.5068291,
+    "lon": 80.6475988,
+    "altitude_m": 24.976,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832615.8086643,
+    "phase": "recovery-rtl",
+    "lat": 16.5068053,
+    "lon": 80.6475795,
+    "altitude_m": 24.976,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832615.958117,
+    "phase": "recovery-rtl",
+    "lat": 16.5067669,
+    "lon": 80.6475483,
+    "altitude_m": 24.973,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832616.0580397,
+    "phase": "recovery-rtl",
+    "lat": 16.5067265,
+    "lon": 80.6475155,
+    "altitude_m": 24.973,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832616.2084782,
+    "phase": "recovery-rtl",
+    "lat": 16.5066994,
+    "lon": 80.6474936,
+    "altitude_m": 24.975,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832616.3592818,
+    "phase": "recovery-rtl",
+    "lat": 16.506659,
+    "lon": 80.6474608,
+    "altitude_m": 24.975,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832616.4598575,
+    "phase": "recovery-rtl",
+    "lat": 16.5066318,
+    "lon": 80.6474387,
+    "altitude_m": 24.976,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832616.5598583,
+    "phase": "recovery-rtl",
+    "lat": 16.506592,
+    "lon": 80.6474064,
+    "altitude_m": 24.979,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832616.706481,
+    "phase": "recovery-rtl",
+    "lat": 16.5065674,
+    "lon": 80.6473865,
+    "altitude_m": 24.98,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832616.8065631,
+    "phase": "recovery-rtl",
+    "lat": 16.5065448,
+    "lon": 80.6473681,
+    "altitude_m": 24.977,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832616.9065454,
+    "phase": "recovery-rtl",
+    "lat": 16.5065149,
+    "lon": 80.6473439,
+    "altitude_m": 24.967,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832617.0083432,
+    "phase": "recovery-rtl",
+    "lat": 16.5065061,
+    "lon": 80.6473369,
+    "altitude_m": 24.964,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832617.16078,
+    "phase": "recovery-rtl",
+    "lat": 16.5064841,
+    "lon": 80.6473192,
+    "altitude_m": 24.958,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832617.2565968,
+    "phase": "recovery-rtl",
+    "lat": 16.5064731,
+    "lon": 80.6473105,
+    "altitude_m": 24.959,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832617.3567066,
+    "phase": "recovery-rtl",
+    "lat": 16.5064621,
+    "lon": 80.6473018,
+    "altitude_m": 24.963,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832617.5079868,
+    "phase": "recovery-rtl",
+    "lat": 16.506458,
+    "lon": 80.6472985,
+    "altitude_m": 24.964,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832617.6079507,
+    "phase": "recovery-rtl",
+    "lat": 16.5064559,
+    "lon": 80.6472968,
+    "altitude_m": 24.964,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832617.7075715,
+    "phase": "recovery-rtl",
+    "lat": 16.5064552,
+    "lon": 80.6472963,
+    "altitude_m": 24.964,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832617.8545127,
+    "phase": "recovery-rtl",
+    "lat": 16.5064556,
+    "lon": 80.6472966,
+    "altitude_m": 24.965,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832617.95813,
+    "phase": "recovery-rtl",
+    "lat": 16.5064562,
+    "lon": 80.6472971,
+    "altitude_m": 24.965,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832618.058691,
+    "phase": "recovery-rtl",
+    "lat": 16.5064568,
+    "lon": 80.6472975,
+    "altitude_m": 24.966,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832618.1586878,
+    "phase": "recovery-rtl",
+    "lat": 16.5064572,
+    "lon": 80.6472979,
+    "altitude_m": 24.968,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832618.3054945,
+    "phase": "recovery-rtl",
+    "lat": 16.5064579,
+    "lon": 80.6472983,
+    "altitude_m": 24.891,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832618.409998,
+    "phase": "recovery-rtl",
+    "lat": 16.5064582,
+    "lon": 80.6472986,
+    "altitude_m": 24.647,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832618.555013,
+    "phase": "recovery-rtl",
+    "lat": 16.5064587,
+    "lon": 80.6472989,
+    "altitude_m": 23.94,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832618.6562102,
+    "phase": "recovery-rtl",
+    "lat": 16.5064589,
+    "lon": 80.6472991,
+    "altitude_m": 23.315,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832618.7580438,
+    "phase": "recovery-rtl",
+    "lat": 16.5064591,
+    "lon": 80.6472993,
+    "altitude_m": 22.684,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832618.8563385,
+    "phase": "recovery-rtl",
+    "lat": 16.5064592,
+    "lon": 80.6472994,
+    "altitude_m": 22.07,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832618.9562764,
+    "phase": "recovery-rtl",
+    "lat": 16.5064594,
+    "lon": 80.6472995,
+    "altitude_m": 21.176,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832619.056451,
+    "phase": "recovery-rtl",
+    "lat": 16.5064594,
+    "lon": 80.6472995,
+    "altitude_m": 20.881,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832619.1567903,
+    "phase": "recovery-rtl",
+    "lat": 16.5064595,
+    "lon": 80.6472996,
+    "altitude_m": 20.29,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832619.256752,
+    "phase": "recovery-rtl",
+    "lat": 16.5064596,
+    "lon": 80.6472996,
+    "altitude_m": 19.399,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832619.3567622,
+    "phase": "recovery-rtl",
+    "lat": 16.5064596,
+    "lon": 80.6472996,
+    "altitude_m": 19.101,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832619.4568305,
+    "phase": "recovery-rtl",
+    "lat": 16.5064597,
+    "lon": 80.6472997,
+    "altitude_m": 18.205,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832619.5573673,
+    "phase": "recovery-rtl",
+    "lat": 16.5064597,
+    "lon": 80.6472997,
+    "altitude_m": 17.907,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832619.7034316,
+    "phase": "recovery-rtl",
+    "lat": 16.5064597,
+    "lon": 80.6472997,
+    "altitude_m": 17.011,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832619.8061826,
+    "phase": "recovery-rtl",
+    "lat": 16.5064598,
+    "lon": 80.6472997,
+    "altitude_m": 16.411,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832619.9064605,
+    "phase": "recovery-rtl",
+    "lat": 16.5064598,
+    "lon": 80.6472997,
+    "altitude_m": 15.812,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832620.006519,
+    "phase": "recovery-rtl",
+    "lat": 16.5064599,
+    "lon": 80.6472998,
+    "altitude_m": 14.91,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832620.106936,
+    "phase": "recovery-rtl",
+    "lat": 16.5064599,
+    "lon": 80.6472998,
+    "altitude_m": 14.311,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832620.256335,
+    "phase": "recovery-rtl",
+    "lat": 16.5064599,
+    "lon": 80.6472998,
+    "altitude_m": 13.714,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832620.3576908,
+    "phase": "recovery-rtl",
+    "lat": 16.5064599,
+    "lon": 80.6472998,
+    "altitude_m": 13.113,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832620.5065207,
+    "phase": "recovery-rtl",
+    "lat": 16.5064599,
+    "lon": 80.6472998,
+    "altitude_m": 12.215,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832620.6549075,
+    "phase": "recovery-rtl",
+    "lat": 16.5064599,
+    "lon": 80.6472999,
+    "altitude_m": 11.318,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832620.7551916,
+    "phase": "recovery-rtl",
+    "lat": 16.5064599,
+    "lon": 80.6472999,
+    "altitude_m": 10.8,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832620.9032588,
+    "phase": "recovery-rtl",
+    "lat": 16.5064599,
+    "lon": 80.6472999,
+    "altitude_m": 10.325,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832621.0041323,
+    "phase": "recovery-rtl",
+    "lat": 16.50646,
+    "lon": 80.6472999,
+    "altitude_m": 10.141,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832621.1041937,
+    "phase": "recovery-rtl",
+    "lat": 16.50646,
+    "lon": 80.6472999,
+    "altitude_m": 9.877,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832621.2054467,
+    "phase": "recovery-rtl",
+    "lat": 16.50646,
+    "lon": 80.6472999,
+    "altitude_m": 9.782,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832621.3053362,
+    "phase": "recovery-rtl",
+    "lat": 16.50646,
+    "lon": 80.6472999,
+    "altitude_m": 9.483,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832621.4053152,
+    "phase": "recovery-rtl",
+    "lat": 16.50646,
+    "lon": 80.6472999,
+    "altitude_m": 9.279,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832621.5512278,
+    "phase": "recovery-rtl",
+    "lat": 16.50646,
+    "lon": 80.6472999,
+    "altitude_m": 9.076,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832621.6549737,
+    "phase": "recovery-rtl",
+    "lat": 16.50646,
+    "lon": 80.6472999,
+    "altitude_m": 8.873,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832621.8003936,
+    "phase": "recovery-rtl",
+    "lat": 16.50646,
+    "lon": 80.6472999,
+    "altitude_m": 8.572,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832621.900405,
+    "phase": "recovery-rtl",
+    "lat": 16.50646,
+    "lon": 80.6472999,
+    "altitude_m": 8.371,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832622.0053017,
+    "phase": "recovery-rtl",
+    "lat": 16.50646,
+    "lon": 80.6472999,
+    "altitude_m": 8.17,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832622.12617,
+    "phase": "recovery-rtl",
+    "lat": 16.50646,
+    "lon": 80.6472999,
+    "altitude_m": 7.869,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832622.250409,
+    "phase": "recovery-rtl",
+    "lat": 16.50646,
+    "lon": 80.6472999,
+    "altitude_m": 7.669,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832622.3507535,
+    "phase": "recovery-rtl",
+    "lat": 16.50646,
+    "lon": 80.6472999,
+    "altitude_m": 7.468,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832622.4541786,
+    "phase": "recovery-rtl",
+    "lat": 16.50646,
+    "lon": 80.6472999,
+    "altitude_m": 7.267,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832622.5548596,
+    "phase": "recovery-rtl",
+    "lat": 16.50646,
+    "lon": 80.6472999,
+    "altitude_m": 6.966,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832622.6552165,
+    "phase": "recovery-rtl",
+    "lat": 16.50646,
+    "lon": 80.6472999,
+    "altitude_m": 6.766,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832622.8026245,
+    "phase": "recovery-rtl",
+    "lat": 16.50646,
+    "lon": 80.6472999,
+    "altitude_m": 6.566,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832622.9039023,
+    "phase": "recovery-rtl",
+    "lat": 16.50646,
+    "lon": 80.6472999,
+    "altitude_m": 6.365,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832623.0039032,
+    "phase": "recovery-rtl",
+    "lat": 16.50646,
+    "lon": 80.6472999,
+    "altitude_m": 6.064,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832623.1039617,
+    "phase": "recovery-rtl",
+    "lat": 16.50646,
+    "lon": 80.6472999,
+    "altitude_m": 5.964,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832623.206825,
+    "phase": "recovery-rtl",
+    "lat": 16.50646,
+    "lon": 80.6472999,
+    "altitude_m": 5.763,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832623.3525488,
+    "phase": "recovery-rtl",
+    "lat": 16.50646,
+    "lon": 80.6472999,
+    "altitude_m": 5.462,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832623.4525263,
+    "phase": "recovery-rtl",
+    "lat": 16.50646,
+    "lon": 80.6472999,
+    "altitude_m": 5.162,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832623.5525794,
+    "phase": "recovery-rtl",
+    "lat": 16.50646,
+    "lon": 80.6472999,
+    "altitude_m": 4.962,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832623.6533253,
+    "phase": "recovery-rtl",
+    "lat": 16.50646,
+    "lon": 80.6472999,
+    "altitude_m": 4.761,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832623.7537286,
+    "phase": "recovery-rtl",
+    "lat": 16.5064601,
+    "lon": 80.6472999,
+    "altitude_m": 4.561,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832623.9065146,
+    "phase": "recovery-rtl",
+    "lat": 16.5064601,
+    "lon": 80.6472999,
+    "altitude_m": 4.362,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832624.0009646,
+    "phase": "recovery-rtl",
+    "lat": 16.5064601,
+    "lon": 80.6472999,
+    "altitude_m": 4.162,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832624.151926,
+    "phase": "recovery-rtl",
+    "lat": 16.5064601,
+    "lon": 80.6472999,
+    "altitude_m": 3.862,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832624.2525606,
+    "phase": "recovery-rtl",
+    "lat": 16.5064601,
+    "lon": 80.6472999,
+    "altitude_m": 3.661,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832624.3523128,
+    "phase": "recovery-rtl",
+    "lat": 16.5064601,
+    "lon": 80.6472999,
+    "altitude_m": 3.361,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832624.501058,
+    "phase": "recovery-rtl",
+    "lat": 16.5064601,
+    "lon": 80.6472999,
+    "altitude_m": 3.161,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832624.6025813,
+    "phase": "recovery-rtl",
+    "lat": 16.5064601,
+    "lon": 80.6472999,
+    "altitude_m": 2.861,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832624.702592,
+    "phase": "recovery-rtl",
+    "lat": 16.5064601,
+    "lon": 80.6472999,
+    "altitude_m": 2.661,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832624.8528893,
+    "phase": "recovery-rtl",
+    "lat": 16.5064601,
+    "lon": 80.6472999,
+    "altitude_m": 2.462,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832624.9523249,
+    "phase": "recovery-rtl",
+    "lat": 16.5064601,
+    "lon": 80.6472999,
+    "altitude_m": 2.162,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832625.0529597,
+    "phase": "recovery-rtl",
+    "lat": 16.5064601,
+    "lon": 80.6472999,
+    "altitude_m": 1.962,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832625.202462,
+    "phase": "recovery-rtl",
+    "lat": 16.5064601,
+    "lon": 80.6472999,
+    "altitude_m": 1.762,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832625.3498168,
+    "phase": "recovery-rtl",
+    "lat": 16.5064601,
+    "lon": 80.6472999,
+    "altitude_m": 1.462,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832625.4530396,
+    "phase": "recovery-rtl",
+    "lat": 16.5064601,
+    "lon": 80.6472999,
+    "altitude_m": 1.262,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832625.553104,
+    "phase": "recovery-rtl",
+    "lat": 16.5064601,
+    "lon": 80.6472999,
+    "altitude_m": 0.962,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832625.6554244,
+    "phase": "recovery-rtl",
+    "lat": 16.5064601,
+    "lon": 80.6472999,
+    "altitude_m": 0.762,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832625.801571,
+    "phase": "recovery-rtl",
+    "lat": 16.50646,
+    "lon": 80.6472999,
+    "altitude_m": 0.562,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832625.901593,
+    "phase": "recovery-rtl",
+    "lat": 16.50646,
+    "lon": 80.6472999,
+    "altitude_m": 0.262,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832626.0016024,
+    "phase": "recovery-rtl",
+    "lat": 16.50646,
+    "lon": 80.6472999,
+    "altitude_m": 0.162,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832626.101658,
+    "phase": "recovery-rtl",
+    "lat": 16.50646,
+    "lon": 80.6472999,
+    "altitude_m": -0.028,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832626.2016695,
+    "phase": "recovery-rtl",
+    "lat": 16.50646,
+    "lon": 80.6472999,
+    "altitude_m": -0.018,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832626.3016715,
+    "phase": "recovery-rtl",
+    "lat": 16.50646,
+    "lon": 80.6472998,
+    "altitude_m": -0.018,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832626.430698,
+    "phase": "recovery-rtl",
+    "lat": 16.50646,
+    "lon": 80.6472998,
+    "altitude_m": -0.017,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  },
+  {
+    "time": 1792832626.548129,
+    "phase": "recovery-rtl",
+    "lat": 16.5064599,
+    "lon": 80.6472998,
+    "altitude_m": -0.015,
+    "mode": "AUTO",
+    "armed": true,
+    "gps_fix": 6
+  }
+]

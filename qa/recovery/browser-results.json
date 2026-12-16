@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "checks": [
+    "Original Esri World Imagery satellite tiles load by default, with place labels and visible attribution.",
+    "Original 384 px sidebar, fleet matrix, flight deck and full map/GPS HUD restored.",
+    "Restored command buttons enforce ground-only disarm and persist/release explicit RC previews.",
+    "KML Polygon imported from original sidebar, generated/saved a validated grid, with preflight gate retained.",
+    "Both-link loss holds the scenario without assuming an aircraft crash.",
+    "Confirmed loss transferred only pending cells, retained completed coverage, and continued with two aircraft.",
+    "Battery-reserve scenario invokes single-aircraft return without immediately releasing its region.",
+    "All seven workspaces retain the original sidebar, monochrome controls and navigation position; replay disables live commands.",
+    "Mission dialog keeps keyboard focus contained and closes with Escape.",
+    "All seven mobile workspaces fit 390 px with the same branding, mode badge and navigation."
+  ],
+  "errors": []
+}

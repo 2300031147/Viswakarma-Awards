@@ -1,0 +1,13 @@
+{
+  "ARMING_SKIPCHK": 2060.0,
+  "FS_GCS_ENABLE": 0.0,
+  "MAV_GCS_SYSID": 255.0,
+  "PILOT_THR_BHV": 0.0,
+  "RC3_DZ": 30.0,
+  "RC3_MAX": 1951.0,
+  "RC3_MIN": 1051.0,
+  "RC3_REVERSED": 0.0,
+  "RCMAP_THROTTLE": 3.0,
+  "RTL_ALT_M": 15.0,
+  "THR_DZ": 100.0
+}

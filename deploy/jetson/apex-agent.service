@@ -1,0 +1,24 @@
+[Unit]
+Description=ApexSentinel USB flight companion
+Wants=network-online.target tailscaled.service
+After=network-online.target tailscaled.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=jetsonorinnano
+SupplementaryGroups=dialout
+WorkingDirectory=/home/jetsonorinnano/apexsentinel
+EnvironmentFile=/home/jetsonorinnano/apexsentinel/edge.env
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/flock -n /home/jetsonorinnano/apexsentinel/.runtime/agent.lock /home/jetsonorinnano/apexsentinel/venv/bin/python -u edge/usb_fc.py
+Restart=always
+RestartSec=5
+KillMode=control-group
+TimeoutStopSec=15
+NoNewPrivileges=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

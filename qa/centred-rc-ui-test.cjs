@@ -1,0 +1,21 @@
+const {chromium}=require('/opt/browser/node_modules/playwright-core');
+(async()=>{
+ const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
+ const page=await browser.newPage({viewport:{width:1440,height:1050}}),errors=[],requests=[];
+ page.on('pageerror',e=>errors.push(String(e)));
+ page.on('request',r=>{if(r.method()==='POST')requests.push({url:r.url(),body:r.postDataJSON()})});
+ await page.goto('http://127.0.0.1:5056/#control');
+ await page.getByRole('button',{name:'Indoor ON',exact:true}).click();
+ if(await page.getByLabel('Bench RC type').inputValue()!=='spring-centred')throw Error('Wrong centred default');
+ await page.getByLabel('All propellers removed; aircraft on ground; operator beside hardware').check();
+ await page.getByRole('button',{name:'Confirm Indoor ON',exact:true}).click();
+ await page.getByText('Indoor Mode: ON',{exact:true}).waitFor();
+ if(!requests.some(r=>r.url.endsWith('/api/hardware/indoor')&&r.body.enabled===true&&r.body.bench_rc_profile==='spring-centred'&&r.body.props_removed===true))throw Error('Centred profile missing from ON payload');
+ if(!await page.getByRole('button',{name:'ARM TEST · 10s',exact:true}).isEnabled())throw Error('Acknowledged neutral fixture should enable timed test');
+ if(!await page.getByRole('button',{name:'GO',exact:true}).isDisabled())throw Error('Indoor takeoff must stay blocked');
+ await page.getByRole('button',{name:'Indoor OFF',exact:true}).click();
+ await page.getByText('Indoor Mode: OFF',{exact:true}).waitFor();
+ if(errors.length)throw Error(errors.join('\n'));
+ console.log(JSON.stringify({passed:true,fixture_only:true,physical_commands:0,checks:['Spring-centred selector default','Explicit ON payload with prop confirmation','Acknowledged profile enables timed ARM test','Indoor GO blocked','Indoor OFF acknowledged'],page_errors:errors},null,2));
+ await browser.close();
+})().catch(e=>{console.error(e.stack);process.exit(1)});

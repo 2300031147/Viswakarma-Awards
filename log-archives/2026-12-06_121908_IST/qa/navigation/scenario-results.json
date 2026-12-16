@@ -1,0 +1,515 @@
+{
+  "passed": true,
+  "scope": "Kinematic scenario fault matrix, not custom-airframe physics. Truth is hidden from guidance and used here for scoring. Old-log replays are explicitly history-only baselines; they contain no IMU.",
+  "cases": [
+    {
+      "case": "brief-straight",
+      "passed": true,
+      "status_before_restore": "active",
+      "maximum_error_while_usable_m": 0.1284,
+      "samples": [
+        {
+          "outage_s": 1.0,
+          "error_m": 0.0142,
+          "bound_m": 2.415,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 2.0,
+          "error_m": 0.057,
+          "bound_m": 2.91,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 3.0,
+          "error_m": 0.1284,
+          "bound_m": 3.487,
+          "usable": true,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "case": "crosswind-east",
+      "passed": true,
+      "status_before_restore": "active",
+      "maximum_error_while_usable_m": 0.2642,
+      "samples": [
+        {
+          "outage_s": 1.0,
+          "error_m": 0.1441,
+          "bound_m": 2.419,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 2.0,
+          "error_m": 0.1533,
+          "bound_m": 2.918,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 3.0,
+          "error_m": 0.1922,
+          "bound_m": 3.494,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 4.0,
+          "error_m": 0.2642,
+          "bound_m": 4.148,
+          "usable": true,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "case": "crosswind-north",
+      "passed": true,
+      "status_before_restore": "active",
+      "maximum_error_while_usable_m": 0.3512,
+      "samples": [
+        {
+          "outage_s": 1.0,
+          "error_m": 0.1603,
+          "bound_m": 2.368,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 2.0,
+          "error_m": 0.1945,
+          "bound_m": 2.811,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 3.0,
+          "error_m": 0.2574,
+          "bound_m": 3.335,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 4.0,
+          "error_m": 0.3512,
+          "bound_m": 3.94,
+          "usable": true,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "case": "larger-imu-bias",
+      "passed": true,
+      "status_before_restore": "active",
+      "maximum_error_while_usable_m": 1.3729,
+      "samples": [
+        {
+          "outage_s": 1.0,
+          "error_m": 0.0853,
+          "bound_m": 2.497,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 2.0,
+          "error_m": 0.3418,
+          "bound_m": 3.238,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 3.0,
+          "error_m": 0.7704,
+          "bound_m": 4.223,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 4.0,
+          "error_m": 1.3729,
+          "bound_m": 5.453,
+          "usable": true,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "case": "bias-budget-exhaustion",
+      "passed": true,
+      "status_before_restore": "paused",
+      "maximum_error_while_usable_m": 5.4095,
+      "samples": [
+        {
+          "outage_s": 1.0,
+          "error_m": 0.2132,
+          "bound_m": 2.68,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 2.0,
+          "error_m": 0.8545,
+          "bound_m": 3.971,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 3.0,
+          "error_m": 1.9267,
+          "bound_m": 5.873,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 4.0,
+          "error_m": 3.4367,
+          "bound_m": 8.386,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 5.0,
+          "error_m": 5.4095,
+          "bound_m": 11.506,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 6.0,
+          "error_m": 8.0555,
+          "bound_m": 15.219,
+          "usable": false,
+          "status": "paused"
+        }
+      ]
+    },
+    {
+      "case": "long-outage",
+      "passed": true,
+      "status_before_restore": "paused",
+      "maximum_error_while_usable_m": 2.4011,
+      "samples": [
+        {
+          "outage_s": 1.0,
+          "error_m": 0.0142,
+          "bound_m": 2.415,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 2.0,
+          "error_m": 0.057,
+          "bound_m": 2.91,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 3.0,
+          "error_m": 0.1284,
+          "bound_m": 3.487,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 4.0,
+          "error_m": 0.2287,
+          "bound_m": 4.144,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 5.0,
+          "error_m": 0.3584,
+          "bound_m": 4.881,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 6.0,
+          "error_m": 0.5193,
+          "bound_m": 5.7,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 7.0,
+          "error_m": 0.8918,
+          "bound_m": 6.591,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 8.0,
+          "error_m": 0.9058,
+          "bound_m": 7.563,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 9.0,
+          "error_m": 1.1474,
+          "bound_m": 8.624,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 10.0,
+          "error_m": 1.4176,
+          "bound_m": 9.765,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 11.0,
+          "error_m": 1.7165,
+          "bound_m": 10.987,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 12.0,
+          "error_m": 2.0443,
+          "bound_m": 12.29,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 13.0,
+          "error_m": 2.4011,
+          "bound_m": 13.674,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 14.0,
+          "error_m": 2.7875,
+          "bound_m": 15.138,
+          "usable": false,
+          "status": "paused"
+        }
+      ]
+    },
+    {
+      "case": "gps-and-primary-link-loss",
+      "passed": true,
+      "status_before_restore": "active",
+      "maximum_error_while_usable_m": 0.2287,
+      "samples": [
+        {
+          "outage_s": 1.0,
+          "error_m": 0.0142,
+          "bound_m": 2.415,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 2.0,
+          "error_m": 0.057,
+          "bound_m": 2.91,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 3.0,
+          "error_m": 0.1284,
+          "bound_m": 3.487,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 4.0,
+          "error_m": 0.2287,
+          "bound_m": 4.144,
+          "usable": true,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "case": "gps-and-both-link-loss",
+      "passed": true,
+      "status_before_restore": "paused",
+      "maximum_error_while_usable_m": 2.4011,
+      "samples": [
+        {
+          "outage_s": 1.0,
+          "error_m": 0.0142,
+          "bound_m": 2.415,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 2.0,
+          "error_m": 0.057,
+          "bound_m": 2.91,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 3.0,
+          "error_m": 0.1284,
+          "bound_m": 3.487,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 4.0,
+          "error_m": 0.2287,
+          "bound_m": 4.144,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 5.0,
+          "error_m": 0.3584,
+          "bound_m": 4.881,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 6.0,
+          "error_m": 0.5193,
+          "bound_m": 5.7,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 7.0,
+          "error_m": 0.8918,
+          "bound_m": 6.591,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 8.0,
+          "error_m": 0.9058,
+          "bound_m": 7.563,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 9.0,
+          "error_m": 1.1474,
+          "bound_m": 8.624,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 10.0,
+          "error_m": 1.4176,
+          "bound_m": 9.765,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 11.0,
+          "error_m": 1.7165,
+          "bound_m": 10.987,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 12.0,
+          "error_m": 2.0443,
+          "bound_m": 12.29,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 13.0,
+          "error_m": 2.4011,
+          "bound_m": 13.674,
+          "usable": true,
+          "status": "active"
+        },
+        {
+          "outage_s": 14.0,
+          "error_m": 2.7875,
+          "bound_m": 15.138,
+          "usable": false,
+          "status": "paused"
+        }
+      ]
+    }
+  ],
+  "old_log_replays": [
+    {
+      "aircraft": 1,
+      "cut_s": 20,
+      "max_error_m": 0.0,
+      "final_error_m": 0.0,
+      "method": "Pre-outage constant-velocity baseline",
+      "motion_available": false
+    },
+    {
+      "aircraft": 1,
+      "cut_s": 40,
+      "max_error_m": 0.056,
+      "final_error_m": 0.056,
+      "method": "Pre-outage constant-velocity baseline",
+      "motion_available": false
+    },
+    {
+      "aircraft": 1,
+      "cut_s": 60,
+      "max_error_m": 18.907,
+      "final_error_m": 18.907,
+      "method": "Pre-outage constant-velocity baseline",
+      "motion_available": false
+    },
+    {
+      "aircraft": 2,
+      "cut_s": 20,
+      "max_error_m": 0.0,
+      "final_error_m": 0.0,
+      "method": "Pre-outage constant-velocity baseline",
+      "motion_available": false
+    },
+    {
+      "aircraft": 2,
+      "cut_s": 40,
+      "max_error_m": 0.059,
+      "final_error_m": 0.059,
+      "method": "Pre-outage constant-velocity baseline",
+      "motion_available": false
+    },
+    {
+      "aircraft": 2,
+      "cut_s": 60,
+      "max_error_m": 10.255,
+      "final_error_m": 10.255,
+      "method": "Pre-outage constant-velocity baseline",
+      "motion_available": false
+    },
+    {
+      "aircraft": 3,
+      "cut_s": 20,
+      "max_error_m": 0.0,
+      "final_error_m": 0.0,
+      "method": "Pre-outage constant-velocity baseline",
+      "motion_available": false
+    },
+    {
+      "aircraft": 3,
+      "cut_s": 40,
+      "max_error_m": 0.053,
+      "final_error_m": 0.053,
+      "method": "Pre-outage constant-velocity baseline",
+      "motion_available": false
+    },
+    {
+      "aircraft": 3,
+      "cut_s": 60,
+      "max_error_m": 3.344,
+      "final_error_m": 3.344,
+      "method": "Pre-outage constant-velocity baseline",
+      "motion_available": false
+    }
+  ]
+}

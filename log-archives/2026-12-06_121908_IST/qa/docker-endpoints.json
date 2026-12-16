@@ -1,0 +1,16 @@
+{
+  "health": {
+    "hardware_commands_enabled": true,
+    "mode": "monitor",
+    "status": "ok",
+    "version": "2.3.0-prototype"
+  },
+  "state": {
+    "available": true
+  },
+  "fleet": {
+    "available": true
+  },
+  "built_ui": true,
+  "websocket_state": true
+}

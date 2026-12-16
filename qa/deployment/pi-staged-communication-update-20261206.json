@@ -1,0 +1,52 @@
+{
+  "device": "Pi",
+  "files_verified": 13,
+  "service_active": true,
+  "boot_enabled": true,
+  "FC_parameters_changed": false,
+  "physical_commands": 0,
+  "live_fleet": {
+    "drone-3": {
+      "online": true,
+      "armed": false,
+      "ready": true,
+      "agent_build": "7404feabd2a5",
+      "agent_update_status": "current",
+      "transport": {
+        "connect_count": 1,
+        "connected": true,
+        "disconnect_count": 0,
+        "last_error": "Flight message expired or clock mismatch",
+        "rejected_messages": 4
+      }
+    },
+    "drone-4": {
+      "online": true,
+      "armed": false,
+      "ready": true,
+      "agent_build": "7404feabd2a5",
+      "agent_update_status": "current",
+      "transport": {
+        "connect_count": 1,
+        "connected": true,
+        "disconnect_count": 0,
+        "last_error": "Flight message expired or clock mismatch",
+        "rejected_messages": 22
+      }
+    },
+    "scout-1": {
+      "online": true,
+      "armed": false,
+      "ready": true,
+      "agent_build": "7404feabd2a5",
+      "agent_update_status": "current",
+      "transport": {
+        "connect_count": 1,
+        "connected": true,
+        "disconnect_count": 0,
+        "last_error": "",
+        "rejected_messages": 0
+      }
+    }
+  }
+}

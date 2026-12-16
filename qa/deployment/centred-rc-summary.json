@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-11",
+  "unit_tests_passed": 140,
+  "browser_fixture_passed": true,
+  "sitl_passed": true,
+  "gcs_updated": true,
+  "pi_deployment": "pending: all Pis offline",
+  "physical_commands_sent": 0,
+  "spring_centred_fc_requirement": "Existing PILOT_THR_BHV bit 0 must be enabled; app reads only and never changes FC parameters",
+  "bundle_check": "Pi bundle matches tested source: 52a978879dd80e1bf53e2aff61f649749f69d688a254368864479f2cebd114b6"
+}

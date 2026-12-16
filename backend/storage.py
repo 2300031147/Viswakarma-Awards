@@ -14,10 +14,15 @@ class Store:
         self.db.commit()
 
     def put(self, collection, key, value):
-        with self.lock:
-            self.db.execute('INSERT INTO documents VALUES (?,?,?) ON CONFLICT(collection,id) DO UPDATE SET data=excluded.data', (collection, key, json.dumps(value, allow_nan=False)))
-            self.db.commit()
+        self.put_many([(collection,key,value)])
         return value
+
+    def put_many(self, documents):
+        # Serialize first: an invalid final document cannot leave a partial transaction.
+        rows=[(collection,key,json.dumps(value,allow_nan=False)) for collection,key,value in documents]
+        if not rows:return
+        with self.lock, self.db:
+            self.db.executemany('INSERT INTO documents VALUES (?,?,?) ON CONFLICT(collection,id) DO UPDATE SET data=excluded.data',rows)
 
     def all(self, collection):
         with self.lock:

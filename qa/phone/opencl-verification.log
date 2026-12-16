@@ -1,0 +1,4 @@
+Could not open module param file '/sys/module/mali_kbase/parameters/large_page_conf'
+[ 5936.483595] (opencl-test) [MEMPROF] Memory instrumentation via debugfs enabled
+OpenCL GPU: Mali-G610 MC6 r0p0
+Verified 64 GPU-computed results

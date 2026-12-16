@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "fixture_only": true,
+  "checks": [
+    "Only connected phone displays as Drone 1",
+    "Offline registrations excluded from live numbering",
+    "Live fleet sorted before offline cards",
+    "Selected control heading uses live label",
+    "Permanent command identity preserved"
+  ],
+  "page_errors": []
+}

@@ -1,0 +1,27 @@
+{
+  "timestamp": 1792829000.841548,
+  "simulator": "Official ArduCopter 4.7.2 / quad model / 4\u00d7 time",
+  "binary_url": "https://firmware.ardupilot.org/Copter/stable/SITL_x86_64_linux_gnu/arducopter",
+  "binary_sha256": "caed35e4cb796ec06cac40b09566a18251771486b1cbac5e2bf16b7a5ed5045d",
+  "parameters_url": "https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.2/Tools/autotest/default_params/copter.parm",
+  "scope": "Three independent ArduPilot autopilots; planner-generated route upload, normal arming, takeoff, AUTO, pause/resume, RTL, landing, token-authenticated telemetry ingestion. No physical airframe, perception or RF propagation validation.",
+  "passed": false,
+  "vehicles": [
+    {
+      "drone_id": "sitl-1",
+      "passed": false,
+      "error": "Mission completion and autonomous RTL timed out; state={'drone_id': 'sitl-1', 'name': 'SITL Sentinel 1', 'transport': 'sitl', 'battery_pct': 72, 'gps_sats': 10, 'gps_fix': 6, 'lat': 16.5063996, 'lon': 80.6473004, 'mode': 'AUTO', 'armed': False, 'voltage_v': 12.6, 'altitude_m': 0.007, 'speed_mps': 0.01414213562373095, 'heading_deg': 178.98}; recent=['Reached command #7', 'Mission: 8 WP', 'Reached command #8', 'Mission: 9 RTL', 'SIM Hit ground at 0.500009 m/s', 'Disarming motors']"
+    },
+    {
+      "drone_id": "sitl-2",
+      "passed": false,
+      "error": "Mission completion and autonomous RTL timed out; state={'drone_id': 'sitl-2', 'name': 'SITL Sentinel 2', 'transport': 'sitl', 'battery_pct': 74, 'gps_sats': 10, 'gps_fix': 6, 'lat': 16.5064601, 'lon': 80.6472997, 'mode': 'AUTO', 'armed': False, 'voltage_v': 12.6, 'altitude_m': 0.007, 'speed_mps': 0.01414213562373095, 'heading_deg': 358.14}; recent=['Reached command #3', 'Mission: 4 WP', 'Reached command #4', 'Mission: 5 RTL', 'SIM Hit ground at 0.500739 m/s', 'Disarming motors']"
+    },
+    {
+      "drone_id": "sitl-3",
+      "passed": false,
+      "error": "Mission completion and autonomous RTL timed out; state={'drone_id': 'sitl-3', 'name': 'SITL Sentinel 3', 'transport': 'sitl', 'battery_pct': 72, 'gps_sats': 10, 'gps_fix': 6, 'lat': 16.5065195, 'lon': 80.6473004, 'mode': 'AUTO', 'armed': False, 'voltage_v': 12.6, 'altitude_m': 0.007, 'speed_mps': 0.01414213562373095, 'heading_deg': 177.62}; recent=['Reached command #3', 'Mission: 4 WP', 'Reached command #4', 'Mission: 5 RTL', 'SIM Hit ground at 0.500787 m/s', 'Disarming motors']"
+    }
+  ],
+  "gcs_registered_aircraft": 3
+}

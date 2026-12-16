@@ -1,0 +1,109 @@
+{
+  "checked_at_utc": "2026-12-05T11:28:29.289991+00:00",
+  "connected_fc_count": 3,
+  "tests": {
+    "passed": 188,
+    "failed": 0
+  },
+  "changes": [
+    "Retry missing per-message telemetry streams with a ten-second cooldown",
+    "Group verified USB interfaces by physical board and USB location"
+  ],
+  "agents": {
+    "drone-3": {
+      "name": "Drone 2",
+      "online": true,
+      "fc_connected": true,
+      "agent_update_status": "update-required",
+      "gps_sats": 45,
+      "voltage_v": 13.96,
+      "telemetry_fresh": {
+        "attitude": true,
+        "battery": true,
+        "gps": true,
+        "position": true
+      },
+      "bench_recovery_error": ""
+    },
+    "drone-4": {
+      "name": "Drone 4 \u00b7 offline",
+      "online": false,
+      "fc_connected": true,
+      "agent_update_status": "offline-unverified",
+      "gps_sats": 25,
+      "voltage_v": 24.744,
+      "telemetry_fresh": {
+        "attitude": true,
+        "battery": true,
+        "gps": true,
+        "position": true
+      },
+      "bench_recovery_error": ""
+    },
+    "scout-1": {
+      "name": "Drone 1",
+      "online": false,
+      "fc_connected": true,
+      "agent_update_status": "offline-unverified",
+      "gps_sats": 30,
+      "voltage_v": 24.921,
+      "telemetry_fresh": {
+        "attitude": true,
+        "battery": true,
+        "gps": true,
+        "position": true
+      },
+      "bench_recovery_error": "Pending bench restoration belongs to a different FC; reconnect the original controller"
+    }
+  },
+  "pi_connection_samples": [
+    {
+      "online": true,
+      "age_s": 1.2,
+      "fc": true,
+      "connected_total": 3
+    },
+    {
+      "online": true,
+      "age_s": 0.3,
+      "fc": true,
+      "connected_total": 3
+    },
+    {
+      "online": true,
+      "age_s": 1.3,
+      "fc": true,
+      "connected_total": 3
+    },
+    {
+      "online": true,
+      "age_s": 0.8,
+      "fc": true,
+      "connected_total": 3
+    },
+    {
+      "online": true,
+      "age_s": 0.6,
+      "fc": true,
+      "connected_total": 3
+    },
+    {
+      "online": true,
+      "age_s": 0.5,
+      "fc": true,
+      "connected_total": 3
+    },
+    {
+      "online": true,
+      "age_s": 0.1,
+      "fc": true,
+      "connected_total": 3
+    },
+    {
+      "online": true,
+      "age_s": 1.1,
+      "fc": true,
+      "connected_total": 3
+    }
+  ]
+}

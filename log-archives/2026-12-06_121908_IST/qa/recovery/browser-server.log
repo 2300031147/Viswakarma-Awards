@@ -1,0 +1,33 @@
+Werkzeug appears to be used in a production deployment. Consider switching to a production web server instead.
+ * Serving Flask app 'server'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5056
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [24/Oct/2026 14:35:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 14:35:33] "GET /assets/index-DyRtM7Vg.css HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 14:35:33] "GET /assets/index-COXNu1Ox.js HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 14:35:33] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 14:35:33] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+127.0.0.1 - - [24/Oct/2026 14:35:33] "POST /api/mission/action HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 14:35:33] "[31m[1mPOST /api/simulation/command HTTP/1.1[0m" 400 -
+127.0.0.1 - - [24/Oct/2026 14:35:33] "POST /api/simulation/command HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 14:35:33] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 14:35:33] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 14:35:33] "POST /api/simulation/command HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 14:35:33] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 14:35:33] "[35m[1mPOST /api/missions HTTP/1.1[0m" 201 -
+127.0.0.1 - - [24/Oct/2026 14:35:33] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 14:35:33] "POST /api/mission/action HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 14:35:33] "POST /api/simulation/fault HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 14:35:33] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 14:35:33] "POST /api/simulation/fault HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 14:35:33] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 14:35:33] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 14:35:40] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 14:35:40] "POST /api/simulation/aircraft-event HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 14:35:40] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 14:35:40] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 14:35:41] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 14:35:41] "POST /api/simulation/aircraft-event HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 14:35:41] "GET /api/state HTTP/1.1" 200 -

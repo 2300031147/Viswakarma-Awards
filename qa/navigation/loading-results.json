@@ -1,0 +1,4 @@
+{
+  "passed": true,
+  "check": "Delayed report response shows an explicit loading state, then the recorded expected-failsafe result."
+}

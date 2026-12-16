@@ -1,0 +1,63 @@
+{
+  "contract": "../../docs/PRODUCT_CONTRACT.md: original monochrome shell and satellite map; Navigation lab activates fallback only after GPS-valid mission start, with estimated-position provenance, bounded continuation, recovery and old-log scoring.",
+  "targetViewports": [
+    "1440x900",
+    "390x844"
+  ],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Labelled native inputs/buttons and plot image name exercised by browser-test.cjs. Existing dialog focus trap remains unchanged; responsive 44 px actions retained. Targeted checks, not a full accessibility audit."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "Rendered and inspected desktop navigation and history replay plus mobile navigation. Desktop sidebar stays 384 px and all surfaces retain shared navigation; 390 px lab/control have no horizontal document overflow."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "pass",
+      "evidence": "loading-test.cjs delayed report response, observed Loading recorded outage tests, then the actual expected-failsafe result. Evidence in loading-results.json and evidence-loading.png."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "Actual empty monitor at QA port 5062 explains missing registered aircraft and physical-injection boundary; monitor-empty.png."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "Out-of-range old-log cut returned visible validation text; corrected to 60 s and replay succeeded. replay-error.png and browser-results.json."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "In-flight receiver loss shows GPS unavailable, source DEAD_RECKONING and growing model bound while the mission remains active; exhausted estimate shows UNRELIABLE and a held mission."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "GPS restored explicitly, held scenario did not silently resume, and previous-log replay rendered a named trajectory plot against withheld GPS. Actual simulator report distinguishes short completed cases and expected long-outage failsafe."
+    },
+    "permission": {
+      "status": "pass",
+      "evidence": "Empty actual monitor has no fault buttons; API tests reject navigation injection in monitor mode and reject GPS-less activation before a flight. Physical actuation remains disabled."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "1440x900",
+      "artifact": "navigation-desktop.png",
+      "observation": "Original sidebar, monochrome Navigation lab with live per-aircraft source/GPS/bound/time and in-flight controls; inspected locally."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "navigation-mobile.png",
+      "observation": "Shared mobile branding/nav and stacked navigation/replay/evidence, then original controls. No horizontal document overflow; inspected locally."
+    },
+    {
+      "viewport": "1440x900",
+      "artifact": "history-replay-desktop.png",
+      "observation": "60 s cut of an actual old log, meaningful baseline/reference divergence and visible caveats; inspected locally."
+    },
+    {
+      "viewport": "1440x900",
+      "artifact": "monitor-empty.png",
+      "observation": "Actual monitor with no aircraft, same shell, disabled flight deck and explicit injection restriction; inspected locally."
+    }
+  ]
+}

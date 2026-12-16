@@ -1,0 +1,110 @@
+time="2026-11-10T15:35:19+05:30" level=warning msg="buildx Docker CLI plugin not found: falling back to the classic builder. BuildKit-only build features (multi-arch, secrets, ssh, additional contexts, ...) will not be available"
+ Image apexsentinel-gcs:local Building 
+ Image apexsentinel-gcs:local Building 
+Sending build context to Docker daemon  524.5kBSending build context to Docker daemon  628.3kB
+Step 1/28 : FROM node:24-alpine AS ui
+ ---> 44fce696f38b
+Step 2/28 : WORKDIR /build/frontend
+ ---> Using cache
+ ---> d74eff0b80fb
+Step 3/28 : COPY frontend/package*.json ./
+ ---> Using cache
+ ---> 8cc67b72217a
+Step 4/28 : RUN npm ci
+ ---> Using cache
+ ---> bf2bbf396a8c
+Step 5/28 : COPY frontend/ ./
+ ---> 99d7c8beea85
+Step 6/28 : RUN npm run build
+ ---> Running in 60dd4606bc7c
+
+> apexsentinel-gcs@2.3.0-prototype build
+> vite build
+
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 1655 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.53 kB │ gzip:   0.34 kB
+dist/assets/index-Dg5ihB91.css   63.13 kB │ gzip:  16.50 kB
+dist/assets/index-DZpLwRnU.js   434.69 kB │ gzip: 132.95 kB
+✓ built in 1.20s
+ ---> Removed intermediate container 60dd4606bc7c
+ ---> a04d997e0b8c
+Step 7/28 : FROM python:3.12-slim AS runtime
+ ---> 5e2bdb1b0d54
+Step 8/28 : WORKDIR /app
+ ---> Using cache
+ ---> da0902a2957d
+Step 9/28 : ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+ ---> Using cache
+ ---> 8aead4fe1415
+Step 10/28 : RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates     && rm -rf /var/lib/apt/lists/*     && groupadd --gid 10001 apex && useradd --uid 10001 --gid apex --create-home apex
+ ---> Using cache
+ ---> 5fae19459151
+Step 11/28 : COPY backend/requirements.txt /app/backend/requirements.txt
+ ---> Using cache
+ ---> ecb5bc914259
+Step 12/28 : RUN pip install --no-cache-dir -r /app/backend/requirements.txt
+ ---> Using cache
+ ---> 06472fa93bbc
+Step 13/28 : COPY backend/ /app/backend/
+ ---> Using cache
+ ---> bd30beb0b2c1
+Step 14/28 : COPY shared/ /app/shared/
+ ---> Using cache
+ ---> 9c6649ee50e0
+Step 15/28 : COPY edge/ /app/edge/
+ ---> Using cache
+ ---> 41cf53333462
+Step 16/28 : COPY scripts/ /app/scripts/
+ ---> Using cache
+ ---> dd1f09283c66
+Step 17/28 : COPY deploy/ /app/deploy/
+ ---> Using cache
+ ---> e3bce0f02d62
+Step 18/28 : COPY docker/ /app/docker/
+ ---> Using cache
+ ---> 22360a24bece
+Step 19/28 : COPY qa/ /app/qa/
+ ---> Using cache
+ ---> 31735b3e5e4b
+Step 20/28 : COPY --from=ui /build/frontend/dist /app/frontend/dist
+ ---> bffe82f82bc5
+Step 21/28 : RUN mkdir -p /app/.runtime && chown apex:apex /app/.runtime
+ ---> Running in 286b0b378064
+ ---> Removed intermediate container 286b0b378064
+ ---> db56771e5ee6
+Step 22/28 : ENV APEX_HOST=0.0.0.0 APEX_PORT=5050 APEX_MODE=monitor
+ ---> Running in f410d37756aa
+ ---> Removed intermediate container f410d37756aa
+ ---> d4925bbc301c
+Step 23/28 : USER apex
+ ---> Running in 1b84adc50c64
+ ---> Removed intermediate container 1b84adc50c64
+ ---> 8043025e23e0
+Step 24/28 : EXPOSE 5050 5052
+ ---> Running in 6151c58496b1
+ ---> Removed intermediate container 6151c58496b1
+ ---> 9a7ed6561b54
+Step 25/28 : HEALTHCHECK --interval=10s --timeout=4s --start-period=15s --retries=5   CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5050/api/health', timeout=3)"
+ ---> Running in e23614d33b53
+ ---> Removed intermediate container e23614d33b53
+ ---> 08bc53d3853a
+Step 26/28 : ENTRYPOINT ["python", "/app/docker/bootstrap.py"]
+ ---> Running in b87307e5c283
+ ---> Removed intermediate container b87307e5c283
+ ---> 7de3d000a0fc
+Step 27/28 : CMD ["python", "-u", "backend/server.py"]
+ ---> Running in 06eefd51795a
+ ---> Removed intermediate container 06eefd51795a
+ ---> ed9adbb4fe56
+Step 28/28 : LABEL com.docker.compose.image.builder=classic
+ ---> Running in 38e04e635f8f
+ ---> Removed intermediate container 38e04e635f8f
+ ---> ca4e421f996c
+Successfully built ca4e421f996c
+Successfully tagged apexsentinel-gcs:local
+ Image apexsentinel-gcs:local Built 
+ Image apexsentinel-gcs:local Built 

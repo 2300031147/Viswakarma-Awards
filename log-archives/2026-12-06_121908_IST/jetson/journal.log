@@ -1,0 +1,22 @@
+2026-12-06T10:52:13+0530 jetsonorinnano-desktop systemd[1]: Started ApexSentinel USB flight companion.
+2026-12-06T10:52:20+0530 jetsonorinnano-desktop flock[1819]: USB autopilot heartbeat verified: /dev/serial/by-id/usb-CubePilot_CubeOrange+_4D0031000451333130373434-if00 at 115200 baud
+2026-12-06T10:54:33+0530 jetsonorinnano-desktop systemd[1]: Stopping ApexSentinel USB flight companion...
+2026-12-06T10:54:33+0530 jetsonorinnano-desktop systemd[1]: apex-agent.service: Deactivated successfully.
+2026-12-06T10:54:33+0530 jetsonorinnano-desktop systemd[1]: Stopped ApexSentinel USB flight companion.
+2026-12-06T10:54:33+0530 jetsonorinnano-desktop systemd[1]: apex-agent.service: Consumed 5.190s CPU time.
+2026-12-06T10:54:33+0530 jetsonorinnano-desktop systemd[1]: Started ApexSentinel USB flight companion.
+2026-12-06T10:54:41+0530 jetsonorinnano-desktop flock[3219]: USB autopilot heartbeat verified: /dev/serial/by-id/usb-CubePilot_CubeOrange+_4D0031000451333130373434-if00 at 115200 baud
+2026-12-06T11:02:13+0530 jetsonorinnano-desktop flock[3219]: Flight request rejected: Flight message expired or clock mismatch
+2026-12-06T11:02:13+0530 jetsonorinnano-desktop flock[3219]: Flight request rejected: Flight message expired or clock mismatch
+2026-12-06T11:04:01+0530 jetsonorinnano-desktop flock[3219]: Flight request rejected: Flight message expired or clock mismatch
+2026-12-06T11:04:01+0530 jetsonorinnano-desktop flock[3219]: Flight request rejected: Flight message expired or clock mismatch
+2026-12-06T11:25:56+0530 jetsonorinnano-desktop flock[3219]: Flight request rejected: Flight message expired or clock mismatch
+2026-12-06T11:25:56+0530 jetsonorinnano-desktop flock[3219]: Flight request rejected: Flight message expired or clock mismatch
+2026-12-06T11:25:56+0530 jetsonorinnano-desktop flock[3219]: Flight request rejected: Flight message expired or clock mismatch
+2026-12-06T11:25:56+0530 jetsonorinnano-desktop flock[3219]: Flight request rejected: Flight message expired or clock mismatch
+2026-12-06T11:55:46+0530 jetsonorinnano-desktop systemd[1]: Stopping ApexSentinel USB flight companion...
+2026-12-06T11:55:46+0530 jetsonorinnano-desktop systemd[1]: apex-agent.service: Deactivated successfully.
+2026-12-06T11:55:46+0530 jetsonorinnano-desktop systemd[1]: Stopped ApexSentinel USB flight companion.
+2026-12-06T11:55:46+0530 jetsonorinnano-desktop systemd[1]: apex-agent.service: Consumed 2min 2.276s CPU time.
+2026-12-06T11:55:46+0530 jetsonorinnano-desktop systemd[1]: Started ApexSentinel USB flight companion.
+2026-12-06T11:55:54+0530 jetsonorinnano-desktop flock[14161]: USB autopilot heartbeat verified: /dev/serial/by-id/usb-CubePilot_CubeOrange+_4D0031000451333130373434-if00 at 115200 baud

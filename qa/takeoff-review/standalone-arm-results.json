@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "relevant_tests_passed": 91,
+  "physical_commands_sent": 0,
+  "flow": "readiness and RC neutral checks, confirm GUIDED, normal ARM; no takeoff command",
+  "native_checks_preserved": true,
+  "indoor_bench_unchanged": true,
+  "companion_build": "57f0ec638989",
+  "companion_deployment": "pending: all offline",
+  "fc_parameter_changes": false
+}

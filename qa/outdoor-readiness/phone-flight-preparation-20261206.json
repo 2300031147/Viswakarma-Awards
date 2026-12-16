@@ -1,0 +1,59 @@
+{
+  "configuration_verified": true,
+  "full_tests": 259,
+  "battery": {
+    "started_at": 1796536087.4225833,
+    "arming_or_launch_commands_sent": false,
+    "throttle_profile_changed": false,
+    "confirmed_pack": {
+      "cells": 3,
+      "capacity_mah": 4200,
+      "chemistry": "standard LiPo"
+    },
+    "status": "verified",
+    "fc_identity": "uid2:5047315056000c0027300000000000000000",
+    "after": {
+      "BATT_ARM_VOLT": 11.100000381469727,
+      "BATT_CAPACITY": 4200.0,
+      "BATT_CRT_VOLT": 10.199999809265137,
+      "BATT_FS_CRT_ACT": 1.0,
+      "BATT_FS_LOW_ACT": 2.0,
+      "BATT_LOW_TIMER": 10.0,
+      "BATT_LOW_VOLT": 10.5
+    },
+    "backup": "/opt/apexsentinel/.runtime/updates/phone-battery-config-1796536088004630639.json",
+    "diagnostic_parameters": {
+      "PILOT_THR_BHV": 0.0,
+      "DISARM_DELAY": 10.0,
+      "RTL_ALT": 1500.0,
+      "RTL_ALT_FINAL": 0.0,
+      "BATT_FS_LOW_ACT": 2.0,
+      "BATT_FS_CRT_ACT": 1.0
+    },
+    "prearm_diagnostic_ack": 0,
+    "prearm_health_bit": false,
+    "battery": {
+      "voltage_mv": 614,
+      "remaining_pct": 76
+    },
+    "prearm_events": [
+      {
+        "severity": 2,
+        "text": "PreArm: Battery 1 below minimum arming voltage"
+      },
+      {
+        "severity": 4,
+        "text": "GCS Failsafe"
+      }
+    ],
+    "supervisor_resumed": true,
+    "completed_at": 1796536103.1590958
+  },
+  "throttle_profiles": {
+    "phone": "normal",
+    "Pi": "normal",
+    "Jetson": "spring-centred"
+  },
+  "physical_arming_commands_sent": false,
+  "flight_validation": "Pending actual battery connection and native pre-arm/voltage verification"
+}

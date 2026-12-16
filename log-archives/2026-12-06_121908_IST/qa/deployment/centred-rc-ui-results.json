@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "fixture_only": true,
+  "physical_commands": 0,
+  "checks": [
+    "Spring-centred selector default",
+    "Explicit ON payload with prop confirmation",
+    "Acknowledged profile enables timed ARM test",
+    "Indoor GO blocked",
+    "Indoor OFF acknowledged"
+  ],
+  "page_errors": []
+}

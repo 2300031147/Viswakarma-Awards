@@ -1,0 +1,28 @@
+const {chromium}=require('/opt/browser/node_modules/playwright-core');
+(async()=>{
+ const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
+ const page=await browser.newPage({viewport:{width:1500,height:1100}}),errors=[];page.on('pageerror',e=>errors.push(String(e)));
+ await page.goto('http://127.0.0.1:5056/#cameras');
+ await page.getByRole('heading',{name:'All drone cameras',exact:true}).waitFor();
+ await page.waitForFunction(()=>document.querySelectorAll('.camera-feed').length===6);
+ await page.waitForFunction(()=>[...document.querySelectorAll('.camera-preview img')].some(i=>i.naturalWidth>0));
+ await page.getByText('Detection: enabled',{exact:true}).waitFor();
+ await page.getByText('Detection: off',{exact:true}).waitFor();
+ await page.getByLabel('Camera type').selectOption('thermal');
+ if(await page.locator('.camera-feed').count()!==3)throw Error('Thermal filter should keep three cameras');
+ await page.getByLabel('Camera type').selectOption('all');
+ await page.getByLabel('Find camera drone').fill('Drone 1');
+ if(await page.locator('.camera-feed').count()!==2)throw Error('Drone search should show both cameras');
+ await page.getByLabel('Find camera drone').fill('');
+ await page.getByRole('button',{name:'Pause previews',exact:true}).click();
+ await page.getByText(/Preview paused. Displayed images/).waitFor();
+ await page.getByRole('button',{name:'Resume previews',exact:true}).click();
+ await page.evaluate(()=>fetch('/fixture/stale',{method:'POST'}));
+ await page.waitForFunction(()=>document.querySelectorAll('.camera-feed header .badge').length===6&&[...document.querySelectorAll('.camera-feed header .badge')].filter(x=>x.textContent==='STALE').length===2);
+ if(await page.locator('.camera-preview img').count())throw Error('Stale frames must not remain live previews');
+ await page.setViewportSize({width:390,height:844});
+ if(await page.locator('.camera-feed').count()!==6)throw Error('Mobile lost camera feeds');
+ if(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+2))throw Error('Mobile horizontal overflow');
+ if(errors.length)throw Error(errors.join('\n'));
+ console.log(JSON.stringify({passed:true,fixture_only:true,checks:['All six cameras together','JPEG preview rendered','Detection on/off status','Sensor filter','Drone search','Pause/resume previews','Stale imagery removed','Mobile layout'],page_errors:errors},null,2));await browser.close();
+})().catch(e=>{console.error(e.stack);process.exit(1)});

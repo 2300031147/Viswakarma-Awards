@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "full_tests": 250,
+  "browser_passed": true,
+  "physical_commands": 0,
+  "upload": "One click builds allocation and uploads without Review Plan or checklist",
+  "automatic_checks_retained": [
+    "FC readiness",
+    "Fleet membership",
+    "Ground/disarmed state",
+    "Navigation",
+    "Layers and horizontal corridors",
+    "FC mission readback"
+  ],
+  "launch": "Separate explicit action; physical launch confirmation unchanged"
+}

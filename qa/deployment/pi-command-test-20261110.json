@@ -1,0 +1,68 @@
+{
+  "test": "Disarmed GCS -> MQTT -> Pi -> USB -> physical FC mode readback",
+  "arm_commands_sent": false,
+  "parameter_writes_sent": false,
+  "initial_mode": "STABILIZE",
+  "alt_hold": {
+    "action": "set-mode",
+    "results": {
+      "scout-1": {
+        "mode": "ALT_HOLD",
+        "ok": true
+      },
+      "scout-2": {
+        "mode": "ALT_HOLD",
+        "ok": true
+      }
+    },
+    "status": "finished",
+    "targets": [
+      "scout-1",
+      "scout-2"
+    ]
+  },
+  "alt_hold_readback": {
+    "scout-1": {
+      "mode": "ALT_HOLD",
+      "armed": false,
+      "online": true
+    },
+    "scout-2": {
+      "mode": "ALT_HOLD",
+      "armed": false,
+      "online": true
+    }
+  },
+  "restore": {
+    "action": "set-mode",
+    "results": {
+      "scout-1": {
+        "mode": "STABILIZE",
+        "ok": true
+      },
+      "scout-2": {
+        "mode": "STABILIZE",
+        "ok": true
+      }
+    },
+    "status": "finished",
+    "targets": [
+      "scout-1",
+      "scout-2"
+    ]
+  },
+  "final_readback": {
+    "scout-1": {
+      "mode": "STABILIZE",
+      "armed": false,
+      "online": true
+    },
+    "scout-2": {
+      "mode": "STABILIZE",
+      "armed": false,
+      "online": true
+    }
+  },
+  "fc_parameters_unchanged": true,
+  "passed": true
+}

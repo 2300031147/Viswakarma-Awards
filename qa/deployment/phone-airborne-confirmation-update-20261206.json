@@ -1,0 +1,18 @@
+{
+  "deployed": true,
+  "agent_build": "27f6d051edc1",
+  "syntax": "passed",
+  "source_hash_verified": true,
+  "FC_settings_changed": false,
+  "physical_commands": 0,
+  "boot_supervisor_preserved": true,
+  "live": {
+    "online": true,
+    "armed": false,
+    "ready": true,
+    "landed_state": 1,
+    "agent_build": "27f6d051edc1",
+    "agent_update_status": "current",
+    "blockers": []
+  }
+}

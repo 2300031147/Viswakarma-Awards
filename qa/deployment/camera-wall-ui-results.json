@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "fixture_only": true,
+  "checks": [
+    "All six cameras together",
+    "JPEG preview rendered",
+    "Detection on/off status",
+    "Sensor filter",
+    "Drone search",
+    "Pause/resume previews",
+    "Stale imagery removed",
+    "Mobile layout"
+  ],
+  "page_errors": []
+}

@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-11",
+  "tests_passed": 144,
+  "browser": {
+    "passed": true,
+    "fixture_only": true,
+    "checks": [
+      "Current/update-required script labels",
+      "Expired cards removed",
+      "Expired command targets removed",
+      "Scope resets to ALL"
+    ],
+    "page_errors": []
+  },
+  "live_gcs": {
+    "health": "ok",
+    "connected_drones": 0,
+    "visible_telemetry": 0,
+    "visible_agents": 0
+  },
+  "offline_expiry_seconds": 600,
+  "registry_preserved": true,
+  "pi_scripts_staged": true,
+  "pi_deployed": false,
+  "reason": "Both Pis offline in Tailscale"
+}

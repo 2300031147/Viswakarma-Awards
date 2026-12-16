@@ -1,0 +1,117 @@
+{
+  "connected": 2,
+  "parameters_unchanged": true,
+  "arming_commands_sent": false,
+  "indoor_profile_receipts": {
+    "action": "indoor-mode",
+    "results": {
+      "scout-1": {
+        "indoor_bench": true,
+        "mode": "STABILIZE",
+        "ok": true,
+        "parameters_changed": false
+      },
+      "scout-2": {
+        "indoor_bench": true,
+        "mode": "STABILIZE",
+        "ok": true,
+        "parameters_changed": false
+      }
+    },
+    "status": "finished",
+    "targets": [
+      "scout-1",
+      "scout-2"
+    ]
+  },
+  "agents": {
+    "scout-1": {
+      "mode": "STABILIZE",
+      "armed": false,
+      "indoor_bench": true,
+      "battery_pct": 99,
+      "voltage_v": 10.406,
+      "current_a": 0.0,
+      "gps_fix": 1,
+      "gps_sats": 0,
+      "heading_deg": 277.11,
+      "roll_deg": 0.663968345467346,
+      "pitch_deg": -0.17266502110338028,
+      "fc_checks": {
+        "ARMING_SKIPCHK": 2060.0,
+        "FS_GCS_ENABLE": 0.0,
+        "MAV_GCS_SYSID": 255.0,
+        "RCMAP_THROTTLE": 3.0,
+        "RTL_ALT_M": 15.0
+      },
+      "rc": {
+        "channels_pwm": [
+          1501,
+          1501,
+          1501,
+          1501,
+          1051,
+          1501,
+          1501,
+          1501,
+          1051,
+          1051,
+          1051,
+          1051,
+          875,
+          875,
+          875,
+          875
+        ],
+        "fresh": true,
+        "receiver_healthy": true,
+        "receiver_present": true,
+        "rssi": null
+      }
+    },
+    "scout-2": {
+      "mode": "STABILIZE",
+      "armed": false,
+      "indoor_bench": true,
+      "battery_pct": 99,
+      "voltage_v": 24.229,
+      "current_a": 0.0,
+      "gps_fix": 1,
+      "gps_sats": 0,
+      "heading_deg": 80.72,
+      "roll_deg": -0.7691349559130007,
+      "pitch_deg": 0.6377735027832893,
+      "fc_checks": {
+        "ARMING_SKIPCHK": 2048.0,
+        "FS_GCS_ENABLE": 0.0,
+        "MAV_GCS_SYSID": 255.0,
+        "RCMAP_THROTTLE": 3.0,
+        "RTL_ALT_M": 15.0
+      },
+      "rc": {
+        "channels_pwm": [
+          1501,
+          1501,
+          1501,
+          1501,
+          1051,
+          1501,
+          1051,
+          1501,
+          1051,
+          1051,
+          1051,
+          1051,
+          875,
+          875,
+          875,
+          875
+        ],
+        "fresh": true,
+        "receiver_healthy": true,
+        "receiver_present": true,
+        "rssi": null
+      }
+    }
+  }
+}

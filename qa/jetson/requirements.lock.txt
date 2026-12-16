@@ -1,0 +1,10 @@
+certifi==2026.11.20
+charset-normalizer==3.5.3
+fastcrc==0.5.0
+idna==3.21
+lxml==6.2.1
+paho-mqtt==2.2.0
+pymavlink==2.4.50
+pyserial==3.5
+requests==2.34.2
+urllib3==2.8.0

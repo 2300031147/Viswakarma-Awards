@@ -1,0 +1,91 @@
+{
+  "status": "proposed only; no FC parameters changed",
+  "checked_at_utc": "2026-12-05T11:46:13.246596+00:00",
+  "controllers": {
+    "drone-3": {
+      "display_name_at_check": "Drone 3",
+      "armed": false,
+      "observed_values": {
+        "ARMING_CHECK": 0.0,
+        "FS_GCS_ENABLE": 0.0,
+        "FS_THR_ENABLE": 1.0,
+        "PILOT_THR_BHV": 0.0,
+        "RC3_DZ": 30.0,
+        "RC3_MAX": 1973.0,
+        "RC3_MIN": 1000.0,
+        "RC3_REVERSED": 0.0,
+        "RCMAP_THROTTLE": 3.0,
+        "RTL_ALT": 1500.0,
+        "SYSID_MYGCS": 255.0,
+        "THR_DZ": 100.0
+      },
+      "proposed_values": {
+        "ARMING_CHECK": 1,
+        "FS_GCS_ENABLE": 1
+      },
+      "battery_voltage_v": 0.605,
+      "battery_remaining_pct": 96
+    },
+    "drone-4": {
+      "display_name_at_check": "Drone 2",
+      "armed": false,
+      "observed_values": {
+        "ARMING_SKIPCHK": 4172.0,
+        "FS_GCS_ENABLE": 0.0,
+        "FS_THR_ENABLE": 0.0,
+        "MAV_GCS_SYSID": 255.0,
+        "PILOT_THR_BHV": 1.0,
+        "RC3_DZ": 30.0,
+        "RC3_MAX": 1951.0,
+        "RC3_MIN": 1051.0,
+        "RC3_REVERSED": 0.0,
+        "RCMAP_THROTTLE": 3.0,
+        "RTL_ALT_M": 15.0,
+        "THR_DZ": 100.0
+      },
+      "proposed_values": {
+        "ARMING_SKIPCHK": 0,
+        "FS_GCS_ENABLE": 1,
+        "FS_THR_ENABLE": 1
+      },
+      "battery_voltage_v": 24.662,
+      "battery_remaining_pct": 99
+    },
+    "scout-1": {
+      "display_name_at_check": "Drone 1",
+      "armed": false,
+      "observed_values": {
+        "ARMING_SKIPCHK": 0.0,
+        "FS_GCS_ENABLE": 0.0,
+        "FS_THR_ENABLE": 1.0,
+        "MAV_GCS_SYSID": 255.0,
+        "PILOT_THR_BHV": 0.0,
+        "RC3_DZ": 30.0,
+        "RC3_MAX": 2000.0,
+        "RC3_MIN": 1000.0,
+        "RC3_REVERSED": 0.0,
+        "RCMAP_THROTTLE": 3.0,
+        "RTL_ALT_M": 15.0,
+        "THR_DZ": 100.0
+      },
+      "proposed_values": {
+        "FS_GCS_ENABLE": 1
+      },
+      "battery_voltage_v": 24.859,
+      "battery_remaining_pct": 91
+    }
+  },
+  "recovery": {
+    "record_on": "Pi scout-1",
+    "record_fc_identity": "uid2:4d0031000451333130373434000000000000",
+    "apparent_original_controller": "Cube connected to Jetson; live FC identity must match before recovery",
+    "requirements": [
+      "Back up and preserve the recovery record",
+      "Restore and read back saved values only on the matching original FC",
+      "Apply outdoor check/failsafe targets after recovery",
+      "Do not apply the record to the Pixhawk on the Pi",
+      "Retire the Pi pending record only after verified restoration evidence"
+    ]
+  },
+  "hardware_issue": "Phone FC voltage has intermittently reported about 0.60 V despite a high remaining percentage; validate the battery supply and monitor before flight."
+}

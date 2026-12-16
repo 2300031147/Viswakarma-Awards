@@ -1,0 +1,73 @@
+{
+  "passed": false,
+  "simulator": "Official ArduCopter 4.7.2, generic independent quads, 4\u00d7",
+  "scenario": "One aircraft voluntarily retires via RTL and lands; two survivors upload and fly dynamically redistributed pending-cell routes. This models confirmed withdrawal, not an airborne crash.",
+  "vehicles": [
+    {
+      "drone_id": "sitl-1",
+      "passed": true,
+      "outcome": "retired-and-landed"
+    },
+    {
+      "drone_id": "sitl-2",
+      "passed": true,
+      "outcome": "recovery-completed-and-landed",
+      "recovery_mission_items": 10,
+      "landing_error_m": 0.02
+    },
+    {
+      "drone_id": "sitl-3",
+      "passed": true,
+      "outcome": "recovery-completed-and-landed",
+      "recovery_mission_items": 12,
+      "landing_error_m": 0.05
+    }
+  ],
+  "transferred_cells": 8,
+  "transfers": [
+    {
+      "cell_id": "cell-001",
+      "from": "sitl-1",
+      "to": "sitl-3"
+    },
+    {
+      "cell_id": "cell-002",
+      "from": "sitl-1",
+      "to": "sitl-3"
+    },
+    {
+      "cell_id": "cell-003",
+      "from": "sitl-1",
+      "to": "sitl-2"
+    },
+    {
+      "cell_id": "cell-004",
+      "from": "sitl-1",
+      "to": "sitl-3"
+    },
+    {
+      "cell_id": "cell-005",
+      "from": "sitl-1",
+      "to": "sitl-3"
+    },
+    {
+      "cell_id": "cell-006",
+      "from": "sitl-1",
+      "to": "sitl-2"
+    },
+    {
+      "cell_id": "cell-007",
+      "from": "sitl-1",
+      "to": "sitl-3"
+    },
+    {
+      "cell_id": "cell-008",
+      "from": "sitl-1",
+      "to": "sitl-2"
+    }
+  ],
+  "planned_centres_visited": 14,
+  "total_cells": 16,
+  "position_tolerance_m": 3,
+  "limits": "No shared collision physics, custom-frame dynamics, physical crash, RF propagation, thermal accuracy or actual sensor-footprint coverage validation."
+}

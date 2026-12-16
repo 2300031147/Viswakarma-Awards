@@ -1,0 +1,14 @@
+{
+  "build": "passed",
+  "browser": "passed",
+  "physical_commands": 0,
+  "changes": [
+    "Solid outlined search lines",
+    "Direction arrows and start/end markers",
+    "Collinear display vertices simplified only",
+    "Transit and recorded tracks optional, hidden by default",
+    "Grid contrast reduced"
+  ],
+  "waypoints_changed": false,
+  "separation_checks_changed": false
+}

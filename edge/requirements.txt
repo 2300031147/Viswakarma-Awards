@@ -1,0 +1,7 @@
+requests>=2.32,<3
+paho-mqtt>=2.1,<3
+pymavlink>=2.4.50,<3
+pyserial>=3.5,<4
+# Optional camera capture: opencv-python-headless>=4.10
+# Optional inference: ultralytics>=8.3 (install a supported device runtime separately)
+# Exported TFLite models also require a compatible TFLite interpreter on the target.

@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-01",
+  "drone_id": "drone-3",
+  "gcs": {
+    "name": "Drone 3",
+    "online": true,
+    "fc_connected": true,
+    "armed": false,
+    "mode": "STABILIZE",
+    "agent_update_status": "current",
+    "phase": "connected"
+  },
+  "phone": {
+    "workers": [
+      30869
+    ],
+    "supervisors": [
+      30837
+    ],
+    "magisk_hook_executable": true
+  },
+  "automatic_worker_restart_verified": true,
+  "duplicate_worker_prevention_verified": true,
+  "unit_tests_passed": 157,
+  "full_phone_reboot_tested": false,
+  "arming_or_launch_commands_sent": false
+}

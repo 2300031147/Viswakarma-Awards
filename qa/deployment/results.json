@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-07",
+  "targets": [
+    {
+      "id": "scout-1",
+      "wifi_ip": "10.46.242.205",
+      "tailscale_ip": "100.71.112.4",
+      "boot_before": "b176077e-68a4-4e47-a584-3542a9af01c1",
+      "boot_after": "d7d0d703-a128-4b6e-aad1-c1d395f2d767",
+      "legacy_service": "scout-rfd disabled; backup retained"
+    },
+    {
+      "id": "scout-2",
+      "wifi_ip": "10.46.242.226",
+      "tailscale_ip": "100.86.80.24",
+      "boot_before": "d97c0200-6989-49af-bd35-9d8fef858ed1",
+      "boot_after": "b8d3dfe7-7d56-4aa5-bf33-b601b2789398",
+      "tailscale_enrolled": true
+    }
+  ],
+  "enabled_boot_services": [
+    "apex-telemetry",
+    "apex-camera@rgb",
+    "apex-camera@thermal"
+  ],
+  "dependency_imports": "passed both targets",
+  "pip_check": "passed both targets",
+  "opencv": "4.11.0",
+  "numpy": "1.26.4",
+  "ai_detection_enabled": false,
+  "inference_runtimes": "deferred by user request",
+  "hardware_present": false,
+  "gcs_mqtt_reachable": false,
+  "camera_status": "retrying absent hardware, no successful frames claimed",
+  "gcs_buttons_changed": false
+}

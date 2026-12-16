@@ -1,0 +1,52 @@
+[
+  {
+    "name": "Planning",
+    "passed": true,
+    "detail": "Created a clipped three-aircraft draft through the UI; start disabled until preflight review."
+  },
+  {
+    "name": "Saved drafts",
+    "passed": true,
+    "detail": "Reopened saved mission details."
+  },
+  {
+    "name": "Virtual launch",
+    "passed": true,
+    "detail": "Completed the checklist and launched the saved plan through the UI."
+  },
+  {
+    "name": "Triage and response",
+    "passed": true,
+    "detail": "Reviewed candidate, assigned Rescue Alpha and completed en-route/resolved transitions."
+  },
+  {
+    "name": "Empty state",
+    "passed": true,
+    "detail": "Search provides a clear empty state."
+  },
+  {
+    "name": "Export",
+    "passed": true,
+    "detail": "CSV downloaded through the rendered control."
+  },
+  {
+    "name": "Partial state",
+    "passed": true,
+    "detail": "Loss of primary IP shows RF-only while aircraft remains online."
+  },
+  {
+    "name": "Hold/resume",
+    "passed": true,
+    "detail": "Both controls acknowledged through the live backend."
+  },
+  {
+    "name": "Camera state",
+    "passed": true,
+    "detail": "Missing physical RGB and thermal imagery explicitly shown."
+  },
+  {
+    "name": "Keyboard and responsive",
+    "passed": true,
+    "detail": "Native modal traps focus, closes with Escape; no horizontal overflow at 1440 and 390 px."
+  }
+]

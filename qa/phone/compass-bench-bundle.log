@@ -1,0 +1,7 @@
+time="2026-12-01T12:13:46+05:30" level=warning msg="volume \"apexsentinel-data\" already exists but was not created by Docker Compose. Use `external: true` to use an existing volume"
+ Container apexsentinel-init-run-089a2747e358 Creating 
+ Container apexsentinel-init-run-089a2747e358 Created 
+Prepared generic private edge bundle: /app/.runtime/fleet-enrollment/edge-fleet-update.tar.gz
+GCS enrollment environment: /app/.runtime/fleet-enrollment/gcs-enrollment.env
+Use the same bundle on every authorized Pi; no DRONE_ID setting is required.
+Persistent Docker runtime initialized; existing keys/data preserved.

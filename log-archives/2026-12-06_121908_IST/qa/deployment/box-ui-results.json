@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "drag_box": true,
+  "allocated": 12,
+  "heights_ft": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    34.99999999999999,
+    40,
+    45,
+    50.00000000000001,
+    54.99999999999999,
+    60
+  ],
+  "virtual_mission_status": "active",
+  "physical_commands_enabled": false,
+  "page_errors": []
+}

@@ -1,0 +1,28 @@
+Werkzeug appears to be used in a production deployment. Consider switching to a production web server instead.
+ * Serving Flask app 'server'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5053
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [24/Oct/2026 13:46:42] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 13:46:42] "POST /api/ingest HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 13:46:42] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 13:46:42] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 13:46:43] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 13:46:43] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 13:46:43] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 13:46:43] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 13:46:43] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 13:46:43] "POST /api/ingest HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 13:46:44] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 13:46:44] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 13:46:44] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 13:46:44] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 13:46:44] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 13:46:45] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 13:46:45] "POST /api/ingest HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 13:46:45] "POST /api/ingest HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 13:46:45] "POST /api/ingest HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 13:46:45] "POST /api/ingest HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 13:46:45] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [24/Oct/2026 13:46:45] "GET /api/drones/payload-test/frame HTTP/1.1" 200 -

@@ -1,0 +1,13 @@
+{
+  "arming_commands": 0,
+  "target": "FS_GCS_ENABLE=1 (RTL)",
+  "status": "verified",
+  "before": {
+    "FS_GCS_ENABLE": 2.0
+  },
+  "after": {
+    "FS_GCS_ENABLE": 1.0
+  },
+  "backup": "/home/scout/apexsentinel/.runtime/updates/gcs-rtl-1796560100897040337.json",
+  "service_restarted": true
+}

@@ -1,0 +1,874 @@
+{
+  "timestamp": 1792829141.8229773,
+  "simulator": "Official ArduCopter 4.7.2 / quad model / 4\u00d7 time",
+  "binary_url": "https://firmware.ardupilot.org/Copter/stable/SITL_x86_64_linux_gnu/arducopter",
+  "binary_sha256": "caed35e4cb796ec06cac40b09566a18251771486b1cbac5e2bf16b7a5ed5045d",
+  "parameters_url": "https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.2/Tools/autotest/default_params/copter.parm",
+  "scope": "Three independent ArduPilot autopilots; planner-generated route upload, normal arming, takeoff, AUTO, pause/resume, RTL, landing, token-authenticated telemetry ingestion. No physical airframe, perception or RF propagation validation.",
+  "passed": true,
+  "vehicles": [
+    {
+      "drone_id": "sitl-1",
+      "passed": true,
+      "mission_items": 10,
+      "telemetry_packets": 86,
+      "max_altitude_m": 20.42,
+      "landing_error_m": 0.03,
+      "pause_mode": "AUTO",
+      "pause_drift_m": 0.04,
+      "pause_resume_acknowledged": true,
+      "rtl_evidence": [
+        "Mission: 9 RTL"
+      ],
+      "normal_arming": true,
+      "autonomous_rtl": true,
+      "landed_disarmed": true
+    },
+    {
+      "drone_id": "sitl-2",
+      "passed": true,
+      "mission_items": 6,
+      "telemetry_packets": 81,
+      "max_altitude_m": 25.46,
+      "landing_error_m": 0.02,
+      "pause_mode": "AUTO",
+      "pause_drift_m": 0.1,
+      "pause_resume_acknowledged": true,
+      "rtl_evidence": [
+        "Mission: 5 RTL"
+      ],
+      "normal_arming": true,
+      "autonomous_rtl": true,
+      "landed_disarmed": true
+    },
+    {
+      "drone_id": "sitl-3",
+      "passed": true,
+      "mission_items": 6,
+      "telemetry_packets": 85,
+      "max_altitude_m": 30.51,
+      "landing_error_m": 0.05,
+      "pause_mode": "AUTO",
+      "pause_drift_m": 0.15,
+      "pause_resume_acknowledged": true,
+      "rtl_evidence": [
+        "Mission: 5 RTL"
+      ],
+      "normal_arming": true,
+      "autonomous_rtl": true,
+      "landed_disarmed": true
+    }
+  ],
+  "gcs_registered_aircraft": 3,
+  "mission": {
+    "name": "ArduPilot SITL validation",
+    "boundary": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            80.647,
+            16.5061
+          ],
+          [
+            80.648,
+            16.5061
+          ],
+          [
+            80.648,
+            16.507
+          ],
+          [
+            80.647,
+            16.507
+          ],
+          [
+            80.647,
+            16.5061
+          ]
+        ]
+      ]
+    },
+    "area_m2": 10693.3,
+    "spacing_m": 30.0,
+    "altitude_m": 20.0,
+    "speed_mps": 5.0,
+    "cells": [
+      {
+        "id": "cell-001",
+        "drone_id": "sitl-1",
+        "column": 0,
+        "row": 0,
+        "area_m2": 900.0,
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.647,
+                16.5061
+              ],
+              [
+                80.647,
+                16.506369493352498
+              ],
+              [
+                80.6472810773189,
+                16.506369493352498
+              ],
+              [
+                80.6472810773189,
+                16.5061
+              ],
+              [
+                80.647,
+                16.5061
+              ]
+            ]
+          ]
+        },
+        "center": [
+          80.64714053865946,
+          16.50623474667625
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "cell-002",
+        "drone_id": "sitl-1",
+        "column": 0,
+        "row": 1,
+        "area_m2": 900.0,
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.647,
+                16.506638986704996
+              ],
+              [
+                80.6472810773189,
+                16.506638986704996
+              ],
+              [
+                80.6472810773189,
+                16.506369493352498
+              ],
+              [
+                80.647,
+                16.506369493352498
+              ],
+              [
+                80.647,
+                16.506638986704996
+              ]
+            ]
+          ]
+        },
+        "center": [
+          80.64714053865946,
+          16.506504240028747
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "cell-003",
+        "drone_id": "sitl-1",
+        "column": 0,
+        "row": 2,
+        "area_m2": 900.0,
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.647,
+                16.506908480057493
+              ],
+              [
+                80.6472810773189,
+                16.506908480057493
+              ],
+              [
+                80.6472810773189,
+                16.506638986704996
+              ],
+              [
+                80.647,
+                16.506638986704996
+              ],
+              [
+                80.647,
+                16.506908480057493
+              ]
+            ]
+          ]
+        },
+        "center": [
+          80.64714053865946,
+          16.506773733381245
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "cell-004",
+        "drone_id": "sitl-1",
+        "column": 0,
+        "row": 3,
+        "area_m2": 305.64,
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.6472810773189,
+                16.507
+              ],
+              [
+                80.6472810773189,
+                16.506908480057493
+              ],
+              [
+                80.647,
+                16.506908480057493
+              ],
+              [
+                80.647,
+                16.507
+              ],
+              [
+                80.6472810773189,
+                16.507
+              ]
+            ]
+          ]
+        },
+        "center": [
+          80.64714053865946,
+          16.506954240028747
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "cell-005",
+        "drone_id": "sitl-1",
+        "column": 1,
+        "row": 0,
+        "area_m2": 900.0,
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.6472810773189,
+                16.5061
+              ],
+              [
+                80.6472810773189,
+                16.506369493352498
+              ],
+              [
+                80.6475621546378,
+                16.506369493352498
+              ],
+              [
+                80.6475621546378,
+                16.5061
+              ],
+              [
+                80.6472810773189,
+                16.5061
+              ]
+            ]
+          ]
+        },
+        "center": [
+          80.64742161597835,
+          16.50623474667625
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "cell-006",
+        "drone_id": "sitl-1",
+        "column": 1,
+        "row": 1,
+        "area_m2": 900.0,
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.6472810773189,
+                16.506369493352498
+              ],
+              [
+                80.6472810773189,
+                16.506638986704996
+              ],
+              [
+                80.6475621546378,
+                16.506638986704996
+              ],
+              [
+                80.6475621546378,
+                16.506369493352498
+              ],
+              [
+                80.6472810773189,
+                16.506369493352498
+              ]
+            ]
+          ]
+        },
+        "center": [
+          80.64742161597835,
+          16.506504240028747
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "cell-007",
+        "drone_id": "sitl-1",
+        "column": 1,
+        "row": 2,
+        "area_m2": 900.0,
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.6472810773189,
+                16.506638986704996
+              ],
+              [
+                80.6472810773189,
+                16.506908480057493
+              ],
+              [
+                80.6475621546378,
+                16.506908480057493
+              ],
+              [
+                80.6475621546378,
+                16.506638986704996
+              ],
+              [
+                80.6472810773189,
+                16.506638986704996
+              ]
+            ]
+          ]
+        },
+        "center": [
+          80.64742161597835,
+          16.506773733381245
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "cell-008",
+        "drone_id": "sitl-1",
+        "column": 1,
+        "row": 3,
+        "area_m2": 305.64,
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.6475621546378,
+                16.507
+              ],
+              [
+                80.6475621546378,
+                16.506908480057493
+              ],
+              [
+                80.6472810773189,
+                16.506908480057493
+              ],
+              [
+                80.6472810773189,
+                16.507
+              ],
+              [
+                80.6475621546378,
+                16.507
+              ]
+            ]
+          ]
+        },
+        "center": [
+          80.64742161597835,
+          16.506954240028747
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "cell-009",
+        "drone_id": "sitl-2",
+        "column": 2,
+        "row": 0,
+        "area_m2": 900.0,
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.6475621546378,
+                16.5061
+              ],
+              [
+                80.6475621546378,
+                16.506369493352498
+              ],
+              [
+                80.64784323195668,
+                16.506369493352498
+              ],
+              [
+                80.64784323195668,
+                16.5061
+              ],
+              [
+                80.6475621546378,
+                16.5061
+              ]
+            ]
+          ]
+        },
+        "center": [
+          80.64770269329725,
+          16.50623474667625
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "cell-010",
+        "drone_id": "sitl-2",
+        "column": 2,
+        "row": 1,
+        "area_m2": 900.0,
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.6475621546378,
+                16.506369493352498
+              ],
+              [
+                80.6475621546378,
+                16.506638986704996
+              ],
+              [
+                80.64784323195668,
+                16.506638986704996
+              ],
+              [
+                80.64784323195668,
+                16.506369493352498
+              ],
+              [
+                80.6475621546378,
+                16.506369493352498
+              ]
+            ]
+          ]
+        },
+        "center": [
+          80.64770269329725,
+          16.506504240028747
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "cell-011",
+        "drone_id": "sitl-2",
+        "column": 2,
+        "row": 2,
+        "area_m2": 900.0,
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.6475621546378,
+                16.506638986704996
+              ],
+              [
+                80.6475621546378,
+                16.506908480057493
+              ],
+              [
+                80.64784323195668,
+                16.506908480057493
+              ],
+              [
+                80.64784323195668,
+                16.506638986704996
+              ],
+              [
+                80.6475621546378,
+                16.506638986704996
+              ]
+            ]
+          ]
+        },
+        "center": [
+          80.64770269329725,
+          16.506773733381245
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "cell-012",
+        "drone_id": "sitl-2",
+        "column": 2,
+        "row": 3,
+        "area_m2": 305.64,
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.64784323195668,
+                16.507
+              ],
+              [
+                80.64784323195668,
+                16.506908480057493
+              ],
+              [
+                80.6475621546378,
+                16.506908480057493
+              ],
+              [
+                80.6475621546378,
+                16.507
+              ],
+              [
+                80.64784323195668,
+                16.507
+              ]
+            ]
+          ]
+        },
+        "center": [
+          80.64770269329725,
+          16.506954240028747
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "cell-013",
+        "drone_id": "sitl-3",
+        "column": 3,
+        "row": 0,
+        "area_m2": 501.97,
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.64784323195668,
+                16.5061
+              ],
+              [
+                80.64784323195668,
+                16.506369493352498
+              ],
+              [
+                80.648,
+                16.506369493352498
+              ],
+              [
+                80.648,
+                16.5061
+              ],
+              [
+                80.64784323195668,
+                16.5061
+              ]
+            ]
+          ]
+        },
+        "center": [
+          80.64792161597835,
+          16.50623474667625
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "cell-014",
+        "drone_id": "sitl-3",
+        "column": 3,
+        "row": 1,
+        "area_m2": 501.97,
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.648,
+                16.506369493352498
+              ],
+              [
+                80.64784323195668,
+                16.506369493352498
+              ],
+              [
+                80.64784323195668,
+                16.506638986704996
+              ],
+              [
+                80.648,
+                16.506638986704996
+              ],
+              [
+                80.648,
+                16.506369493352498
+              ]
+            ]
+          ]
+        },
+        "center": [
+          80.64792161597835,
+          16.506504240028747
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "cell-015",
+        "drone_id": "sitl-3",
+        "column": 3,
+        "row": 2,
+        "area_m2": 501.97,
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.648,
+                16.506638986704996
+              ],
+              [
+                80.64784323195668,
+                16.506638986704996
+              ],
+              [
+                80.64784323195668,
+                16.506908480057493
+              ],
+              [
+                80.648,
+                16.506908480057493
+              ],
+              [
+                80.648,
+                16.506638986704996
+              ]
+            ]
+          ]
+        },
+        "center": [
+          80.64792161597835,
+          16.506773733381245
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "cell-016",
+        "drone_id": "sitl-3",
+        "column": 3,
+        "row": 3,
+        "area_m2": 170.47,
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.648,
+                16.507
+              ],
+              [
+                80.648,
+                16.506908480057493
+              ],
+              [
+                80.64784323195668,
+                16.506908480057493
+              ],
+              [
+                80.64784323195668,
+                16.507
+              ],
+              [
+                80.648,
+                16.507
+              ]
+            ]
+          ]
+        },
+        "center": [
+          80.64792161597835,
+          16.506954240028747
+        ],
+        "status": "pending"
+      }
+    ],
+    "assignments": [
+      {
+        "drone_id": "sitl-1",
+        "cell_count": 8,
+        "altitude_m": 20.0,
+        "launch_delay_s": 0,
+        "route": [
+          {
+            "coordinate": [
+              80.64714053865946,
+              16.50623474667625
+            ],
+            "cell_id": "cell-001"
+          },
+          {
+            "coordinate": [
+              80.64714053865946,
+              16.506504240028747
+            ],
+            "cell_id": "cell-002"
+          },
+          {
+            "coordinate": [
+              80.64714053865946,
+              16.506773733381245
+            ],
+            "cell_id": "cell-003"
+          },
+          {
+            "coordinate": [
+              80.64714053865946,
+              16.506954240028747
+            ],
+            "cell_id": "cell-004"
+          },
+          {
+            "coordinate": [
+              80.64742161597835,
+              16.506954240028747
+            ],
+            "cell_id": "cell-008"
+          },
+          {
+            "coordinate": [
+              80.64742161597835,
+              16.506773733381245
+            ],
+            "cell_id": "cell-007"
+          },
+          {
+            "coordinate": [
+              80.64742161597835,
+              16.506504240028747
+            ],
+            "cell_id": "cell-006"
+          },
+          {
+            "coordinate": [
+              80.64742161597835,
+              16.50623474667625
+            ],
+            "cell_id": "cell-005"
+          }
+        ],
+        "distance_m": 190.2,
+        "estimated_minutes": 0.9
+      },
+      {
+        "drone_id": "sitl-2",
+        "cell_count": 4,
+        "altitude_m": 25.0,
+        "launch_delay_s": 5,
+        "route": [
+          {
+            "coordinate": [
+              80.64770269329725,
+              16.50623474667625
+            ],
+            "cell_id": "cell-009"
+          },
+          {
+            "coordinate": [
+              80.64770269329725,
+              16.506504240028747
+            ],
+            "cell_id": "cell-010"
+          },
+          {
+            "coordinate": [
+              80.64770269329725,
+              16.506773733381245
+            ],
+            "cell_id": "cell-011"
+          },
+          {
+            "coordinate": [
+              80.64770269329725,
+              16.506954240028747
+            ],
+            "cell_id": "cell-012"
+          }
+        ],
+        "distance_m": 80.1,
+        "estimated_minutes": 0.4
+      },
+      {
+        "drone_id": "sitl-3",
+        "cell_count": 4,
+        "altitude_m": 30.0,
+        "launch_delay_s": 10,
+        "route": [
+          {
+            "coordinate": [
+              80.64792161597835,
+              16.506954240028747
+            ],
+            "cell_id": "cell-016"
+          },
+          {
+            "coordinate": [
+              80.64792161597835,
+              16.506773733381245
+            ],
+            "cell_id": "cell-015"
+          },
+          {
+            "coordinate": [
+              80.64792161597835,
+              16.506504240028747
+            ],
+            "cell_id": "cell-014"
+          },
+          {
+            "coordinate": [
+              80.64792161597835,
+              16.50623474667625
+            ],
+            "cell_id": "cell-013"
+          }
+        ],
+        "distance_m": 80.1,
+        "estimated_minutes": 0.4
+      }
+    ],
+    "coverage_pct": 0,
+    "status": "active",
+    "simulation_only": true,
+    "planning_note": "Cell visitation represents simulated coverage. Sensor footprint, transit paths and installed flight limits require field validation.",
+    "id": "sitl-validation",
+    "environment": "sitl",
+    "created_at": 1792829096.679724
+  }
+}

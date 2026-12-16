@@ -1,0 +1,96 @@
+{
+  "passed": false,
+  "environment": "Two child-owned ArduCopter 4.7.2 SITLs; no physical endpoints",
+  "events": [
+    "Indoor bench entry, native ARM test, confirmed DISARM and exit passed for both SITLs with unchanged FC parameters"
+  ],
+  "base_height_ft": 5.0,
+  "layer_gap_ft": 5.0,
+  "error": "{'error': 'sitl-flight-0 / sitl-flight-1: close height layers need at least 32.8 ft between search/transit/RTL corridor envelopes; move the launch sites, resize the box or increase layer spacing'}",
+  "separation_alerts": [],
+  "audit": [
+    {
+      "id": "evt-d395a6a99da9",
+      "timestamp": "2026-11-10T09:05:37.795422+00:00",
+      "kind": "fleet",
+      "message": "Aircraft registered: sitl-flight-0",
+      "level": "info",
+      "environment": "monitor",
+      "drone_id": "sitl-flight-0"
+    },
+    {
+      "id": "evt-71be161068df",
+      "timestamp": "2026-11-10T09:05:39.786142+00:00",
+      "kind": "fleet",
+      "message": "Aircraft registered: sitl-flight-1",
+      "level": "info",
+      "environment": "monitor",
+      "drone_id": "sitl-flight-1"
+    },
+    {
+      "id": "evt-4fd6c4239c93",
+      "timestamp": "2026-11-10T09:05:55.441789+00:00",
+      "kind": "hardware",
+      "message": "INDOOR-MODE results: {'sitl-flight-0': {'ok': True, 'indoor_bench': True, 'mode': 'STABILIZE', 'parameters_changed': False}, 'sitl-flight-1': {'ok': True, 'indoor_bench': True, 'mode': 'STABILIZE', 'parameters_changed': False}}",
+      "level": "info",
+      "environment": "monitor"
+    },
+    {
+      "id": "evt-62fc0e452a72",
+      "timestamp": "2026-11-10T09:06:00.812334+00:00",
+      "kind": "hardware",
+      "message": "BENCH-ARM-TEST results: {'sitl-flight-0': {'ok': True, 'bench_test': True, 'disarm_requested_after_s': 10, 'armed': False}, 'sitl-flight-1': {'ok': True, 'bench_test': True, 'disarm_requested_after_s': 10, 'armed': False}}",
+      "level": "info",
+      "environment": "monitor"
+    },
+    {
+      "id": "evt-1021ae932d5b",
+      "timestamp": "2026-11-10T09:06:01.120350+00:00",
+      "kind": "hardware",
+      "message": "OUTDOOR-MODE results: {'sitl-flight-0': {'ok': True, 'indoor_bench': False, 'mode': 'STABILIZE', 'parameters_changed': False}, 'sitl-flight-1': {'ok': True, 'indoor_bench': False, 'mode': 'STABILIZE', 'parameters_changed': False}}",
+      "level": "info",
+      "environment": "monitor"
+    },
+    {
+      "id": "evt-62ee0d04413d",
+      "timestamp": "2026-11-10T09:06:02.206100+00:00",
+      "kind": "planning",
+      "message": "Plan saved: Signed two-aircraft dispatch test \u00b7 36 cells across 2 aircraft",
+      "level": "info",
+      "environment": "monitor"
+    }
+  ],
+  "agent_states": {
+    "sitl-flight-0": {
+      "phase": "connected",
+      "mode": "STABILIZE",
+      "armed": false,
+      "navigation": {
+        "valid": true,
+        "lat": 16.5064,
+        "lon": 80.6473001,
+        "altitude_msl_m": 30.08,
+        "vn_mps": 0.0,
+        "ve_mps": 0.0,
+        "vu_mps": 0.0
+      },
+      "blockers": []
+    },
+    "sitl-flight-1": {
+      "phase": "connected",
+      "mode": "STABILIZE",
+      "armed": false,
+      "navigation": {
+        "valid": true,
+        "lat": 16.5073,
+        "lon": 80.6473,
+        "altitude_msl_m": 30.08,
+        "vn_mps": 0.0,
+        "ve_mps": 0.0,
+        "vu_mps": 0.0
+      },
+      "blockers": []
+    }
+  },
+  "work_directory": "/app/.runtime/dispatch-0ylmzuhx"
+}

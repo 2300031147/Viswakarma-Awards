@@ -1,0 +1,24 @@
+const {chromium}=require('/opt/browser/node_modules/playwright-core');
+(async()=>{
+ const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
+ const page=await browser.newPage({viewport:{width:1440,height:1050}}),errors=[],requests=[];page.on('pageerror',e=>errors.push(String(e)));page.on('request',r=>{if(r.method()==='POST')requests.push(r.postDataJSON())});
+ await page.goto('http://127.0.0.1:5056/#control');await page.getByRole('button',{name:'Indoor ON',exact:true}).click();
+ if(await page.getByLabel('Bench RC type').inputValue()!=='gps-rc-bench')throw Error('Scoped profile is not default');
+ if(!await page.getByRole('button',{name:'Confirm Indoor ON',exact:true}).isDisabled())throw Error('Missing prop confirmation permitted');
+ await page.getByLabel('Override compass for props-off bench').check();
+ await page.getByLabel('All propellers removed; aircraft on ground; operator beside hardware').check();
+ await page.getByRole('button',{name:'Confirm Indoor ON',exact:true}).click();
+ await page.getByText('Indoor Mode: ON',{exact:true}).waitFor();
+ await page.getByText(/COMPASS OVERRIDE ACTIVE/).waitFor();
+ await page.getByRole('button',{name:'BENCH ARM',exact:true}).click();
+ await page.getByText(/BENCH ARMED — use DISARM/).waitFor();
+ if(await page.getByRole('button',{name:'ARM TEST · 10s',exact:true}).count())throw Error('Old fixed timer button remains');
+ if(!await page.getByRole('button',{name:'GO',exact:true}).isDisabled())throw Error('Indoor takeoff is not blocked');
+ await page.getByRole('button',{name:'DISA',exact:true}).click();
+ await page.getByRole('button',{name:'BENCH ARM',exact:true}).waitFor({state:'visible'});
+ await page.getByRole('button',{name:'Indoor OFF',exact:true}).click();await page.getByText('Indoor Mode: OFF',{exact:true}).waitFor();
+ if(!requests.some(d=>d.enabled===true&&d.compass_override===true))throw Error('Compass override missing from payload');
+ if(!requests.some(d=>d.action==='bench-arm'&&d.props_removed===true))throw Error('Wrong arm action');
+ if(errors.length)throw Error(errors.join('\n'));
+ console.log(JSON.stringify({passed:true,fixture_only:true,physical_commands:0,checks:['Explicit props-off confirmation','Explicit optional compass override and acknowledgement','BENCH ARM without fixed timer','Manual DISARM','Takeoff blocked','Indoor OFF'],page_errors:errors},null,2));await browser.close();
+})().catch(e=>{console.error(e.stack);process.exit(1)});

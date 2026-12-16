@@ -1,0 +1,13 @@
+{
+  "pi": "100.71.112.4",
+  "files_verified": 19,
+  "autostart_enabled": true,
+  "service_active": true,
+  "automatic_fc_detection": true,
+  "fixed_drone_id": false,
+  "old_camera_and_rf_services_disabled": true,
+  "freellmapi_and_devpulse_disabled": true,
+  "ssh_and_tailscale_active": true,
+  "gcs_connected_count": 0,
+  "physical_commands_sent": false
+}

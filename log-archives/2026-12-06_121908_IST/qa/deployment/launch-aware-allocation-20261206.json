@@ -1,0 +1,20 @@
+{
+  "full_tests": 263,
+  "physical_commands": 0,
+  "actual_area_replay": {
+    "cells_retained": 30,
+    "assignment_cell_counts": {
+      "scout-1": 10,
+      "drone-3": 5,
+      "drone-4": 15
+    },
+    "strategy": "launch-proximity",
+    "five_foot_corridor_check": "passed"
+  },
+  "limitations": [
+    "Fallback considers nearest-launch whole strips on two axes; not a proof of globally feasible allocation",
+    "Native FC upload checks remain active",
+    "Existing FC RTL heights are 15 m and do not match the selected low mission layers"
+  ],
+  "deployment": "GCS rebuilt; companion code unchanged"
+}

@@ -1,0 +1,17 @@
+{
+  "updated_on": "2026-12-06",
+  "ssh": "100.82.219.25:2222",
+  "source_files_verified": 15,
+  "agent_build": "57f0ec638989",
+  "syntax": "passed",
+  "pip_check": "No broken requirements found",
+  "worker_pid": 12153,
+  "supervisor_pid": 30837,
+  "boot_hook_present": true,
+  "private_config_preserved": true,
+  "usb_fc_detected": false,
+  "status": "Updated USB worker running, waiting for FC",
+  "arming_or_launch_commands_sent": false,
+  "fc_parameters_changed": false,
+  "remote_code_backup": "/opt/apexsentinel/.runtime/updates/code-before-guided-arm-20261206.tar.gz"
+}

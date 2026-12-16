@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "environment": "Two child-owned ArduCopter 4.7.2 SITLs; no physical endpoints",
+  "events": [
+    "Both no-GPS/no-RC SITLs remained natively armed beyond 10 seconds; no app timer; native fixture DISARM_DELAY unchanged",
+    "Normal DISARM acknowledged and exact original GPS/RC parameters restored on Indoor OFF; battery/safety-switch checks retained"
+  ],
+  "base_height_ft": 32.808398950131235,
+  "layer_gap_ft": 32.808398950131235,
+  "work_directory": "/app/.runtime/dispatch-424vnprm"
+}

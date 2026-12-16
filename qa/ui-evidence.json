@@ -1,0 +1,68 @@
+{
+  "contract": "../docs/PRODUCT_CONTRACT.md \u2014 dense operational console; explicit simulation/monitor states; usable polygon planning and candidate-to-task workflow; offline geometry; desktop and mobile layouts.",
+  "targetViewports": [
+    "1440x900",
+    "390x844"
+  ],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Native labelled buttons, inputs and dialog names observed; Playwright verified modal focus stays inside the dialog and Escape closes it. Visible focus styling and reduced-motion rules present. Mobile action buttons have 44 px minimum height. Targeted checks only, not a full accessibility audit."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "Rendered and inspected 1440\u00d7900 and 390\u00d7844. Mobile stacks map/fleet/findings and keeps navigation available. Browser checks found no horizontal document overflow. Map resizing and hidden-dialog fitting defects were fixed and rechecked."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "pass",
+      "evidence": "state-test.cjs held the initial API response and captured Connecting to mission control in loading.png."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "Search with no match showed No matching findings; a real empty monitor service showed Awaiting aircraft."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "A 503 network fixture produced a named failure and Reconnect control, captured in connection-error.png."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "The primary telemetry path was interrupted in the running scenario; after expiry the aircraft remained online with RF-only health, captured in rf-fallback.png."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "UI-created mission saved/reopened/launched after checklist; review\u2192task\u2192en-route\u2192resolved and CSV download passed. Replay loaded actual SITL tracks."
+    },
+    "permission": {
+      "status": "pass",
+      "evidence": "Actual monitor-mode service renders telemetry-only state and disabled flight controls; backend tests reject hardware actuation and unauthorized ingest. The local prototype does not implement user accounts."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "1440x900",
+      "artifact": "desktop.png",
+      "observation": "Production console with three aircraft, mission geometry, review queue and incident activity; inspected locally."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "mobile.png",
+      "observation": "Single-column operating view with fitted geometry and no horizontal overflow; inspected locally."
+    },
+    {
+      "viewport": "1440x900",
+      "artifact": "planner.png",
+      "observation": "Saved plan includes a visible clipped grid, three assignments and the virtual preflight checklist; hidden-dialog map sizing repaired."
+    },
+    {
+      "viewport": "1440x900",
+      "artifact": "flight-replay.png",
+      "observation": "Recorded simulator paths, scrubber and relative-altitude traces; samples before GPS fix are omitted from map tracks."
+    },
+    {
+      "viewport": "1440x900",
+      "artifact": "monitor-permissions.png",
+      "observation": "Empty actual monitor service and disabled controls; no seeded physical vehicles."
+    }
+  ]
+}

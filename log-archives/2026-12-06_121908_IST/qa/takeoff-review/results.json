@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "tests": 238,
+  "browser": {
+    "passed": true,
+    "fixture_only": true,
+    "physical_commands": 0,
+    "checks": [
+      "Review above Upload Mission",
+      "Review creates three-drone allocation",
+      "Checklist visible",
+      "Saved review reopens",
+      "All three simulated aircraft auto-arm in GUIDED"
+    ],
+    "page_errors": []
+  },
+  "gcs": "rebuilt and running",
+  "companion_build": "2b8463ae6d84",
+  "deployment": {
+    "pi": "pending: offline",
+    "jetson": "pending: offline",
+    "phone": "pending: SSH closes during authentication"
+  },
+  "fleet_takeoff": "All selected FCs confirm GUIDED and armed before concurrent climb release; preparation failures trigger native ground-only cleanup without climb",
+  "mission_start": "Ground launch, AUTO route, final native RTL; reviewed stagger retained",
+  "rc": "FC-configured spring-centred profile checked for fresh calibrated neutral; GUIDED before ARM; no parameter writes",
+  "group_readiness_tests": [
+    "All preparation ACKs precede climb dispatch",
+    "Preparation failure sends no climb commands",
+    "Prepared release does not repeat arming or mode changes",
+    "Auto-disarmed aircraft cannot be rearmed at release",
+    "Old companion capability rejected"
+  ],
+  "physical_group_timing": "not validated; companion deployment pending"
+}

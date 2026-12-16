@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-08",
+  "tests_passed": 95,
+  "concurrent_registrations_tested": 100,
+  "checks": [
+    "Monotonic unique GCS-assigned join-order IDs",
+    "Reconnect preserves ID",
+    "GCS restart preserves ID/counter",
+    "Key-only placeholders do not create fleet cards",
+    "Shared flight/RGB/thermal enrollment produces one identity",
+    "Different cloned host produces a distinct device identity",
+    "TLS enrollment with pinned CA and enrollment credential",
+    "Existing identity cannot be claimed with another command key",
+    "Dynamically enrolled key accepted by the command controller"
+  ],
+  "gcs_enrollment_listener": "HTTPS on the GCS Tailscale address, port 5052",
+  "physical_pi_update": "Generic bundle staged; devices offline",
+  "fake_devices_added_to_live_gcs": false
+}

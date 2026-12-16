@@ -1,0 +1,1 @@
+{"installed": true, "backup": "/home/scout/apex-setup/pre-fleet-update-20261110T094444Z.tar.gz", "legacy_key_preserved": true, "fixed_drone_id_removed": true, "boot_services": ["apex-telemetry", "apex-camera@rgb", "apex-camera@thermal"]}

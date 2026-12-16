@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "checks": [
+    "12 aircraft populate the target selector, searchable status list and bounded GPS HUD; direct preview reaches only aircraft 12.",
+    "Mission review selects 12 available aircraft dynamically.",
+    "All 12 recovery cards render in the same monochrome shell and mobile has no horizontal overflow."
+  ],
+  "errors": []
+}

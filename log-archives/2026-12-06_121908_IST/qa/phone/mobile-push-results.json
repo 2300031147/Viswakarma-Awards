@@ -1,0 +1,19 @@
+{
+  "files_verified": 16,
+  "changed_files": [
+    "edge/rf_bridge.py",
+    "edge/requirements.txt"
+  ],
+  "boot_hook_enabled": true,
+  "phone": {
+    "name": "Drone 1",
+    "online": true,
+    "fc_connected": true,
+    "armed": false,
+    "indoor_bench": false,
+    "agent_build": "691264cfc82c",
+    "agent_update_status": "current"
+  },
+  "configs_and_identity_preserved": true,
+  "physical_commands_sent": false
+}

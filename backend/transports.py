@@ -23,13 +23,16 @@ class MQTTBridge:
     def disconnected(self,client,userdata,flags,reason,properties):self.control.connection['mqtt']='disconnected'
     def message(self,client,userdata,msg):
         try:
+            if msg.retain:raise ValueError('Retained telemetry and camera packets are not accepted')
             if len(msg.payload)>1_500_000:raise ValueError('Oversized MQTT packet')
             data=json.loads(msg.payload);parts=msg.topic.split('/')
             if not isinstance(data,dict):raise ValueError('MQTT payload must be an object')
             data['drone_id']=parts[2]
             data['type']={'detections':'detection','video':'frame'}.get(parts[3],'telemetry')
             source='radio' if parts[0]=='apex' else 'mqtt'
-            self.ingest(data,source)
+            result=self.ingest(data,source)
+            if data['type']=='detection' and (result.get('accepted') or result.get('reason')=='duplicate'):
+                client.publish(f"skylink/drone/{data['drone_id']}/receipts",json.dumps({'event_id':data.get('id',data.get('event_id')),'persisted':True}),qos=1,retain=False)
         except (ValueError,KeyError,IndexError,TypeError) as error:
             self.control.connection['last_error']=str(error)[:180]
             logging.warning('MQTT input rejected: %s',error)

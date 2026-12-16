@@ -1,0 +1,134 @@
+ Image apexsentinel-gcs:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.05kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.10kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.1s
+
+#4 [internal] load metadata for docker.io/library/python:3.12-slim
+#4 DONE 0.1s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 264B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 DONE 0.0s
+
+#7 [ui 1/6] FROM docker.io/library/node:24-alpine@sha256:44fce696f38ba8c987c4db89954051000bbd05ffd8d8659ba15ed4a8602e937f
+#7 resolve docker.io/library/node:24-alpine@sha256:44fce696f38ba8c987c4db89954051000bbd05ffd8d8659ba15ed4a8602e937f 0.1s done
+#7 DONE 0.1s
+
+#8 [runtime  1/14] FROM docker.io/library/python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+#8 resolve docker.io/library/python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+#8 resolve docker.io/library/python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b 0.1s done
+#8 DONE 0.1s
+
+#6 [internal] load build context
+#6 transferring context: 101.09kB 0.0s done
+#6 DONE 0.0s
+
+#9 [runtime  2/14] WORKDIR /app
+#9 CACHED
+
+#10 [runtime  3/14] RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates     && rm -rf /var/lib/apt/lists/*     && groupadd --gid 10001 apex && useradd --uid 10001 --gid apex --create-home apex
+#10 CACHED
+
+#11 [runtime  4/14] COPY backend/requirements.txt /app/backend/requirements.txt
+#11 CACHED
+
+#12 [runtime  5/14] RUN pip install --no-cache-dir -r /app/backend/requirements.txt
+#12 CACHED
+
+#13 [ui 2/6] WORKDIR /build/frontend
+#13 CACHED
+
+#14 [ui 3/6] COPY frontend/package*.json ./
+#14 CACHED
+
+#15 [ui 4/6] RUN npm ci
+#15 CACHED
+
+#16 [runtime  6/14] COPY backend/ /app/backend/
+#16 DONE 0.1s
+
+#17 [ui 5/6] COPY frontend/ ./
+#17 DONE 0.1s
+
+#18 [ui 6/6] RUN npm run build
+#18 ...
+
+#19 [runtime  7/14] COPY shared/ /app/shared/
+#19 DONE 0.2s
+
+#20 [runtime  8/14] COPY edge/ /app/edge/
+#20 DONE 0.1s
+
+#18 [ui 6/6] RUN npm run build
+#18 ...
+
+#21 [runtime  9/14] COPY scripts/ /app/scripts/
+#21 DONE 0.1s
+
+#22 [runtime 10/14] COPY deploy/ /app/deploy/
+#22 DONE 0.1s
+
+#18 [ui 6/6] RUN npm run build
+#18 0.502 
+#18 0.502 > apexsentinel-gcs@2.3.0-prototype build
+#18 0.502 > vite build
+#18 0.502 
+#18 ...
+
+#23 [runtime 11/14] COPY docker/ /app/docker/
+#23 DONE 0.1s
+
+#18 [ui 6/6] RUN npm run build
+#18 0.678 vite v7.3.7 building client environment for production...
+#18 0.727 transforming...
+#18 ...
+
+#24 [runtime 12/14] COPY qa/ /app/qa/
+#24 DONE 0.1s
+
+#18 [ui 6/6] RUN npm run build
+#18 2.019 ✓ 1656 modules transformed.
+#18 2.136 rendering chunks...
+#18 2.141 computing gzip size...
+#18 2.152 dist/index.html                   0.53 kB │ gzip:   0.34 kB
+#18 2.152 dist/assets/index-B8W4rNRD.css   64.76 kB │ gzip:  16.78 kB
+#18 2.152 dist/assets/index-Do03whwz.js   441.12 kB │ gzip: 134.81 kB
+#18 2.152 ✓ built in 1.45s
+#18 2.183 npm notice
+#18 2.183 npm notice New major version of npm available! 11.19.1 -> 12.2.3
+#18 2.183 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#18 2.183 npm notice To update run: npm install -g npm@12.2.3
+#18 2.183 npm notice
+#18 DONE 2.2s
+
+#25 [runtime 13/14] COPY --from=ui /build/frontend/dist /app/frontend/dist
+#25 DONE 0.1s
+
+#26 [runtime 14/14] RUN mkdir -p /app/.runtime && chown apex:apex /app/.runtime
+#26 DONE 0.3s
+
+#27 exporting to image
+#27 exporting layers
+#27 exporting layers 0.7s done
+#27 exporting manifest sha256:f27ae03bd55aea2fc3b660bc37db74f6e07b77e64beac6c5aee1ce67ec307f06 0.0s done
+#27 exporting config sha256:860527396dba0f1955a37c79fe72bca630065ed62a95df57379e55f3c1b58500 0.0s done
+#27 exporting attestation manifest sha256:fb9066c7d9a99c7ead31a677ecbcbc1f1ee5ac8d9adb3f65144a9ec29b8cf626 0.0s done
+#27 exporting manifest list sha256:690027eebab512b5c2c0a79fbee37f572fbe09c74a6b3d3b7515850f8ff70c4c 0.0s done
+#27 naming to docker.io/library/apexsentinel-gcs:local done
+#27 unpacking to docker.io/library/apexsentinel-gcs:local
+#27 unpacking to docker.io/library/apexsentinel-gcs:local 0.2s done
+#27 DONE 1.0s
+
+#28 resolving provenance for metadata file
+#28 DONE 0.0s
+ Image apexsentinel-gcs:local Built 

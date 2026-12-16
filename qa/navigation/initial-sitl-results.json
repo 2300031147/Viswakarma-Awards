@@ -1,0 +1,272 @@
+{
+  "passed": true,
+  "simulator": "Official ArduCopter 4.7.2, generic quad, 4\u00d7",
+  "binary_sha256": "caed35e4cb796ec06cac40b09566a18251771486b1cbac5e2bf16b7a5ed5045d",
+  "cases": [
+    {
+      "case": "short-restore",
+      "passed": true,
+      "normal_arming": true,
+      "landed_disarmed": true,
+      "search_waypoints_reached": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "all_search_waypoints_reached": true,
+      "gps_unavailable_samples": 40,
+      "imu_samples": 246,
+      "max_autopilot_error_during_outage_m": 1.035,
+      "max_dashboard_dr_error_m": 1.734,
+      "onboard_events": [
+        {
+          "time": 4.426,
+          "text": "EKF3 IMU0 initialised"
+        },
+        {
+          "time": 4.426,
+          "text": "EKF3 IMU1 initialised"
+        },
+        {
+          "time": 4.446,
+          "text": "AHRS: EKF3 active"
+        },
+        {
+          "time": 5.786,
+          "text": "EKF3 IMU0 tilt alignment complete"
+        },
+        {
+          "time": 5.786,
+          "text": "EKF3 IMU1 tilt alignment complete"
+        },
+        {
+          "time": 5.886,
+          "text": "EKF3 IMU0 MAG0 initial yaw alignment complete"
+        },
+        {
+          "time": 5.886,
+          "text": "EKF3 IMU1 MAG0 initial yaw alignment complete"
+        },
+        {
+          "time": 20.006,
+          "text": "EKF3 IMU0 origin set"
+        },
+        {
+          "time": 20.186,
+          "text": "EKF3 IMU1 origin set"
+        },
+        {
+          "time": 41.406,
+          "text": "EKF3 IMU0 is using GPS"
+        },
+        {
+          "time": 41.606,
+          "text": "EKF3 IMU1 is using GPS"
+        },
+        {
+          "time": 56.767,
+          "text": "EKF3 IMU0 MAG0 in-flight yaw alignment complete"
+        },
+        {
+          "time": 56.787,
+          "text": "EKF3 IMU1 MAG0 in-flight yaw alignment complete"
+        }
+      ],
+      "failsafes_enabled": true,
+      "failed_at_s": 66.607,
+      "restored_at_s": 71.507
+    },
+    {
+      "case": "late-finish",
+      "passed": true,
+      "normal_arming": true,
+      "landed_disarmed": true,
+      "search_waypoints_reached": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "all_search_waypoints_reached": true,
+      "gps_unavailable_samples": 448,
+      "imu_samples": 2505,
+      "max_autopilot_error_during_outage_m": 78.792,
+      "max_dashboard_dr_error_m": 94.489,
+      "onboard_events": [
+        {
+          "time": 4.429,
+          "text": "EKF3 IMU0 initialised"
+        },
+        {
+          "time": 4.429,
+          "text": "EKF3 IMU1 initialised"
+        },
+        {
+          "time": 4.429,
+          "text": "AHRS: EKF3 active"
+        },
+        {
+          "time": 5.789,
+          "text": "EKF3 IMU0 tilt alignment complete"
+        },
+        {
+          "time": 5.789,
+          "text": "EKF3 IMU1 tilt alignment complete"
+        },
+        {
+          "time": 5.889,
+          "text": "EKF3 IMU0 MAG0 initial yaw alignment complete"
+        },
+        {
+          "time": 5.889,
+          "text": "EKF3 IMU1 MAG0 initial yaw alignment complete"
+        },
+        {
+          "time": 20.009,
+          "text": "EKF3 IMU0 origin set"
+        },
+        {
+          "time": 20.189,
+          "text": "EKF3 IMU1 origin set"
+        },
+        {
+          "time": 41.409,
+          "text": "EKF3 IMU0 is using GPS"
+        },
+        {
+          "time": 41.609,
+          "text": "EKF3 IMU1 is using GPS"
+        },
+        {
+          "time": 56.799,
+          "text": "EKF3 IMU0 MAG0 in-flight yaw alignment complete"
+        },
+        {
+          "time": 56.899,
+          "text": "EKF3 IMU1 MAG0 in-flight yaw alignment complete"
+        },
+        {
+          "time": 92.229,
+          "text": "Dead Reckoning started"
+        },
+        {
+          "time": 104.539,
+          "text": "Dead Reckoning timeout"
+        },
+        {
+          "time": 105.46,
+          "text": "EKF variance"
+        },
+        {
+          "time": 105.46,
+          "text": "EKF Failsafe: changed to Land Mode"
+        }
+      ],
+      "failsafes_enabled": true,
+      "failed_at_s": 82.119,
+      "restored_at_s": null
+    },
+    {
+      "case": "long-wind",
+      "passed": true,
+      "normal_arming": true,
+      "landed_disarmed": true,
+      "search_waypoints_reached": [
+        1,
+        2
+      ],
+      "all_search_waypoints_reached": false,
+      "gps_unavailable_samples": 496,
+      "imu_samples": 2774,
+      "max_autopilot_error_during_outage_m": 39.311,
+      "max_dashboard_dr_error_m": 64.53,
+      "onboard_events": [
+        {
+          "time": 4.444,
+          "text": "EKF3 IMU0 initialised"
+        },
+        {
+          "time": 4.444,
+          "text": "EKF3 IMU1 initialised"
+        },
+        {
+          "time": 4.444,
+          "text": "AHRS: EKF3 active"
+        },
+        {
+          "time": 5.784,
+          "text": "EKF3 IMU0 tilt alignment complete"
+        },
+        {
+          "time": 5.784,
+          "text": "EKF3 IMU1 tilt alignment complete"
+        },
+        {
+          "time": 5.884,
+          "text": "EKF3 IMU0 MAG0 initial yaw alignment complete"
+        },
+        {
+          "time": 5.884,
+          "text": "EKF3 IMU1 MAG0 initial yaw alignment complete"
+        },
+        {
+          "time": 20.004,
+          "text": "EKF3 IMU0 origin set"
+        },
+        {
+          "time": 20.204,
+          "text": "EKF3 IMU1 origin set"
+        },
+        {
+          "time": 41.404,
+          "text": "EKF3 IMU0 is using GPS"
+        },
+        {
+          "time": 41.604,
+          "text": "EKF3 IMU1 is using GPS"
+        },
+        {
+          "time": 56.782,
+          "text": "EKF3 IMU0 MAG0 in-flight yaw alignment complete"
+        },
+        {
+          "time": 56.782,
+          "text": "EKF3 IMU1 MAG0 in-flight yaw alignment complete"
+        },
+        {
+          "time": 136.762,
+          "text": "Dead Reckoning started"
+        },
+        {
+          "time": 149.062,
+          "text": "Dead Reckoning timeout"
+        },
+        {
+          "time": 149.942,
+          "text": "EKF3 lane switch 1"
+        },
+        {
+          "time": 149.942,
+          "text": "EKF primary changed:1"
+        },
+        {
+          "time": 150.042,
+          "text": "EKF variance"
+        },
+        {
+          "time": 150.042,
+          "text": "EKF Failsafe: changed to Land Mode"
+        },
+        {
+          "time": 181.324,
+          "text": "EKF primary changed:0"
+        }
+      ],
+      "failsafes_enabled": true,
+      "failed_at_s": 126.542,
+      "restored_at_s": null
+    }
+  ],
+  "scope": "GPS receiver disabled inside owned SITL after GPS-valid arming/takeoff. Native EKF/DR failsafes remain enabled. IMU/attitude integration evaluated offline against separate simulator truth; no artificial GPS injection. Throttle is a normalized command, not measured thrust. Generic dynamics do not validate the custom frame or real GPS-denied flight."
+}

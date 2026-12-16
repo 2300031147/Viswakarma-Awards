@@ -1,0 +1,15 @@
+{
+  "full_tests": 282,
+  "physical_commands": 0,
+  "stages": [
+    "prepare-takeoff",
+    "takeoff",
+    "start-search"
+  ],
+  "first_AUTO_NAV_index": 3,
+  "grid_pattern": "parallel-grid-sweep",
+  "guaranteed_simultaneous_liftoff": false,
+  "physical_validation": false,
+  "companion_deployment": "pending: Pi and Jetson offline; phone not deployed",
+  "GCS_deployment": "rebuilt"
+}

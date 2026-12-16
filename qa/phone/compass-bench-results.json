@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-01",
+  "unit_tests_passed": 182,
+  "simulation_passed": true,
+  "browser": {
+    "passed": true,
+    "fixture_only": true,
+    "physical_commands": 0,
+    "checks": [
+      "Explicit props-off confirmation",
+      "Explicit optional compass override and acknowledgement",
+      "BENCH ARM without fixed timer",
+      "Manual DISARM",
+      "Takeoff blocked",
+      "Indoor OFF"
+    ],
+    "page_errors": []
+  },
+  "gcs_updated": true,
+  "phone_updated": true,
+  "pi_updated": true,
+  "phone": {
+    "name": "Drone 1",
+    "online": true,
+    "fc_connected": true,
+    "armed": false,
+    "indoor_bench": false,
+    "bench_compass_override": false,
+    "bench_restore_pending": false,
+    "agent_update_status": "current",
+    "agent_build": "cb0707c55cd0"
+  },
+  "original_profile_restored": true,
+  "physical_compass_override_activated": false,
+  "physical_arming_requested": false
+}

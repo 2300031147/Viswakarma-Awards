@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-07",
+  "tests_passed": 75,
+  "focused_tests_passed": 23,
+  "passive_virtual_serial_heartbeat_test": "passed; verified no outgoing probe bytes",
+  "physical_fc_present": false,
+  "capabilities": [
+    "USB enumeration",
+    "autopilot heartbeat verification",
+    "stale preferred path fallback",
+    "duplicate alias removal",
+    "radio adapter exclusion",
+    "multiple FC ambiguity rejection",
+    "5-second retry",
+    "15-second heartbeat loss watchdog"
+  ],
+  "deployed_sha256": {
+    "edge/usb_fc.py": "daf01354c25e12da3f18f56d4cd46f09919d283a3550bdf741832cfea78163e6",
+    "edge/telemetry_agent.py": "3575ed943fa4b4b48fdd7c9e244dd73c3dd1cbcbdb81c20afccf24af2702da13",
+    "deploy/scout-2/boot-telemetry.sh": "65826ca66ec144e4e1946a97e6ff1f232f6d7d9e4715148c837a1f1f3d79d8a4"
+  },
+  "boot_verification": {
+    "scout-1": {
+      "boot_before": "d7d0d703-a128-4b6e-aad1-c1d395f2d767",
+      "boot_after": "6bf400ee-137e-4d27-a4dd-21fe2444b8b4",
+      "autostart": true
+    },
+    "scout-2": {
+      "boot_before": "b8d3dfe7-7d56-4aa5-bf33-b601b2789398",
+      "boot_after": "22f55b56-3217-43bf-a057-f3fb462a44a4",
+      "autostart": true
+    }
+  },
+  "both_deployed_services_active": true
+}

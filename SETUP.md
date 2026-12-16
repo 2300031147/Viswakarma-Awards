@@ -1,95 +1,90 @@
-# 🚁 ApexSentinel (Auto-Scalable Multi-Agent Drone System)
+# Running and integrating ApexSentinel
 
-**Team:** Ravuri Rithesh  
-**Objective:** Autonomous Aerial Survey & Multi-Drone Swarm Operation
+## Docker-only GCS
 
----
+Docker Engine and the Compose plugin are the only laptop prerequisites. Python packages are installed in the image; npm packages exist only in the frontend build stage. Nothing installs dependencies into this source folder.
 
-## 🌟 Swarm Architecture & Capabilities
-
-Every edge node runs the **exact same Python script** (`scout_tailscale.py`). The GCS Backend dynamically auto-discovers and registers new drones as soon as they come online, with no manual IP or drone configuration required.
-
-### Key Swarm Features:
-1. **Auto-Scalable Edge Nodes**: Every Raspberry Pi runs identical code. Drone IDs are resolved dynamically via `--id`, environment variable `DRONE_ID`, hostname, or MAVLink System ID.
-2. **Swarm Auto-Discovery**: Backend subscribes to `skylink/drone/+/telemetry` and registers fleet units with automatic health watchdogs and color coding.
-3. **Swarm Grid Partitioning**: Draw an area survey polygon on the map, generate the zigzag grid, and click **"Distribute to Swarm"** $\rightarrow$ automatically slices the mission across all active drones and uploads concurrently.
-4. **Mass Broadcast & Direct Targeting**: Send commands to **ALL SWARM** (Mass ARM, Mass Takeoff, Mass Land, Mass RTL) or switch directly to a single drone for granular control (RC Override, Servo drops, Mode selection).
-
-```
-   [ Laptop GCS (Docker) ]
-   - Mosquitto Broker (:1883)
-   - Flask + Socket.IO Backend (:5000)
-   - React Multi-Drone Dashboard (:3000)
-             |
-             +==== Tailscale VPN Mesh Network ====
-             |                                  |
-     [ Raspberry Pi 1 ]                 [ Raspberry Pi N ]
-   scout_tailscale.py --id drone-1     scout_tailscale.py --id drone-N
-```
-
----
-
-## 🚀 Quick Setup Guide
-
-### Phase 1: Laptop (Mission Control)
-
-1. **Tailscale IP Check:**
-   * Verify your Laptop's Tailscale IP: `tailscale ip -4` (e.g. `100.99.48.29`).
-   * Pass it as an argument or environment variable if different.
-
-2. **Start Docker GCS Stack:**
-   ```bash
-   docker-compose up --build
-   ```
-
-3. **Access Swarm Dashboard:**
-   * Open Chrome: `http://localhost:3000`
-
----
-
-### Phase 2: Deploying Drone Nodes (Raspberry Pis)
-
-Run the script on any number of Raspberry Pis:
-
-#### Drone 1:
 ```bash
-python3 pi_scripts/scout_tailscale.py --id drone-1 --name "Alpha" --broker 100.99.48.29
+cd '/home/ravuririthesh/Pictures/3D models/Software'
+./run.sh -d
+# Equivalent: docker compose up -d --build
+docker compose ps
+docker compose logs -f gcs
 ```
 
-#### Drone 2:
+Open http://127.0.0.1:5050. Stop with `docker compose down`. This preserves data. Source changes require a rebuild with `docker compose up -d --build`. No host virtual environment, `node_modules` or `frontend/dist` is needed. The final GCS image contains only the built UI and application/runtime dependencies; Node and npm are confined to the build stage. Unit/integration test dependencies use a separate image.
+
+The current `.env` retains monitor mode, the existing `hardware-test-20261107.db` database and laptop Tailscale IP. A new installation can copy `.env.example` to `.env`. Docker Compose loads it automatically. Configure `GCS_TAILSCALE_IP` with the actual local Tailscale IPv4 to accept existing Pi connections. Tailscale runs on the host; it is not installed again in the image. The web UI binds to loopback; MQTT port 1883 and enrollment HTTPS port 5052 bind to the configured address. If that address is unavailable, Docker will refuse that port binding.
+
+In monitor mode, new aircraft join dynamically in authenticated enrollment order. There is no fixed two- or three-aircraft limit. Starting the containers does not arm or launch aircraft. Physical mission preparation and launch remain explicit operator actions; see [REAL_FLIGHT_TESTING.md](docs/REAL_FLIGHT_TESTING.md) for current readiness requirements and limits.
+
+## Persistence and private material
+
+- `apexsentinel-data`: all previous runtime data, mission databases, fleet identity/key map, enrollment CA/key/token, companion update bundles, recordings and simulator/model caches. Mounted at `/app/.runtime` inside the GCS.
+- `apexsentinel-mqtt-data`: broker persistence.
+- `apexsentinel-test-data`: independent test scratch data. Tests do not mount the operational data volume.
+
+The initialization container creates missing credentials once, preserves existing ones and sets permissions for the non-root GCS. Existing aircraft keep their signing keys and pinned enrollment CA. The GCS uses a read-only root filesystem and a temporary `/tmp`.
+
+Stop the stack before making a consistent complete backup. Store the archive privately outside the source folder:
+
 ```bash
-python3 pi_scripts/scout_tailscale.py --id drone-2 --name "Bravo" --broker 100.99.48.29
+docker compose down
+docker run --rm --network none --mount type=volume,source=apexsentinel-data,target=/data,readonly alpine:3.22 tar -C /data -czf - . > /tmp/apexsentinel-runtime-backup.tar.gz
+chmod 600 /tmp/apexsentinel-runtime-backup.tar.gz
 ```
 
-#### Drone N (Automatic Hostname Fallback):
-If you set the Raspberry Pi hostname to `scout-03` or similar, you can simply run:
+`docker compose down` and image rebuilds preserve named volumes. Do not use `down -v` or delete the runtime volume unless intentionally erasing the fleet's private data. Share source or images separately from runtime backups. The `.dockerignore` excludes local runtime data, `.env`, dependencies, legacy code and generated host builds from the image context.
+
+To export the current generic companion bundle after initialization, without a host runtime folder:
+
 ```bash
-python3 pi_scripts/scout_tailscale.py --broker 100.99.48.29
+(umask 077; docker compose run --rm --no-deps --entrypoint cat gcs /app/.runtime/fleet-enrollment/edge-fleet-update.tar.gz > /tmp/edge-fleet-update.tar.gz)
 ```
 
----
+That bundle contains private enrollment material; deploy it only to authorized companions. See [FLEET_REGISTRATION.md](docs/FLEET_REGISTRATION.md) for device identity and enrollment behavior.
 
-## 🎮 Swarm Mission Runbook
+## Virtual demonstrations
 
-1. **View Active Fleet:** Open `http://localhost:3000`. You will see all connected drones in the Fleet Status matrix with live battery, GPS sats, altitude, and mode.
-2. **Draw Survey Area:** Switch to **"Area Grid"** mode and click 3+ vertices on the map to define the survey polygon.
-3. **Generate Grid:** Click **"Generate Swarm Grid"** to calculate the zig-zag coverage pattern.
-4. **Auto-Partition & Upload:** Click **"🚀 Distribute & Upload to Swarm"**. The backend slices the waypoints evenly across active drones and uploads directly to their autopilots.
-5. **Mass Takeoff & Mission Execution:**
-   * Select **"ALL SWARM"** scope.
-   * Click **ARM** $\rightarrow$ Click **🛫 TAKEOFF** or **▶️ Trigger Mission Start**.
-   * All drones execute their designated mission routes concurrently.
-6. **Return / Emergency:** Click **RTL** (Return to Launch) or **LAND** to recall all swarm units simultaneously.
+Use a separate database and disable physical flight/enrollment channels. Update `.env`:
 
----
+```dotenv
+APEX_MODE=simulation
+APEX_DATABASE=simulation.db
+APEX_FLIGHT_CONTROL=0
+APEX_FLEET_ENROLLMENT=0
+APEX_SIM_DRONES=3
+```
 
-## 🔧 Troubleshooting
+Then run `docker compose up -d --build`. For a 12-aircraft scenario, set `APEX_SIM_DRONES=12` and a fresh `APEX_DATABASE=demo-12.db`. The fleet count applies only when seeding an empty simulation database. Existing incidents remain unchanged. The original black-and-white console and satellite map are served by the same container. Satellite tiles need internet access; local mission geometry does not.
 
-### ❌ Error: "No heartbeat yet..." (On Pi)
-* Unplug & replug flight controller USB cable (`ls /dev/ttyACM*`).
-* Restart MAVLink router: `sudo systemctl restart mavlink-router`.
+## Container-only verification
 
-### ❌ Error: Red Dot / Drone Not Appearing on GCS
-* Verify network reachability: `ping 100.99.48.29` (Laptop Tailscale IP).
-* Ensure port `1883` and `5000` are open on the laptop.
-* Run `python3 debug_mqtt.py` on the laptop to inspect live MQTT packets on `skylink/#`.
+```bash
+./scripts/test.sh
+# A selected test can be run instead of the default command:
+./scripts/test.sh python -m pytest tests/test_fleet_registration.py -q -p no:cacheprovider
+```
+
+Building the test image also builds the production frontend. The suite covers mission planning, failover/reallocation, GPS outage behavior, signed commands, concurrent fleet registration and real TLS enrollment. Additional virtual checks can run without starting the operational GCS:
+
+```bash
+docker compose --profile test run --rm tests python scripts/test_mqtt.py
+docker compose --profile test run --rm tests python scripts/test_navigation_scenarios.py
+```
+
+These scripts save reports inside the test container; copy out needed reports before removing a named test container. Saved earlier SITL tracks ship with the GCS for Flight replay. Full ArduPilot harnesses need a compatible simulator binary and system libraries in their selected test image; this migration does not automatically launch them. Navigation simulation does not establish safe physical GPS-denied navigation.
+
+## Companion hardware and optional camera runtime
+
+The laptop container migration does not change the Pi/VENTUNO Q boot services or install/remove software on those devices. USB FC discovery and the signed mission agent remain in `edge/` and `deploy/`. Existing physical flight readiness, no-force-arm behavior and native FC failsafes remain in force.
+
+The optional `edge` Dockerfile target packages MAVLink, serial and HTTP/MQTT dependencies separately from the laptop GCS:
+
+```bash
+docker build --target edge -t apexsentinel-edge:local .
+```
+
+Running it on a companion additionally requires its private enrollment profile, a stable host identity and explicit access to the actual USB device. It is not started by the laptop Compose stack. Camera capture additionally needs a target-compatible OpenCV runtime; optional YOLO inference needs its supported accelerator/runtime and validated local weights. These optional device-specific packages are not GCS requirements. No C12 RTSP address, camera calibration or physical device path is assumed.
+
+The decoded RF bridge accepts JSON-lines rather than implementing radio firmware. MQTT/Tailscale and RF behavior, camera inputs and packet contracts are described in [PROTOCOL.md](docs/PROTOCOL.md). Navigation simulation limits and original replay evidence are in [NAVIGATION.md](docs/NAVIGATION.md).

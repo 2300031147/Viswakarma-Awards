@@ -1,0 +1,17 @@
+Flight MQTT connected: Success
+Companion MQTT connected:Companion MQTT connected: Success
+Companion MQTT connected: Success
+ Success
+Flight MQTT disconnected: Unspecified error
+Companion MQTT disconnected: Unspecified error
+Companion MQTT disconnected: Unspecified error
+Companion MQTT disconnected: Unspecified error
+Flight MQTT connected: Success
+Companion MQTT connected: Success
+Companion MQTT connected: Success
+Companion MQTT connected: Success
+RESULT {"passed": true, "physical_commands": 0, "environment": "loopback-only broker inside network-disabled container", "clients": 3, "broker_restart_recovered": true, "signed_keepalives_recovered": true, "diagnostics": {"isolated-0": {"connected": true, "connect_count": 2, "disconnect_count": 1, "rejected_messages": 0, "last_error": ""}, "isolated-1": {"connected": true, "connect_count": 2, "disconnect_count": 1, "rejected_messages": 0, "last_error": ""}, "isolated-2": {"connected": true, "connect_count": 2, "disconnect_count": 1, "rejected_messages": 0, "last_error": ""}}}
+Companion MQTT disconnected: Normal disconnection
+Companion MQTT disconnected: Normal disconnection
+Companion MQTT disconnected: Normal disconnection
+Flight MQTT disconnected: Normal disconnection

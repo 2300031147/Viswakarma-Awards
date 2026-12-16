@@ -1,0 +1,4 @@
+id,drone_id,kind,confidence,lat,lon,uncertainty_m,location_basis,status,review_note,sensor,environment
+apex-03:demo-finding-3,apex-03,person,0.78,16.5073,80.648,12.0,scenario ground truth,confirmed,Virtual review: candidate confirmed for training response.,thermal,simulation
+apex-02:demo-finding-2,apex-02,fire,0.91,16.5057,80.6495,12.0,scenario ground truth,new,,thermal,simulation
+apex-01:demo-finding-1,apex-01,person,0.94,16.5068,80.64635,12.0,scenario ground truth,new,,rgb,simulation

@@ -1,0 +1,13 @@
+100.99.48.29    ritheshdellg15-5530     rockingrithesh12@  linux    -                                                                                      
+100.125.224.48  aerovhyn                rockingrithesh12@  linux    offline, last seen 56d ago                                                             
+100.104.121.56  delivery                rockingrithesh12@  linux    offline, last seen 309d ago                                                            
+100.105.93.109  galaxy-s24-fe           rockingrithesh12@  android  -                                                                                      
+100.82.219.25   infinix-gt-20-pro       rockingrithesh12@  android  idle, tx 4033908 rx 15118776                                                           
+100.86.135.54   jetsonorinnano-desktop  rockingrithesh12@  linux    active; direct 49.15.214.225:36847; offline, last seen 1m ago, tx 3939180 rx 14810244  
+100.120.107.53  mithilesh-m             rockingrithesh12@  windows  offline, last seen 33d ago                                                             
+100.79.68.72    poco-x6-5g              rockingrithesh12@  android  offline, last seen 10d ago                                                             
+100.71.112.4    scout-1                 rockingrithesh12@  linux    active; direct 49.42.50.242:41641, tx 3995484 rx 14821740                              
+100.86.80.24    scout-2                 rockingrithesh12@  linux    offline, last seen 7d ago                                                              
+
+# Health check:
+#     - systemd-resolved and NetworkManager are wired together incorrectly; MagicDNS will probably not work. For more info, see https://tailscale.com/s/resolved-nm

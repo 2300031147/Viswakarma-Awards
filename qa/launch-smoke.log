@@ -1,0 +1,40 @@
+Requirement already satisfied: Flask<4,>=3.1 in ./.venv/lib/python3.14/site-packages (from -r backend/requirements.txt (line 1)) (3.1.3)
+Requirement already satisfied: Flask-SocketIO<6,>=5.5 in ./.venv/lib/python3.14/site-packages (from -r backend/requirements.txt (line 2)) (5.7.0)
+Requirement already satisfied: flask-cors<7,>=5 in ./.venv/lib/python3.14/site-packages (from -r backend/requirements.txt (line 3)) (6.0.5)
+Requirement already satisfied: paho-mqtt<3,>=2.1 in ./.venv/lib/python3.14/site-packages (from -r backend/requirements.txt (line 4)) (2.1.0)
+Requirement already satisfied: simple-websocket<2,>=1.1 in ./.venv/lib/python3.14/site-packages (from -r backend/requirements.txt (line 5)) (1.1.0)
+Requirement already satisfied: shapely<3,>=2.1 in ./.venv/lib/python3.14/site-packages (from -r backend/requirements.txt (line 6)) (2.2.0)
+Requirement already satisfied: blinker>=1.9.0 in ./.venv/lib/python3.14/site-packages (from Flask<4,>=3.1->-r backend/requirements.txt (line 1)) (1.9.0)
+Requirement already satisfied: click>=8.1.3 in ./.venv/lib/python3.14/site-packages (from Flask<4,>=3.1->-r backend/requirements.txt (line 1)) (8.5.0)
+Requirement already satisfied: itsdangerous>=2.2.0 in ./.venv/lib/python3.14/site-packages (from Flask<4,>=3.1->-r backend/requirements.txt (line 1)) (2.2.0)
+Requirement already satisfied: jinja2>=3.1.2 in ./.venv/lib/python3.14/site-packages (from Flask<4,>=3.1->-r backend/requirements.txt (line 1)) (3.1.6)
+Requirement already satisfied: markupsafe>=2.1.1 in ./.venv/lib/python3.14/site-packages (from Flask<4,>=3.1->-r backend/requirements.txt (line 1)) (3.0.4)
+Requirement already satisfied: werkzeug>=3.1.0 in ./.venv/lib/python3.14/site-packages (from Flask<4,>=3.1->-r backend/requirements.txt (line 1)) (3.1.9)
+Requirement already satisfied: python-socketio>=5.12.0 in ./.venv/lib/python3.14/site-packages (from Flask-SocketIO<6,>=5.5->-r backend/requirements.txt (line 2)) (5.17.0)
+Requirement already satisfied: wsproto in ./.venv/lib/python3.14/site-packages (from simple-websocket<2,>=1.1->-r backend/requirements.txt (line 5)) (1.3.2)
+Requirement already satisfied: numpy>=1.26 in ./.venv/lib/python3.14/site-packages (from shapely<3,>=2.1->-r backend/requirements.txt (line 6)) (2.5.4)
+Requirement already satisfied: bidict>=0.21.0 in ./.venv/lib/python3.14/site-packages (from python-socketio>=5.12.0->Flask-SocketIO<6,>=5.5->-r backend/requirements.txt (line 2)) (0.24.1)
+Requirement already satisfied: python-engineio>=4.13.2 in ./.venv/lib/python3.14/site-packages (from python-socketio>=5.12.0->Flask-SocketIO<6,>=5.5->-r backend/requirements.txt (line 2)) (4.14.0)
+Requirement already satisfied: h11<1,>=0.16.0 in ./.venv/lib/python3.14/site-packages (from wsproto->simple-websocket<2,>=1.1->-r backend/requirements.txt (line 5)) (0.16.0)
+
+[notice] A new release of pip is available: 26.2.1 -> 26.2.2
+[notice] To update, run: /home/ravuririthesh/Pictures/3D models/Software/.venv/bin/python3 -m pip install --upgrade pip
+npm notice run apexsentinel-gcs@1.0.0-prototype build
+npm notice run vite build
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 1651 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.53 kB │ gzip:   0.35 kB
+dist/assets/index-CE6p-qLZ.css   45.80 kB │ gzip:  13.71 kB
+dist/assets/index-C6jOW6VH.js   386.46 kB │ gzip: 119.89 kB
+✓ built in 1.11s
+ApexSentinel: http://127.0.0.1:5054
+Werkzeug appears to be used in a production deployment. Consider switching to a production web server instead.
+ * Serving Flask app 'server'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5054
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [24/Oct/2026 13:51:21] "GET /api/health HTTP/1.1" 200 -
