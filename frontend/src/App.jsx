@@ -240,9 +240,6 @@ function OriginalWorkspace({state,selected,onSelect,onPage,onPlanner,onSensors,o
  }
 
  const t=activeDrone?.telemetry||{};
- const gpsFixLabel=t.gps_fix==null?'—':(['No GPS','No fix','2D','3D','DGPS','RTK float','RTK fixed'][t.gps_fix]||String(t.gps_fix));
- const statusLabel=activeDrone?(t.armed?'Flying / Armed':'Ready / Disarmed'):'Awaiting drone';
- const modeLabel=activeDrone?(t.mode||'UNKNOWN'):'STANDBY';
  const drawerTitles={fleet:'Fleet Status',plan:'Search Planner',actions:'Flight Deck & Safety'};
 
  return <div className="app-shell-full">
@@ -255,23 +252,13 @@ function OriginalWorkspace({state,selected,onSelect,onPage,onPlanner,onSensors,o
     </div>
    </button>
 
-   <div className="topbar-telemetry" aria-label="Primary aircraft status">
-    <span className="topbar-pill"><b>{statusLabel}</b></span>
-    <span className="topbar-pill mode">{modeLabel}</span>
-    <label className="topbar-scope">
-     <select aria-label="Target aircraft" value={target} onChange={e=>choose(e.target.value)}>
-      <option value="ALL">ALL ({controlFleet.length})</option>
-      {controlFleet.map(d=><option key={d.id} value={d.id}>{d.name}</option>)}
-     </select>
-    </label>
-    <span className="topbar-metric" title="GPS satellites and fix"><Satellite size={15}/> {t.gps_sats??'—'} <small>{gpsFixLabel}</small></span>
-    <span className="topbar-metric" title="Battery percentage"><Battery size={15}/> {t.battery_pct==null?'—':`${Math.round(t.battery_pct)}%`}</span>
-    <span className="topbar-metric" title="Mission coverage">{mission?`${(mission.coverage_pct||0).toFixed(0)}%`:'No plan'}</span>
-   </div>
-
    <nav aria-label="Workspace navigation" className="topbar-nav">
     {navItems.map(([id,Icon,label])=><button key={id} aria-label={label} className={id===page?'active':''} aria-current={id===page?'page':undefined} onClick={()=>onPage(id)}><Icon size={15}/><span>{label}</span>{id==='detections'&&pendingDetections>0&&<em className="nav-count">{pendingDetections}</em>}{id==='recovery'&&affected>0&&<em className="nav-count warn">{affected}</em>}</button>)}
    </nav>
+
+   <div className="topbar-status">
+    <span className="badge amber">{page==='replay'?'SITL · RECORDED':state.mode==='simulation'?'SIM · 4×':state.mode.toUpperCase()}</span>
+   </div>
   </header>
   {!connected&&<div className="original-recovery-banner" role="status"><WifiOff size={16}/>GCS connection lost. Telemetry may be stale; commands are unavailable.</div>}
   {affected>0&&<button className="original-recovery-banner" onClick={()=>onPage('recovery')}><AlertTriangle size={17}/>{recovery.awaiting_confirmation?.length?'Contact lost — search held for clearance':recovery.blocked_reason?'Recovery blocked — review unassigned cells':`${recovery.excluded_ids?.length} aircraft left search · coverage recovery revision ${recovery.revision||0}`}<ChevronRight size={17}/></button>}
@@ -327,26 +314,51 @@ function OriginalWorkspace({state,selected,onSelect,onPage,onPlanner,onSensors,o
     <AttitudeCompass rollDeg={t.roll_deg} pitchDeg={t.pitch_deg} headingDeg={t.heading_deg} valid={Boolean(activeDrone?.online)}/>
    </div>
 
-   <div className="hud-right-tools" aria-label="Payload and workspace shortcuts">
-    <button onClick={()=>onPage('cameras')} title="All drone cameras"><Camera size={18}/><span>Cameras</span></button>
-    <button onClick={()=>onPage('detections')} title="Review detections"><ScanEye size={18}/><span>Findings{pendingDetections>0?` (${pendingDetections})`:''}</span></button>
-    <button onClick={()=>onPlanner(defaults())} title="Open full mission modal"><Plus size={18}/><span>Mission</span></button>
-    <button onClick={()=>onPage('docker-logs')} title="View live Docker logs"><Terminal size={18}/><span>Logs</span></button>
-    <a href="/api/export/handover.json" download title="Export handover JSON"><Download size={18}/><span>Export</span></a>
-   </div>
+   <aside className="hud-right-drones" aria-label="Drones telemetry">
+    <header className="hud-right-drones-head">
+     <div>
+      <h3>Drones</h3>
+      <small>{onlineCount} / {controlFleet.length} connected</small>
+     </div>
+     <div className="hud-right-drones-actions">
+      <button className={`button small ${target==='ALL'?'primary':''}`} onClick={()=>choose('ALL')}>ALL</button>
+      <button className={`button small ${follow?'primary':''}`} aria-pressed={follow} onClick={()=>setFollow(!follow)}>{follow?'Follow ON':'Follow OFF'}</button>
+     </div>
+    </header>
+    {controlFleet.length>4&&<input className="fleet-search" aria-label="Filter drones" placeholder="Search drone name or ID…" value={fleetQuery} onChange={e=>setFleetQuery(e.target.value)}/>}
+    <div className="hud-right-drones-list">
+     {visibleFleet.length?visibleFleet.map(d=>{
+      const dt=d.telemetry||{};
+      const isSelected=target===d.id||(target==='ALL'&&activeDrone?.id===d.id);
+      const isFollowing=follow&&(target===d.id||target==='ALL');
+      const fixName=dt.gps_fix==null?'—':(['No GPS','No fix','2D','3D','DGPS','RTK float','RTK fixed'][dt.gps_fix]||dt.gps_fix);
+      return <article key={d.id} className={`hud-drone-card ${isSelected?'selected':''}`} style={{'--unit-color':d.color}} onClick={()=>choose(d.id)}>
+       <div className="hud-drone-head">
+        <div>
+         <strong>{d.name}</strong>
+         <small>{d.id.toUpperCase()} · {d.mission_state==='unavailable'?'UNAVAILABLE':(dt.mode||'UNKNOWN')} · {dt.armed?'ARMED':'DISARMED'}</small>
+        </div>
+        <button type="button" className={`button small ${isFollowing?'primary':''}`} aria-pressed={isFollowing} onClick={e=>{e.stopPropagation();if(target!==d.id){choose(d.id);setFollow(true)}else{setFollow(!follow)}}}>{isFollowing?'Following':'Follow'}</button>
+       </div>
+       <dl className="hud-drone-grid">
+        <div><dt>ALTITUDE</dt><dd>{dt.altitude_m==null?'—':`${dt.altitude_m.toFixed(1)} m`}</dd></div>
+        <div><dt>GPS SATS</dt><dd>{dt.gps_sats??'—'} <small>({fixName})</small></dd></div>
+        <div><dt>SPEED</dt><dd>{dt.speed_mps==null?'—':`${dt.speed_mps.toFixed(1)} m/s`}</dd></div>
+        <div><dt>VOLT / BAT</dt><dd>{dt.voltage_v==null?'—':`${dt.voltage_v.toFixed(1)} V`} · {dt.battery_pct==null?'—':`${Math.round(dt.battery_pct)}%`}</dd></div>
+        <div className="span-2"><dt>GPS</dt><dd>{d.map_position_valid!==false&&Number.isFinite(dt.lat)&&Number.isFinite(dt.lon)?`${dt.lat.toFixed(5)}, ${dt.lon.toFixed(5)}`:'Awaiting fix'}</dd></div>
+       </dl>
+      </article>;
+     }):<div className="dash-empty-card"><Radio size={18}/><div><strong>{controlFleet.length?'No matching drones':'Awaiting drones'}</strong><p className="deck-hint">Drone 1, 2, 3… altitude (m), GPS satellites, speed, voltage and coordinates appear here once connected.</p></div></div>}
+    </div>
+    <footer className="hud-right-drones-foot">
+     <button className="button small" onClick={()=>onPlanner(defaults())}><Plus size={14}/>Mission</button>
+     <a className="button small" href="/api/export/handover.json" download><Download size={14}/>Handover</a>
+    </footer>
+   </aside>
 
    <div className="hud-bottom-left">
     <VideoSwitcher drone={activeDrone} mode={state.mode} onExpand={onSensors} onCameras={()=>onPage('cameras')}/>
    </div>
-
-   <section className="hud-instrument-bar" aria-label="Flight instruments">
-    <div className="hud-inst"><span>ALT REL</span><strong>{t.altitude_m==null?'—':`${(t.altitude_m/.3048).toFixed(1)} ft`}</strong></div>
-    <div className="hud-inst"><span>SPEED</span><strong>{t.speed_mps==null?'—':`${t.speed_mps.toFixed(1)} m/s`}</strong></div>
-    <div className="hud-inst"><span>VOLT</span><strong>{t.voltage_v==null?'—':`${t.voltage_v.toFixed(1)} V`}</strong></div>
-    <div className="hud-inst"><span>GPS</span><strong>{activeDrone&&activeDrone.map_position_valid!==false&&Number.isFinite(t.lat)?`${t.lat.toFixed(5)}, ${t.lon.toFixed(5)}`:'Awaiting fix'}</strong></div>
-    <div className="hud-inst"><span>LINKS</span><strong>IP {activeDrone?.links?.mqtt?.healthy?'OK':'—'} · RF {activeDrone?.links?.radio?.healthy?'OK':'—'}</strong></div>
-    <button className={`button small ${follow?'primary':''}`} aria-pressed={follow} onClick={()=>setFollow(!follow)}>{follow?'Follow ON':'Follow OFF'}</button>
-   </section>
   </div>
 
   {page!=='home'&&<main className="full-page"><div className="original-content">{children}</div></main>}
