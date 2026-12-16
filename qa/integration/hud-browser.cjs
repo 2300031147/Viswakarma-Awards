@@ -22,6 +22,13 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE);
  if(!await page.getByRole('button',{name:'Start Mission',exact:true}).isEnabled())throw Error('Upload did not enable Start Mission');
  const state=await(await page.request.get(base+'/api/state')).json();
  if(state.drones.some(d=>d.telemetry.armed))throw Error('Upload armed a simulated drone');
+ await page.getByRole('button',{name:'Start Mission',exact:true}).click();
+ await page.getByText('Virtual mission started.',{exact:true}).waitFor();
+ const flying=await(await page.request.get(base+'/api/state')).json();
+ if(flying.mission.status!=='active'||!flying.drones.every(d=>d.telemetry.armed))throw Error('Mission start did not reach simulated fleet');
+ const complete=await(await page.request.post(base+'/_qa/complete',{data:{}})).json();
+ if(complete.mission.status!=='completed'||complete.mission.coverage_pct!==100||complete.drones.some(d=>d.telemetry.armed||d.telemetry.altitude_m!==0))throw Error('Simulated fleet did not finish search and land disarmed');
+
  const nav=page.getByRole('navigation',{name:'Workspace navigation'});
  for(const name of ['Cameras','Detections','Docker logs','Mission log','Connections','Flight replay','Recovery','Nav lab','Fly']){
   await nav.getByRole('button',{name,exact:true}).click();await page.waitForTimeout(100);
@@ -33,6 +40,6 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE);
  }
  if(errors.length)throw Error(errors.join('\n'));
  await page.screenshot({path:'qa/integration/latest-hud.png',fullPage:true});
- console.log(JSON.stringify({passed:true,physical_commands:0,pages:9,checks:['Scoped Hold confirmation dispatched once','Offline confirmation canceled','Mission upload allocated fleet without arming','Start Mission enabled','Docker log endpoint and filters','All updated navigation pages','No React command-trigger warnings'],page_errors:errors}));
+ console.log(JSON.stringify({passed:true,physical_commands:0,pages:9,checks:['Scoped Hold confirmation dispatched once','Offline confirmation canceled','Mission upload allocated fleet without arming','Start reaches complete simulated fleet; search completes at 100% and RTL lands disarmed','Docker log endpoint and filters','All updated navigation pages','No React command-trigger warnings'],page_errors:errors}));
  await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});

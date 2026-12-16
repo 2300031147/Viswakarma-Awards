@@ -1,0 +1,42 @@
+{
+  "backend_tests_passed": 305,
+  "client_tests_passed": 18,
+  "production_build": "passed",
+  "css_unchanged": true,
+  "ui_change": "Existing Return button relabelled RTL at user request",
+  "fleet_browser": {
+    "passed": true,
+    "physical_commands": 0,
+    "command_requests_mocked": 12,
+    "maximum_browser_fleet": 100,
+    "checks": [
+      "Signed status discovers map and fleet without legacy telemetry",
+      "3 \u2192 12 \u2192 50 \u2192 100 drones",
+      "Search and stable command identity",
+      "Expired IDs disappear and selection resets",
+      "No-FC companion excluded from upload scope",
+      "ARM/DISARM/HOLD/RESUME/RTL/LAND/mode/servo/RC payloads",
+      "Props-off indoor request contract",
+      "KML import",
+      "Dynamic RGB and thermal camera inventory"
+    ],
+    "page_errors": []
+  },
+  "mission_browser": {
+    "passed": true,
+    "physical_commands": 0,
+    "pages": 9,
+    "checks": [
+      "Scoped Hold confirmation dispatched once",
+      "Offline confirmation canceled",
+      "Mission upload allocated fleet without arming",
+      "Start reaches complete simulated fleet; search completes at 100% and RTL lands disarmed",
+      "Docker log endpoint and filters",
+      "All updated navigation pages",
+      "No React command-trigger warnings"
+    ],
+    "page_errors": []
+  },
+  "physical_flight_tested": false,
+  "audit": "FEATURE_PARITY.md"
+}

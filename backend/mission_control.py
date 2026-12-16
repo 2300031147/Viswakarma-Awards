@@ -123,6 +123,8 @@ class MissionControl:
         with self.lock:
             snapshot=self.snapshot();data=copy.deepcopy(data)
             eligible=[d['id'] for d in snapshot['drones'] if d['online'] and d['telemetry'].get('battery_pct',0)>=25 and d['telemetry'].get('gps_fix',0)>=3]
+            if self.mode=='monitor':
+                eligible=list(dict.fromkeys(eligible+[key for key,a in snapshot['hardware'].get('agents',{}).items() if a.get('online') and a.get('fc_connected') and (a.get('battery_pct') or 0)>=25 and (a.get('gps_fix') or 0)>=3]))
             if data.get('fleet_mode')=='connected':
                 if self.mode=='monitor':
                     eligible=[k for k,a in snapshot['hardware'].get('agents',{}).items() if a.get('online') and a.get('fc_connected')]

@@ -359,3 +359,16 @@ def test_direct_simulated_start_retains_navigation_readiness(tmp_path):
     p=c.create_plan({'boundary':BOX,'drone_ids':list(c.drones),'altitude_m':10})
     for d in c.drones.values():d['telemetry']['gps_fix']=0
     assert web.post('/api/missions/'+p['id']+'/start',json={'direct_start':True}).status_code==400
+
+
+def test_selected_signed_fc_can_plan_before_legacy_telemetry_arrives(tmp_path,monkeypatch):
+    app,c,h=fleet(tmp_path,monkeypatch,2)
+    assert not c.drones
+    h.states['unit-1'].update(ready=True,battery_pct=85,gps_fix=3,navigation={'valid':True,'lat':16.505,'lon':80.645,'altitude_msl_m':100})
+    data={'boundary':BOX,'fleet_mode':'selected','drone_ids':['unit-1'],'altitude_m':10,'spacing_m':25}
+    response=app.test_client().post('/api/missions',json=data)
+    assert response.status_code==201,response.json
+    assert response.json['fleet_ids']==['unit-1']
+    assert not h.busy and all(not a['armed'] for a in h.states.values())
+    h.states['unit-1']['fc_connected']=False
+    assert app.test_client().post('/api/missions',json=data).status_code==400

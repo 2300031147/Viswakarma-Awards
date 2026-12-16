@@ -1,3 +1,4 @@
+import {connectedAgents, connectedIds as getConnectedIds, planningIds, assignedAgentsReady} from '../fleetSelection.js';
 import {requestApi as api} from '../backendClient.js';
 import React,{useEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
@@ -28,14 +29,14 @@ export function parseMissionFile(text,name){
 export default function ClassicMissionPlanner({state,target,draft:d,onDraft,onChange,notify,connected,onPreview,startTarget}){
  const [lat,setLat]=useState(''),[lon,setLon]=useState(''),[saved,setSaved]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[review,setReview]=useState(false),[confirm,setConfirm]=useState('');const file=useRef();
  const [allFleet,setAllFleet]=useState(true),[autoGrid,setAutoGrid]=useState(true);
- const connectedIds=state.mode==='monitor'?Object.entries(state.hardware?.agents||{}).filter(([,a])=>a.online&&a.fc_connected).map(([id])=>id):state.drones.filter(a=>a.online).map(a=>a.id);
+ const connectedIds=getConnectedIds(state);
  const fleetKey=JSON.stringify(connectedIds.slice().sort());
  const isArea=d.planType!=='points';
  const physical=state.mode==='monitor',h=state.hardware||{};
  useEffect(()=>{setSaved(null);setReview(false);setConfirm('');onPreview?.(null)},[JSON.stringify(d.boundary),d.planType,d.speed,d.altitude,d.spacing,d.layer,d.stagger,target,allFleet,fleetKey,autoGrid]);
  function add(){try{if(!lat.trim()||!lon.trim())throw Error('Enter latitude and longitude');const p=[Number(lon),Number(lat)];if(p.some(x=>!Number.isFinite(x))||Math.abs(p[0])>180||Math.abs(p[1])>75)throw Error('Invalid latitude/longitude');if(d.boundary.length>=600)throw Error('Maximum 600 waypoints');onDraft({boundary:appendDraftPoint(d.boundary,p,d.planType),drawing:true});setLat('');setLon('');setError('')}catch(e){setError(e.message)}}
  async function buildPlan(){
-  const ids=allFleet?connectedIds:state.drones.filter(a=>a.online&&a.telemetry.gps_fix>=3&&a.telemetry.battery_pct>=25&&(target==='ALL'||target===a.id)).map(a=>a.id);
+  const ids=planningIds(state,target,allFleet);
   if(!ids.length)throw Error('Connect at least one aircraft before allocating the box');
   const plan=await api('/api/missions',{name:d.planType==='points'?'Waypoint mission':'Fleet area search',auto_grid:autoGrid,fleet_mode:allFleet?'connected':'selected',route_type:d.planType==='points'?'points':'area',points:d.boundary,boundary:d.boundary,drone_ids:ids,altitude_m:Number(d.altitude),speed_mps:Number(d.speed),spacing_m:Number(d.spacing),altitude_step_m:Number(d.layer),stagger_s:Number(d.stagger),end_action:'RTL'});
   setSaved(plan);onPreview?.(plan);return plan;
@@ -48,12 +49,12 @@ export default function ClassicMissionPlanner({state,target,draft:d,onDraft,onCh
  async function start(){if(physical&&confirm.trim().toUpperCase()!=='LAUNCH')return;setBusy(true);setError('');try{if(physical)await api('/api/hardware/launch',{mission_id:saved.id,confirmation:'LAUNCH '+saved.id});else await api('/api/missions/'+saved.id+'/start',{direct_start:true});setReview(false);await onChange();notify(physical?'Fleet launch queued. Follow each FC acknowledgement.':'Virtual mission started.')}catch(e){setError(e.message)}finally{setBusy(false)}}
  async function clearFC(){setBusy(true);setError('');try{if(physical)await api('/api/hardware/action',{action:'clear-mission',target});else await api('/api/simulation/clear-mission',{mission_id:saved?.id||state.mission?.id});setSaved(null);await onChange();notify(physical?'FC mission clear queued; watch acknowledgement.':'Virtual FC mission cleared.')}catch(e){setError(e.message)}finally{setBusy(false)}}
  async function importFile(e){try{const f=e.target.files[0];if(!f)return;if(f.size>1024*1024)throw Error('Mission file must be below 1 MB');onDraft(parseMissionFile(await f.text(),f.name));setError('');notify('Mission coordinates imported. Ready to upload.')}catch(e){setError(e.message)}finally{e.target.value=''}}
- const selectedAgents=Object.entries(h.agents||{}).filter(([id,a])=>a.online&&(allFleet||target==='ALL'||target===id));
+ const selectedAgents=connectedAgents(state,allFleet?'ALL':target);
  const canUpload=connected&&!busy&&connectedIds.length>0&&(!physical||h.enabled&&!h.busy&&selectedAgents.length>0&&selectedAgents.every(([,a])=>a.ready))&&d.boundary.length>=(isArea?3:1);
  const hoverReady=physical&&h.phase==='guided-hover'&&saved&&saved.assignments.every(a=>{const x=h.agents?.[a.drone_id];return x?.online&&x.armed&&x.mode==='GUIDED'&&x.phase==='manual-flight'&&x.navigation?.valid&&x.altitude_m>=a.altitude_m*.9});
- const canStart=connected&&!busy&&saved&&(!physical||h.mission_id===saved.id&&!h.busy&&(h.phase==='prepared'&&selectedAgents.every(([,a])=>a.ready)||hoverReady));
+ const canStart=connected&&!busy&&saved&&(!physical||h.mission_id===saved.id&&!h.busy&&(h.phase==='prepared'&&assignedAgentsReady(state,saved)||hoverReady));
  useEffect(()=>{if(review){const input=document.getElementById('mission-launch-confirmation');input?.scrollIntoView({block:'nearest'});input?.focus({preventScroll:true})}},[review]);
- const startReason=!connected?'GCS connection unavailable':!saved?'Upload Mission first':physical&&h.busy?'Wait for the current fleet operation':physical&&!['prepared','guided-hover'].includes(h.phase)?'Upload Mission has not been verified by the FCs':physical&&selectedAgents.some(([,a])=>!a.ready)?'An assigned aircraft is not ready':'';
+ const startReason=!connected?'GCS connection unavailable':!saved?'Upload Mission first':physical&&h.busy?'Wait for the current fleet operation':physical&&!['prepared','guided-hover'].includes(h.phase)?'Upload Mission has not been verified by the FCs':physical&&!hoverReady&&!assignedAgentsReady(state,saved)?'An assigned aircraft is not ready':'';
  const startButton=<><button className="button primary full" disabled={!canStart} title={startReason||'Start the uploaded mission for assigned aircraft'} onClick={()=>physical?setReview(true):start()}>Start Mission</button>{(error||physical&&h.error||!canStart&&startReason)&&<p className={error||physical&&h.error?'error-message':'deck-hint'} role="status">{error||physical&&h.error||startReason}</p>}</>;
 
  const canClear=connected&&!busy&&(!physical||h.enabled&&selectedAgents.length>0&&selectedAgents.every(([,a])=>a.online&&!a.armed&&a.actions?.includes('clear-mission')));
