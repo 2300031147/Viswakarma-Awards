@@ -184,6 +184,7 @@ def create_app(database=None, mode=None, start_background=False):
                 return {'accepted':True}
             raise ValueError('Ingest type must be telemetry, detection or frame')
     app.extensions['ingest']=ingest
+    app.extensions['desktop_ingest']=ingest
     @app.post('/api/ingest')
     @guarded
     def ingest_route():

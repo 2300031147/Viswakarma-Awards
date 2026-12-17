@@ -1,0 +1,17 @@
+[Unit]
+Description=Aerovhyn USB flight controller companion
+After=network.target tailscaled.service
+[Service]
+User=aerovhyn
+WorkingDirectory=/var/lib/aerovhyn
+Environment=APEX_FLEET_PROFILE=/opt/aerovhyn/current/aerovhyn-kit.json
+Environment=APEX_DEVICE_STATE=/var/lib/aerovhyn/identity.json
+Environment=APEX_FLIGHT_CONTROL=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/aerovhyn/current/env/bin/python -u /opt/aerovhyn/current/edge/usb_fc.py
+Restart=always
+RestartSec=4
+NoNewPrivileges=true
+UMask=0077
+[Install]
+WantedBy=multi-user.target

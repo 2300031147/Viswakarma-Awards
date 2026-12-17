@@ -48,7 +48,7 @@ export function subscribeState(socket, {onState, onConnected, onError}, {
  socket.on('connect_error', disconnect);
  const timer = setInterval(() => {
   if (Date.now() - freshAt >= timeoutMs) onConnected(false);
-  refresh();
+  if (!socket.connected || Date.now() - freshAt >= intervalMs) refresh();
  }, intervalMs);
  refresh();
  return () => {

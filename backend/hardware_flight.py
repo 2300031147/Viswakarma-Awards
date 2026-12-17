@@ -24,6 +24,7 @@ class HardwareFlight:
         self.registry=FleetRegistry(control.store,key_file,self.keys)
         self.states={};self.pending={};self.phase='idle';self.error='';self.mission_id=None;self.prepared={};self.busy=False;self.cancel=threading.Event();self.client=None;self.last_action=None
         self.separation_alerts=[];self.separation_latched=False;self.retired_sessions={};self.link_diagnostics={'connected':False,'connect_count':0,'disconnect_count':0,'last_error':''}
+        self.updating=set()
         self.expected_agent_build=hashlib.sha256((Path(__file__).resolve().parents[1]/'edge/flight_agent.py').read_bytes()).hexdigest()[:12]
         if self.enabled and not key_file:raise ValueError('Configure GCS flight-key storage before enabling hardware control')
 
@@ -152,6 +153,8 @@ class HardwareFlight:
     def send(self,drone_id,action,payload=None,timeout=30):
         if not self.enabled or self.client is None:raise ValueError('Hardware command channel is disabled')
         with self.lock:
+            if drone_id in self.updating and action not in ('land','rtl','hold','disarm','rc-release'):
+                raise ValueError('Edge update in progress')
             state=self.states.get(drone_id,{})
             if time.time()-state.get('received_at',0)>5:raise ValueError(f'{drone_id}: signed agent status is stale or unavailable')
             if action not in ['hold','rtl','land','rc-release','disarm'] and any(p['drone_id']==drone_id for p in self.pending.values()):raise ValueError(f'{drone_id}: wait for the current FC operation')

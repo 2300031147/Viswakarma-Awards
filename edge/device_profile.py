@@ -2,6 +2,7 @@
 import argparse
 import fcntl
 import hashlib
+import hmac
 import json
 import os
 from pathlib import Path
@@ -50,10 +51,22 @@ def resolve_identity(wait=False):
             with state.with_suffix('.lock').open('a') as lock:
                 fcntl.flock(lock,fcntl.LOCK_EX)
                 data=load_device(state)
-                r=requests.post(url,json={'device_id':data['device_id'],'key':data['key']},headers={'Authorization':'Bearer '+profile['token']},verify=profile['ca_file'],timeout=8)
-                r.raise_for_status();result=r.json()
-                if result.get('device_id')!=data['device_id'] or not isinstance(result.get('drone_id'),str):raise ValueError('Invalid GCS enrollment response')
-                data.update({k:result[k] for k in ['drone_id','name','join_order','joined_at']});save(state,data)
+                pin=profile.get('pin')
+                if pin:
+                    ca=Path(profile_path).with_name('station.crt')
+                    if hashlib.sha256(ca.read_bytes()).hexdigest()!=pin:raise ValueError('Station certificate mismatch')
+                    if data.get('station') not in (None,pin):raise ValueError('Different station')
+                    profile['ca_file']=str(ca)
+                if not pin or data.get('station')!=pin or not data.get('drone_id'):
+                    r=requests.post(url,json={'device_id':data['device_id'],'key':data['key']},headers={'Authorization':'Bearer '+profile['token']},verify=profile['ca_file'],timeout=8,allow_redirects=False)
+                    r.raise_for_status();result=r.json()
+                    if result.get('device_id')!=data['device_id'] or not isinstance(result.get('drone_id'),str):raise ValueError('Invalid GCS enrollment response')
+                    data.update({k:result[k] for k in ['drone_id','name','join_order','joined_at']})
+                    if pin:data['station']=pin
+                    save(state,data)
+                if pin:
+                    os.environ.update(MQTT_BROKER=profile['host'],MQTT_PORT='11883',MQTT_USERNAME=data['drone_id'],
+                        MQTT_PASSWORD=hmac.new(data['key'].encode(),b'aerovhyn-mqtt',hashlib.sha256).hexdigest())
                 os.environ['APEX_FLIGHT_KEY_FILE']=str(state)
                 return data
         except (requests.RequestException,OSError,ValueError) as error:

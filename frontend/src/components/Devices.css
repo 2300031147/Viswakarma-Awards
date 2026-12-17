@@ -1,0 +1,11 @@
+.device-manager{max-width:1120px;margin:auto;color:var(--text,#eee);font-size:14px}
+.device-manager article,.device-manager form{padding:18px;border:1px solid var(--line);border-radius:9px;background:var(--surface);margin:14px 0}
+.device-manager .device-row{display:grid;grid-template-columns:1.1fr 1fr 1fr auto;align-items:center;gap:16px}
+.device-manager p,.device-manager small{color:#bbb;line-height:1.55;margin:6px 0}
+.device-manager button+button{margin-left:8px}
+.device-manager label{display:block;margin:15px 0}
+.device-manager input:not([type=checkbox]){display:block;max-width:340px;width:100%;background:#171717;border:1px solid #505050;color:white;padding:10px;border-radius:6px;margin-top:5px}
+.device-manager [role=alert]{color:#ffb8b8}
+.device-manager progress{accent-color:#eee;margin-right:10px}
+.device-manager code{overflow-wrap:anywhere}
+@media(max-width:1050px){.device-manager .device-row{grid-template-columns:1fr 1fr}}

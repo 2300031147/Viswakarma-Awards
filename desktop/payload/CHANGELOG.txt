@@ -1,0 +1,4 @@
+Aerovhyn desktop prototype 1.0
+Run bash install.sh from this directory on a grounded Linux companion.
+Downloads dependencies, pairs once over Tailscale and enables USB FC discovery on boot.
+Updates preserve Aerovhyn identity and flight state. Camera services are separate.
